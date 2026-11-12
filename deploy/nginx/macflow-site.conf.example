@@ -1,0 +1,88 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# MacFlow — пример конфигурации Nginx для временно закрытого сайта.
+#
+# Использование:
+#   1. Установите пакет с htpasswd (Debian/Ubuntu: apt install apache2-utils).
+#   2. Создайте файл паролей ВНЕ репозитория:
+#        sudo htpasswd -c /etc/nginx/.htpasswd-macflow <username>
+#      Логин и пароль должны совпадать с SITE_ACCESS_USERNAME/SITE_ACCESS_PASSWORD,
+#      если вы одновременно используете middleware Next.js. Иначе включите
+#      только один слой защиты, чтобы браузер не запрашивал пароль дважды.
+#   3. Скопируйте этот файл в /etc/nginx/sites-available/macflow-site,
+#      поправьте server_name, сертификаты и путь/порт приложения.
+#   4. sudo nginx -t && sudo systemctl reload nginx
+#
+# Шаблон закрывает ВСЕ маршруты: страницы, /api, /media, /download и т.д.
+# ─────────────────────────────────────────────────────────────────────────────
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name macflow.app www.macflow.app;
+
+    # Для проверки закрытого режима по HTTP. На боевом домене оставьте
+    # только редирект на HTTPS (после настройки сертификата).
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
+    server_name macflow.app www.macflow.app;
+
+    ssl_certificate     /etc/letsencrypt/live/macflow.app/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/macflow.app/privkey.pem;
+
+    # ─── Временная защита ────────────────────────────────────────────────────
+    auth_basic           "MacFlow — закрытый тестовый доступ";
+    auth_basic_user_file /etc/nginx/.htpasswd-macflow;
+
+    # Запрет индексации на время закрытого режима.
+    add_header X-Robots-Tag "noindex, nofollow, noarchive" always;
+    add_header Vary Authorization always;
+
+    # ─── Вариант A: Next.js работает как сервер (NEXT_OUTPUT=server) ──────────
+    location / {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+    }
+
+    # ─── Вариант B: статический экспорт (NEXT_OUTPUT=export, каталог out/) ────
+    # Раскомментируйте блок ниже и закомментируйте location / выше.
+    # root /var/www/macflow/out;
+    # index index.html;
+    #
+    # location / {
+    #     try_files $uri $uri/ /404.html;
+    #     # Закрытые страницы не должны попадать в общие кэши/CDN.
+    #     add_header Cache-Control "private, no-store" always;
+    # }
+
+    # robots.txt оставляем доступным без пароля: он сообщает поисковикам,
+    # что весь сайт закрыт. Остальные файлы остаются под auth_basic.
+    location = /robots.txt {
+        auth_basic off;
+        # Для серверного режима:
+        proxy_pass http://127.0.0.1:3000/robots.txt;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+
+        # Для статического экспорта вместо proxy_pass:
+        # root /var/www/macflow/out;
+        # try_files /robots.txt =404;
+    }
+
+    # Не отдавайте наружу исходники и служебные файлы, если они случайно
+    # окажутся в каталоге статики.
+    location ~ /\.env {
+        deny all;
+    }
+}

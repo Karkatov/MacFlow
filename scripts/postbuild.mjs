@@ -9,7 +9,14 @@
  * Для остальных режимов печатает подсказки по деплою.
  */
 
-import { copyFileSync, existsSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import {
+  copyFileSync,
+  existsSync,
+  readFileSync,
+  readdirSync,
+  statSync,
+  writeFileSync,
+} from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -56,6 +63,21 @@ if (outputMode === 'export') {
   if (!existsSync(outDir)) {
     console.error('✖ Каталог out/ не найден. Проверьте, что сборка завершилась успешно.');
     process.exit(1);
+  }
+
+  // В закрытом режиме статический экспорт не выполняет middleware,
+  // поэтому запрет индексации добавляем в _headers для Netlify/Cloudflare Pages.
+  const accessEnabled = (process.env.SITE_ACCESS_ENABLED ?? '').trim().toLowerCase() === 'true';
+  if (accessEnabled) {
+    const headersPath = join(outDir, '_headers');
+    const existing = existsSync(headersPath) ? readFileSync(headersPath, 'utf8') : '';
+    const marker = 'X-Robots-Tag: noindex, nofollow, noarchive';
+
+    if (!existing.includes(marker)) {
+      const prefix = `/*\n  ${marker}\n  Cache-Control: private, no-store\n  Vary: Authorization\n\n`;
+      writeFileSync(headersPath, prefix + existing);
+      console.log('• Закрытый режим: out/_headers дополнен запретом индексации и кэширования');
+    }
   }
 
   // 404: Next отдаёт 404.html, если есть not-found/global-not-found.

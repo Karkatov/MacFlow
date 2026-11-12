@@ -73,6 +73,71 @@ NEXT_OUTPUT=export NEXT_BASE_PATH=/MacFlowSite NEXT_ASSET_PREFIX=/MacFlowSite np
 - `next-intl` и `searchParams` работают: на странице каталога `searchParams`
   читается только в серверном режиме, в экспорте — уже в браузере.
 
+## Закрытый режим (Basic Auth)
+
+На время разработки и тестирования весь сайт можно закрыть одним логином и
+паролем. Защита серверная, через HTTP Basic Authentication; в браузере
+появляется системное окно ввода учётных данных.
+
+Переменные окружения (только серверные, без `NEXT_PUBLIC_`):
+
+```dotenv
+SITE_ACCESS_ENABLED=true
+SITE_ACCESS_USERNAME=your-login
+SITE_ACCESS_PASSWORD=your-long-password
+```
+
+- `SITE_ACCESS_ENABLED=true` — закрыты все страницы, локали (`/ru`, `/en`),
+  вложенные маршруты, API, медиа и загрузки;
+- `SITE_ACCESS_ENABLED=false` — защита полностью выключена, сайт работает
+  в обычном режиме;
+- если переменная не задана или пустая, защита выключена (явное включение);
+- если защита включена, а логин или пароль пустые, сервер отвечает `503`
+  и не пускает никого. Значений по умолчанию нет.
+
+Практические команды:
+
+```bash
+# локальная разработка без пароля
+npm run dev
+
+# серверный режим с защитой (VPS/standalone)
+SITE_ACCESS_ENABLED=true \
+SITE_ACCESS_USERNAME=test \
+SITE_ACCESS_PASSWORD='long-test-password' \
+NEXT_OUTPUT=server npm run build
+SITE_ACCESS_ENABLED=true \
+SITE_ACCESS_USERNAME=test \
+SITE_ACCESS_PASSWORD='long-test-password' \
+NEXT_OUTPUT=server npm run start
+
+# проверка: без пароля 401, с паролем 200
+curl -i http://127.0.0.1:3000/ru
+curl -i -u test:'long-test-password' http://127.0.0.1:3000/ru
+```
+
+**Статический экспорт.** Middleware Next.js не выполняется в `out/`, поэтому
+для статического хостинга защиту должен обеспечивать сервер перед раздачей
+файлов. Готовый шаблон Nginx: `deploy/nginx/macflow-site.conf.example`
+(Basic Auth на весь `location /`, включая API и медиа). Для Cloudflare Pages
+аналогично используется Cloudflare Access. Не включайте Nginx Basic Auth и
+middleware с разными паролями одновременно — браузер может запросить пароль
+дважды; либо используйте одинаковые учётные данные, либо один слой.
+
+В закрытом режиме дополнительно:
+
+- `robots.txt` возвращает `Disallow: /`;
+- карта сайта пустая;
+- страницы и ответы получают `X-Robots-Tag: noindex, nofollow, noarchive`;
+- закрытые ответы не кэшируются (`Cache-Control: private, no-store`), чтобы
+  общий CDN/прокси не отдал страницу без авторизации;
+- для статического экспорта `scripts/postbuild.mjs` добавляет эти заголовки
+  в `out/_headers`.
+
+После запуска сайта достаточно выставить `SITE_ACCESS_ENABLED=false` (и
+пересобрать/перезапустить приложение), чтобы вернуть обычный публичный режим
+и индексацию. Код и маршруты при этом не меняются.
+
 ## API и кэширование
 
 Route Handlers лежат в `src/app/api/**/route.server.ts`. Расширение `.server.ts`
@@ -133,11 +198,14 @@ tests/                 — unit/ и e2e/
 
 Файлы кладутся в `wallpapers/<секция>/{image,video}/`:
 
-- `gallery/` — обои для бегущей галереи и статистики
-- `hero/` — интерактивный экран блокировки в hero
+- `gallery/` — обои для бегущей галереи, статистики и блока с ноутбуком
+- `hero/` — интерактивный экран блокировки в hero: фото и видео становятся папками на рабочем столе
 - `lock-screen/` — отдельный блок «Экран блокировки»
 - `demo/` — блок «Watch it in action»
 - `posters/` — постеры для видео (имя файла = имя видео)
+
+Секции независимы: пустая папка не подставляет медиа из других разделов.
+Галерея использует только `gallery/`, hero — только `hero/`.
 
 `npm run media` (автоматически в `predev` и `prebuild`) копирует их в
 `public/media/` и обновляет `src/generated/media-manifest.json`.
@@ -147,8 +215,9 @@ tests/                 — unit/ и e2e/
 ## Локализация
 
 - Локали: `ru` (по умолчанию) и `en`, префикс в URL всегда: `/ru/...`, `/en/...`.
-- Middleware нет намеренно — локаль лежит в сегменте пути, поэтому всё работает
-  и на сервере, и в статическом экспорте.
+- Локаль лежит в сегменте пути, поэтому маршрутизация работает и на сервере,
+  и в статическом экспорте. `src/middleware.ts` используется только для
+  временной Basic Auth-защиты и не занимается локалями.
 - Все пользовательские строки — в `src/messages/*.json`; UI не должен содержать «сырых» строк.
 - `npm run copy:export` собирает всю текстовку страниц и legal-документы
   в `~/Desktop/MacFlow-тексты.txt` для редактирования.

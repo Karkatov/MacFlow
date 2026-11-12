@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-11-07T10:51:51.700Z",
+  "generatedAt": "2026-11-12T13:55:08.638Z",
   "counts": {
-    "images": 13,
-    "videos": 17,
+    "images": 0,
+    "videos": 15,
     "hero": {
-      "images": 0,
-      "videos": 0
+      "images": 2,
+      "videos": 2
     },
     "lockScreen": {
-      "images": 1,
-      "videos": 0
+      "images": 0,
+      "videos": 1
     },
     "demo": {
       "images": 0,
@@ -17,125 +17,7 @@
     }
   },
   "gallery": {
-    "images": [
-      {
-        "id": "gallery-zcz",
-        "kind": "image",
-        "title": "§Zcz",
-        "src": "/media/gallery/image/%C2%A7zcz.jpg",
-        "poster": "/media/gallery/image/%C2%A7zcz.jpg",
-        "file": "§zcz.jpg",
-        "section": "gallery"
-      },
-      {
-        "id": "gallery-2",
-        "kind": "image",
-        "title": "2",
-        "src": "/media/gallery/image/2.jpg",
-        "poster": "/media/gallery/image/2.jpg",
-        "file": "2.jpg",
-        "section": "gallery"
-      },
-      {
-        "id": "gallery-33",
-        "kind": "image",
-        "title": "33",
-        "src": "/media/gallery/image/33.jpg",
-        "poster": "/media/gallery/image/33.jpg",
-        "file": "33.jpg",
-        "section": "gallery"
-      },
-      {
-        "id": "gallery-3434",
-        "kind": "image",
-        "title": "3434",
-        "src": "/media/gallery/image/3434.jpg",
-        "poster": "/media/gallery/image/3434.jpg",
-        "file": "3434.jpg",
-        "section": "gallery"
-      },
-      {
-        "id": "gallery-asdssa",
-        "kind": "image",
-        "title": "Asdssa",
-        "src": "/media/gallery/image/asdssa.jpg",
-        "poster": "/media/gallery/image/asdssa.jpg",
-        "file": "asdssa.jpg",
-        "section": "gallery"
-      },
-      {
-        "id": "gallery-demo-aurora",
-        "kind": "image",
-        "title": "Demo Aurora",
-        "src": "/media/gallery/image/demo-aurora.png",
-        "poster": "/media/gallery/image/demo-aurora.png",
-        "file": "demo-aurora.png",
-        "section": "gallery"
-      },
-      {
-        "id": "gallery-low-presetже-лтыи-porsche-gt3-rs-в-маслянои-живописи",
-        "kind": "image",
-        "title": "Low PresetЖёлтый Porsche GT3 RS в масляной живописи",
-        "src": "/media/gallery/image/low%20preset%D0%96%D0%B5%CC%88%D0%BB%D1%82%D1%8B%D0%B8%CC%86%20Porsche%20GT3%20RS%20%D0%B2%20%D0%BC%D0%B0%D1%81%D0%BB%D1%8F%D0%BD%D0%BE%D0%B8%CC%86%20%D0%B6%D0%B8%D0%B2%D0%BE%D0%BF%D0%B8%D1%81%D0%B8.jpg",
-        "poster": "/media/gallery/image/low%20preset%D0%96%D0%B5%CC%88%D0%BB%D1%82%D1%8B%D0%B8%CC%86%20Porsche%20GT3%20RS%20%D0%B2%20%D0%BC%D0%B0%D1%81%D0%BB%D1%8F%D0%BD%D0%BE%D0%B8%CC%86%20%D0%B6%D0%B8%D0%B2%D0%BE%D0%BF%D0%B8%D1%81%D0%B8.jpg",
-        "file": "low presetЖёлтый Porsche GT3 RS в масляной живописи.jpg",
-        "section": "gallery"
-      },
-      {
-        "id": "gallery-sadfasdfs",
-        "kind": "image",
-        "title": "Sadfasdfs",
-        "src": "/media/gallery/image/sadfasdfs.jpg",
-        "poster": "/media/gallery/image/sadfasdfs.jpg",
-        "file": "sadfasdfs.jpg",
-        "section": "gallery"
-      },
-      {
-        "id": "gallery-sadfdasf",
-        "kind": "image",
-        "title": "Sadfdasf",
-        "src": "/media/gallery/image/sadfdasf.jpg",
-        "poster": "/media/gallery/image/sadfdasf.jpg",
-        "file": "sadfdasf.jpg",
-        "section": "gallery"
-      },
-      {
-        "id": "gallery-sdfdss",
-        "kind": "image",
-        "title": "Sdfdss",
-        "src": "/media/gallery/image/sdfdss.jpg",
-        "poster": "/media/gallery/image/sdfdss.jpg",
-        "file": "sdfdss.jpg",
-        "section": "gallery"
-      },
-      {
-        "id": "gallery-sdfs",
-        "kind": "image",
-        "title": "Sdfs",
-        "src": "/media/gallery/image/sdfs.jpg",
-        "poster": "/media/gallery/image/sdfs.jpg",
-        "file": "sdfs.jpg",
-        "section": "gallery"
-      },
-      {
-        "id": "gallery-wefqwf",
-        "kind": "image",
-        "title": "Wefqwf",
-        "src": "/media/gallery/image/wefqwf.jpg",
-        "poster": "/media/gallery/image/wefqwf.jpg",
-        "file": "wefqwf.jpg",
-        "section": "gallery"
-      },
-      {
-        "id": "gallery-wqdwq",
-        "kind": "image",
-        "title": "Wqdwq",
-        "src": "/media/gallery/image/wqdwq.jpg",
-        "poster": "/media/gallery/image/wqdwq.jpg",
-        "file": "wqdwq.jpg",
-        "section": "gallery"
-      }
-    ],
+    "images": [],
     "videos": [
       {
         "id": "gallery-cars-wallpaper-885",
@@ -144,24 +26,6 @@
         "src": "/media/gallery/video/cars_wallpaper_885.mp4",
         "poster": "/media/posters/auto-gallery-cars-wallpaper-885-21e2c269.jpg",
         "file": "cars_wallpaper_885.mp4",
-        "section": "gallery"
-      },
-      {
-        "id": "gallery-demo-aurora-2",
-        "kind": "video",
-        "title": "Demo Aurora",
-        "src": "/media/gallery/video/demo-aurora.mp4",
-        "poster": "/media/posters/demo-aurora.jpg",
-        "file": "demo-aurora.mp4",
-        "section": "gallery"
-      },
-      {
-        "id": "gallery-demo-ocean",
-        "kind": "video",
-        "title": "Demo Ocean",
-        "src": "/media/gallery/video/demo-ocean.mp4",
-        "poster": "/media/posters/auto-gallery-demo-ocean-43c22ddc.jpg",
-        "file": "demo-ocean.mp4",
         "section": "gallery"
       },
       {
@@ -293,147 +157,12 @@
     ],
     "items": [
       {
-        "id": "gallery-zcz",
-        "kind": "image",
-        "title": "§Zcz",
-        "src": "/media/gallery/image/%C2%A7zcz.jpg",
-        "poster": "/media/gallery/image/%C2%A7zcz.jpg",
-        "file": "§zcz.jpg",
-        "section": "gallery"
-      },
-      {
-        "id": "gallery-2",
-        "kind": "image",
-        "title": "2",
-        "src": "/media/gallery/image/2.jpg",
-        "poster": "/media/gallery/image/2.jpg",
-        "file": "2.jpg",
-        "section": "gallery"
-      },
-      {
-        "id": "gallery-33",
-        "kind": "image",
-        "title": "33",
-        "src": "/media/gallery/image/33.jpg",
-        "poster": "/media/gallery/image/33.jpg",
-        "file": "33.jpg",
-        "section": "gallery"
-      },
-      {
-        "id": "gallery-3434",
-        "kind": "image",
-        "title": "3434",
-        "src": "/media/gallery/image/3434.jpg",
-        "poster": "/media/gallery/image/3434.jpg",
-        "file": "3434.jpg",
-        "section": "gallery"
-      },
-      {
-        "id": "gallery-asdssa",
-        "kind": "image",
-        "title": "Asdssa",
-        "src": "/media/gallery/image/asdssa.jpg",
-        "poster": "/media/gallery/image/asdssa.jpg",
-        "file": "asdssa.jpg",
-        "section": "gallery"
-      },
-      {
-        "id": "gallery-demo-aurora",
-        "kind": "image",
-        "title": "Demo Aurora",
-        "src": "/media/gallery/image/demo-aurora.png",
-        "poster": "/media/gallery/image/demo-aurora.png",
-        "file": "demo-aurora.png",
-        "section": "gallery"
-      },
-      {
-        "id": "gallery-low-presetже-лтыи-porsche-gt3-rs-в-маслянои-живописи",
-        "kind": "image",
-        "title": "Low PresetЖёлтый Porsche GT3 RS в масляной живописи",
-        "src": "/media/gallery/image/low%20preset%D0%96%D0%B5%CC%88%D0%BB%D1%82%D1%8B%D0%B8%CC%86%20Porsche%20GT3%20RS%20%D0%B2%20%D0%BC%D0%B0%D1%81%D0%BB%D1%8F%D0%BD%D0%BE%D0%B8%CC%86%20%D0%B6%D0%B8%D0%B2%D0%BE%D0%BF%D0%B8%D1%81%D0%B8.jpg",
-        "poster": "/media/gallery/image/low%20preset%D0%96%D0%B5%CC%88%D0%BB%D1%82%D1%8B%D0%B8%CC%86%20Porsche%20GT3%20RS%20%D0%B2%20%D0%BC%D0%B0%D1%81%D0%BB%D1%8F%D0%BD%D0%BE%D0%B8%CC%86%20%D0%B6%D0%B8%D0%B2%D0%BE%D0%BF%D0%B8%D1%81%D0%B8.jpg",
-        "file": "low presetЖёлтый Porsche GT3 RS в масляной живописи.jpg",
-        "section": "gallery"
-      },
-      {
-        "id": "gallery-sadfasdfs",
-        "kind": "image",
-        "title": "Sadfasdfs",
-        "src": "/media/gallery/image/sadfasdfs.jpg",
-        "poster": "/media/gallery/image/sadfasdfs.jpg",
-        "file": "sadfasdfs.jpg",
-        "section": "gallery"
-      },
-      {
-        "id": "gallery-sadfdasf",
-        "kind": "image",
-        "title": "Sadfdasf",
-        "src": "/media/gallery/image/sadfdasf.jpg",
-        "poster": "/media/gallery/image/sadfdasf.jpg",
-        "file": "sadfdasf.jpg",
-        "section": "gallery"
-      },
-      {
-        "id": "gallery-sdfdss",
-        "kind": "image",
-        "title": "Sdfdss",
-        "src": "/media/gallery/image/sdfdss.jpg",
-        "poster": "/media/gallery/image/sdfdss.jpg",
-        "file": "sdfdss.jpg",
-        "section": "gallery"
-      },
-      {
-        "id": "gallery-sdfs",
-        "kind": "image",
-        "title": "Sdfs",
-        "src": "/media/gallery/image/sdfs.jpg",
-        "poster": "/media/gallery/image/sdfs.jpg",
-        "file": "sdfs.jpg",
-        "section": "gallery"
-      },
-      {
-        "id": "gallery-wefqwf",
-        "kind": "image",
-        "title": "Wefqwf",
-        "src": "/media/gallery/image/wefqwf.jpg",
-        "poster": "/media/gallery/image/wefqwf.jpg",
-        "file": "wefqwf.jpg",
-        "section": "gallery"
-      },
-      {
-        "id": "gallery-wqdwq",
-        "kind": "image",
-        "title": "Wqdwq",
-        "src": "/media/gallery/image/wqdwq.jpg",
-        "poster": "/media/gallery/image/wqdwq.jpg",
-        "file": "wqdwq.jpg",
-        "section": "gallery"
-      },
-      {
         "id": "gallery-cars-wallpaper-885",
         "kind": "video",
         "title": "Cars Wallpaper 885",
         "src": "/media/gallery/video/cars_wallpaper_885.mp4",
         "poster": "/media/posters/auto-gallery-cars-wallpaper-885-21e2c269.jpg",
         "file": "cars_wallpaper_885.mp4",
-        "section": "gallery"
-      },
-      {
-        "id": "gallery-demo-aurora-2",
-        "kind": "video",
-        "title": "Demo Aurora",
-        "src": "/media/gallery/video/demo-aurora.mp4",
-        "poster": "/media/posters/demo-aurora.jpg",
-        "file": "demo-aurora.mp4",
-        "section": "gallery"
-      },
-      {
-        "id": "gallery-demo-ocean",
-        "kind": "video",
-        "title": "Demo Ocean",
-        "src": "/media/gallery/video/demo-ocean.mp4",
-        "poster": "/media/posters/auto-gallery-demo-ocean-43c22ddc.jpg",
-        "file": "demo-ocean.mp4",
         "section": "gallery"
       },
       {
@@ -574,42 +303,125 @@
     }
   },
   "hero": {
-    "images": [],
-    "videos": [],
-    "items": [],
-    "item": null
-  },
-  "lockScreen": {
     "images": [
       {
-        "id": "lockScreen-wallpaper-4",
+        "id": "hero-car",
         "kind": "image",
-        "title": "Wallpaper (4)",
-        "src": "/media/lockScreen/image/Wallpaper_%20(4).png",
-        "poster": "/media/lockScreen/image/Wallpaper_%20(4).png",
-        "file": "Wallpaper_ (4).png",
+        "title": "Car",
+        "src": "/media/hero/image/Car.jpg",
+        "poster": "/media/hero/image/Car.jpg",
+        "file": "Car.jpg",
+        "section": "hero"
+      },
+      {
+        "id": "hero-demo-aurora",
+        "kind": "image",
+        "title": "Demo Aurora",
+        "src": "/media/hero/image/demo-aurora.png",
+        "poster": "/media/hero/image/demo-aurora.png",
+        "file": "demo-aurora.png",
+        "section": "hero"
+      }
+    ],
+    "videos": [
+      {
+        "id": "hero-demo-aurora-2",
+        "kind": "video",
+        "title": "Demo Aurora",
+        "src": "/media/hero/video/demo-aurora.mp4",
+        "poster": "/media/posters/demo-aurora.jpg",
+        "file": "demo-aurora.mp4",
+        "section": "hero"
+      },
+      {
+        "id": "hero-demo-ocean",
+        "kind": "video",
+        "title": "Demo Ocean",
+        "src": "/media/hero/video/demo-ocean.mp4",
+        "poster": "/media/posters/auto-hero-demo-ocean-43c22ddc.jpg",
+        "file": "demo-ocean.mp4",
+        "section": "hero"
+      }
+    ],
+    "items": [
+      {
+        "id": "hero-car",
+        "kind": "image",
+        "title": "Car",
+        "src": "/media/hero/image/Car.jpg",
+        "poster": "/media/hero/image/Car.jpg",
+        "file": "Car.jpg",
+        "section": "hero"
+      },
+      {
+        "id": "hero-demo-aurora",
+        "kind": "image",
+        "title": "Demo Aurora",
+        "src": "/media/hero/image/demo-aurora.png",
+        "poster": "/media/hero/image/demo-aurora.png",
+        "file": "demo-aurora.png",
+        "section": "hero"
+      },
+      {
+        "id": "hero-demo-aurora-2",
+        "kind": "video",
+        "title": "Demo Aurora",
+        "src": "/media/hero/video/demo-aurora.mp4",
+        "poster": "/media/posters/demo-aurora.jpg",
+        "file": "demo-aurora.mp4",
+        "section": "hero"
+      },
+      {
+        "id": "hero-demo-ocean",
+        "kind": "video",
+        "title": "Demo Ocean",
+        "src": "/media/hero/video/demo-ocean.mp4",
+        "poster": "/media/posters/auto-hero-demo-ocean-43c22ddc.jpg",
+        "file": "demo-ocean.mp4",
+        "section": "hero"
+      }
+    ],
+    "item": {
+      "id": "hero-demo-aurora-2",
+      "kind": "video",
+      "title": "Demo Aurora",
+      "src": "/media/hero/video/demo-aurora.mp4",
+      "poster": "/media/posters/demo-aurora.jpg",
+      "file": "demo-aurora.mp4",
+      "section": "hero"
+    }
+  },
+  "lockScreen": {
+    "images": [],
+    "videos": [
+      {
+        "id": "lockScreen-demo-ocean",
+        "kind": "video",
+        "title": "Demo Ocean",
+        "src": "/media/lockScreen/video/demo-ocean.mp4",
+        "poster": "/media/posters/auto-lockScreen-demo-ocean-43c22ddc.jpg",
+        "file": "demo-ocean.mp4",
         "section": "lockScreen"
       }
     ],
-    "videos": [],
     "items": [
       {
-        "id": "lockScreen-wallpaper-4",
-        "kind": "image",
-        "title": "Wallpaper (4)",
-        "src": "/media/lockScreen/image/Wallpaper_%20(4).png",
-        "poster": "/media/lockScreen/image/Wallpaper_%20(4).png",
-        "file": "Wallpaper_ (4).png",
+        "id": "lockScreen-demo-ocean",
+        "kind": "video",
+        "title": "Demo Ocean",
+        "src": "/media/lockScreen/video/demo-ocean.mp4",
+        "poster": "/media/posters/auto-lockScreen-demo-ocean-43c22ddc.jpg",
+        "file": "demo-ocean.mp4",
         "section": "lockScreen"
       }
     ],
     "item": {
-      "id": "lockScreen-wallpaper-4",
-      "kind": "image",
-      "title": "Wallpaper (4)",
-      "src": "/media/lockScreen/image/Wallpaper_%20(4).png",
-      "poster": "/media/lockScreen/image/Wallpaper_%20(4).png",
-      "file": "Wallpaper_ (4).png",
+      "id": "lockScreen-demo-ocean",
+      "kind": "video",
+      "title": "Demo Ocean",
+      "src": "/media/lockScreen/video/demo-ocean.mp4",
+      "poster": "/media/posters/auto-lockScreen-demo-ocean-43c22ddc.jpg",
+      "file": "demo-ocean.mp4",
       "section": "lockScreen"
     }
   },

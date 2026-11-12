@@ -1,16 +1,21 @@
 import type { MetadataRoute } from 'next';
 import { routing } from '@/i18n/routing';
 import { siteConfig } from '@/config/site';
+import { isSiteAccessEnabled } from '@/lib/site-access';
 
 /**
  * Карта сайта.
  *
- * Генерируется динамически: при подключении реального API список обоев
- * подтянется из бэкенда (см. TODO.md).
+ * В закрытом режиме не публикуем список URL. После отключения защиты
+ * карта сайта возвращается в обычном виде.
  */
 export const dynamic = 'force-static';
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  if (isSiteAccessEnabled()) {
+    return [];
+  }
+
   const base = `https://${siteConfig.domain}`;
 
   const staticPaths = [

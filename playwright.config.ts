@@ -38,7 +38,8 @@ export default defineConfig({
   ],
   webServer: {
     // Собираем в серверном режиме: по умолчанию сборка даёт статический экспорт.
-    command: `NEXT_OUTPUT=server npm run build && NEXT_OUTPUT=server npm run start -- --port ${PORT}`,
+    // SITE_ACCESS_ENABLED=false — тесты не должны упираться в Basic Auth.
+    command: `SITE_ACCESS_ENABLED=false NEXT_OUTPUT=server npm run build && SITE_ACCESS_ENABLED=false NEXT_OUTPUT=server npm run start -- --port ${PORT}`,
     url: baseURL,
     reuseExistingServer: !process.env.CI,
     timeout: 240_000,

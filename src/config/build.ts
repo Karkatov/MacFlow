@@ -9,6 +9,10 @@
  *   NEXT_OUTPUT=standalone  → output: 'standalone' (Docker)
  *   всё остальное / пусто   → статический экспорт в `out/`
  *
+ * Исключение — `next dev`: в разработке по умолчанию используется серверный
+ * режим, иначе Next.js ругается на middleware, несовместимый с `output: export`.
+ * На продакшен-сборку это не влияет: без NEXT_OUTPUT она остаётся статической.
+ *
  * Модуль используется и в `next.config.ts`, и в коде страниц — чтобы
  * обе части всегда считали режим одинаково.
  */
@@ -16,11 +20,17 @@
 export type BuildMode = 'export' | 'server' | 'standalone';
 
 /** Определяет режим сборки по значению NEXT_OUTPUT. */
-export function resolveBuildMode(value: string | undefined = process.env.NEXT_OUTPUT): BuildMode {
+export function resolveBuildMode(
+  value: string | undefined = process.env.NEXT_OUTPUT,
+  nodeEnv: string | undefined = process.env.NODE_ENV,
+): BuildMode {
   const mode = (value ?? '').trim().toLowerCase();
 
   if (mode === 'server') return 'server';
   if (mode === 'standalone') return 'standalone';
+
+  // В dev статический экспорт не нужен, а middleware требует серверный режим.
+  if (mode.length === 0 && nodeEnv === 'development') return 'server';
 
   return 'export';
 }

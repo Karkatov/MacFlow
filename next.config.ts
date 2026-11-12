@@ -1,6 +1,7 @@
 import type { NextConfig } from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
 import { resolveBuildMode } from './src/config/build';
+import { isSiteAccessEnabled } from './src/lib/site-access';
 
 type RemotePattern = { protocol: 'http' | 'https'; hostname: string };
 
@@ -58,11 +59,14 @@ const isStandaloneMode = buildMode === 'standalone';
 const isStaticExport = buildMode === 'export';
 const basePath = process.env.NEXT_BASE_PATH ?? '';
 const assetPrefix = process.env.NEXT_ASSET_PREFIX ?? '';
+const accessClosed = isSiteAccessEnabled();
 
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 
 /**
  * Базовые заголовки безопасности.
+ * В закрытом режиме дополнительно запрещаем индексацию: если защиту
+ * отключат, заголовок исчезнет только после следующей сборки.
  * TODO: после подключения реального API и аналитики расширить connect-src/script-src.
  */
 const securityHeaders = [
@@ -74,6 +78,7 @@ const securityHeaders = [
     key: 'Permissions-Policy',
     value: 'camera=(), microphone=(), geolocation=(), interest-cohort=()',
   },
+  ...(accessClosed ? [{ key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' }] : []),
   {
     key: 'Content-Security-Policy',
     value: [

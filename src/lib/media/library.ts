@@ -47,18 +47,14 @@ export const heroItems: MediaItem[] = data.hero.items;
 export const lockScreenItems: MediaItem[] = data.lockScreen.items;
 export const demoItems: MediaItem[] = data.demo.items;
 
-const firstGalleryVideo = data.gallery.videos[0] ?? null;
-const firstGalleryImage = data.gallery.images[0] ?? null;
+/** Обои для интерактивного lock screen в hero — только из `wallpapers/hero`. */
+export const heroMedia: MediaItem | null = data.hero.item;
 
-/** Обои для интерактивного lock screen в hero. */
-export const heroMedia: MediaItem | null = data.hero.item ?? firstGalleryVideo ?? firstGalleryImage;
+/** Медиа для блока «Экран блокировки» — только из `wallpapers/lock-screen`. */
+export const lockScreenMedia: MediaItem | null = data.lockScreen.item;
 
-/** Медиа для блока «Экран блокировки». */
-export const lockScreenMedia: MediaItem | null =
-  data.lockScreen.item ?? data.hero.item ?? firstGalleryVideo ?? firstGalleryImage;
-
-/** Медиа для блока «Watch it in action». */
-export const demoMedia: MediaItem | null = data.demo.item ?? firstGalleryVideo ?? firstGalleryImage;
+/** Медиа для блока «Watch it in action» — только из `wallpapers/demo`. */
+export const demoMedia: MediaItem | null = data.demo.item;
 
 export const mediaCounts = {
   images: data.counts.images,
@@ -66,9 +62,7 @@ export const mediaCounts = {
 };
 
 export function galleryItems(limit?: number): MediaItem[] {
-  const fallback = [...data.hero.items, ...data.lockScreen.items, ...data.demo.items];
-  const items = mediaItems.length > 0 ? mediaItems : fallback;
-  return typeof limit === 'number' ? items.slice(0, limit) : items;
+  return typeof limit === 'number' ? mediaItems.slice(0, limit) : mediaItems;
 }
 
 /** Разбивает галерею на два ряда для бегущих строк. */
@@ -76,9 +70,4 @@ export function galleryRows(): [MediaItem[], MediaItem[]] {
   const items = galleryItems();
   const mid = Math.ceil(items.length / 2);
   return [items.slice(0, mid), items.slice(mid)];
-}
-
-export function pickMedia(kind: MediaKind, index = 0): MediaItem | null {
-  const pool = mediaItems.filter((item) => item.kind === kind);
-  return pool[index] ?? pool[0] ?? null;
 }

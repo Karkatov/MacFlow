@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { routing, type Locale } from '@/i18n/routing';
 import { buildMetadata } from '@/lib/seo/metadata';
-import { demoMedia, galleryItems, heroMedia } from '@/lib/media/library';
+import { demoMedia, heroItems, heroMedia } from '@/lib/media/library';
 import { LockScreenHero } from '@/components/home/lock-screen-hero';
 import { DemoSection } from '@/components/home/demo-section';
 import { LockScreenSection } from '@/components/home/lock-screen-section';
@@ -50,7 +50,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
     answer: tFaq(`${key}.a`),
   }));
 
-  const folders = galleryItems();
+  const folders = heroItems;
   const demoHref = demoMedia?.src ?? null;
 
   return (

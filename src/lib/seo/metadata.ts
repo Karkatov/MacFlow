@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { routing, type Locale } from '@/i18n/routing';
 import { siteConfig } from '@/config/site';
+import { isSiteAccessEnabled } from '@/lib/site-access';
 
 /**
  * SEO-хелперы: метаданные, канонические URL, hreflang, OG/Twitter.
@@ -61,6 +62,7 @@ export function buildMetadata({
 }: BuildMetadataParams): Metadata {
   const url = absoluteLocalizedUrl(path, locale);
   const ogImage = image.startsWith('http') ? image : `${BASE_URL}${image}`;
+  const closed = isSiteAccessEnabled();
 
   return {
     title,
@@ -70,13 +72,14 @@ export function buildMetadata({
       canonical: url,
       languages: languageAlternates(path),
     },
-    robots: noIndex
-      ? { index: false, follow: false }
-      : {
-          index: true,
-          follow: true,
-          googleBot: { index: true, follow: true, 'max-image-preview': 'large' },
-        },
+    robots:
+      noIndex || closed
+        ? { index: false, follow: false, nocache: true }
+        : {
+            index: true,
+            follow: true,
+            googleBot: { index: true, follow: true, 'max-image-preview': 'large' },
+          },
     openGraph: {
       type,
       title,
@@ -101,6 +104,7 @@ export async function defaultMetadata(locale: Locale = routing.defaultLocale): P
   const t = await getTranslations({ locale, namespace: 'meta' });
   const siteTitle = t('siteTitle');
   const siteDescription = t('siteDescription');
+  const closed = isSiteAccessEnabled();
 
   return {
     metadataBase: new URL(BASE_URL),
@@ -114,6 +118,13 @@ export async function defaultMetadata(locale: Locale = routing.defaultLocale): P
     creator: siteConfig.name,
     publisher: siteConfig.name,
     formatDetection: { telephone: false, address: false, email: false },
+    robots: closed
+      ? { index: false, follow: false, nocache: true }
+      : {
+          index: true,
+          follow: true,
+          googleBot: { index: true, follow: true, 'max-image-preview': 'large' },
+        },
     icons: {
       icon: [
         { url: '/favicon.svg', type: 'image/svg+xml' },

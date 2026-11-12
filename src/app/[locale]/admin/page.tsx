@@ -8,9 +8,6 @@ import { mockUsers } from '@/data/mock/users';
 import { AdminPanel } from '@/components/admin/admin-panel';
 import { Reveal } from '@/components/shared/motion';
 
-/** Демо-пароль, если переменная окружения не задана. */
-const FALLBACK_PASSWORD = 'macflow-admin';
-
 /** SHA-256 от пароля — на клиент уходит только хеш, а не сам пароль. */
 function hashPassword(password: string): string {
   return createHash('sha256').update(password).digest('hex');
@@ -42,8 +39,8 @@ export default async function AdminPage({ params }: { params: Promise<{ locale: 
   setRequestLocale(locale);
 
   const t = await getTranslations('admin');
-  const password =
-    process.env.ADMIN_PASSWORD ?? process.env.NEXT_PUBLIC_ADMIN_PASSWORD ?? FALLBACK_PASSWORD;
+  // Никакого пароля по умолчанию: без ADMIN_PASSWORD админка не откроется.
+  const password = process.env.ADMIN_PASSWORD ?? '';
 
   return (
     <div className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 lg:py-16">
