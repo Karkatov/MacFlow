@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { routing, type Locale } from '@/i18n/routing';
 import { buildMetadata } from '@/lib/seo/metadata';
+import { Link } from '@/i18n/navigation';
 import { privacyPolicy } from '@/data/legal/privacy';
 import { termsOfUse } from '@/data/legal/terms';
 import { publicOffer } from '@/data/legal/offer';
@@ -73,9 +74,38 @@ export default async function LegalPage({
       </Reveal>
 
       <Reveal direction="up" delay={0.1}>
-        <p className="text-muted-foreground/70 mt-12 text-xs">
-          {t('operatorTitle')}: {t('operatorValue')}
-        </p>
+        <div className="border-border/60 bg-card/40 mt-12 rounded-2xl border p-5 backdrop-blur-xl">
+          <p className="text-muted-foreground text-xs">
+            {t('operatorTitle')}: {t('operatorValue')}
+          </p>
+          <p className="text-muted-foreground mt-2 text-xs">{t('requisitesValue')}</p>
+          <nav aria-label={t('tocTitle')} className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
+            <Link
+              href="/legal/privacy"
+              className="text-muted-foreground hover:text-foreground text-xs underline underline-offset-2"
+            >
+              {t('privacyTitle')}
+            </Link>
+            <Link
+              href="/legal/terms"
+              className="text-muted-foreground hover:text-foreground text-xs underline underline-offset-2"
+            >
+              {t('termsTitle')}
+            </Link>
+            <Link
+              href="/legal/offer"
+              className="text-muted-foreground hover:text-foreground text-xs underline underline-offset-2"
+            >
+              {t('offerTitle')}
+            </Link>
+            <Link
+              href="/legal/consent"
+              className="text-muted-foreground hover:text-foreground text-xs underline underline-offset-2"
+            >
+              {t('consentTitle')}
+            </Link>
+          </nav>
+        </div>
       </Reveal>
     </div>
   );

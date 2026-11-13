@@ -1,23 +1,30 @@
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { siteConfig } from '@/config/site';
+import { CookieSettingsButton } from '@/components/layout/cookie-settings-button';
 
 /**
- * Подвал в стиле Wallspace: две линии, юридические ссылки и кредиты.
+ * Подвал: навигация, юридические документы, реквизиты продавца
+ * и настройки cookie.
  */
 export function Footer() {
   const t = useTranslations('footer');
   const nav = useTranslations('nav');
   const year = new Date().getFullYear();
 
-  const links = [
+  const productLinks = [
     { href: '/pricing', label: nav('pricing') },
     { href: '/download', label: t('download') },
     { href: '/about', label: nav('about') },
     { href: '/faq', label: nav('faq') },
     { href: '/support', label: nav('support') },
+  ];
+
+  const legalLinks = [
     { href: '/legal/privacy', label: t('privacy') },
     { href: '/legal/terms', label: t('terms') },
+    { href: '/legal/offer', label: t('offer') },
+    { href: '/legal/consent', label: t('consent') },
   ];
 
   return (
@@ -27,8 +34,9 @@ export function Footer() {
 
         <div className="footer-info">
           <p className="footer-info-text">{t('description')}</p>
+
           <p className="footer-info-links">
-            {links.map((link, index) => (
+            {productLinks.map((link, index) => (
               <span key={link.href}>
                 {index > 0 && (
                   <span className="footer-info-separator" aria-hidden="true">
@@ -41,6 +49,34 @@ export function Footer() {
               </span>
             ))}
           </p>
+
+          <p className="footer-info-links">
+            {legalLinks.map((link, index) => (
+              <span key={link.href}>
+                {index > 0 && (
+                  <span className="footer-info-separator" aria-hidden="true">
+                    ·
+                  </span>
+                )}
+                <Link href={link.href} className="footer-info-link">
+                  {link.label}
+                </Link>
+              </span>
+            ))}
+            <span className="footer-info-separator" aria-hidden="true">
+              ·
+            </span>
+            <CookieSettingsButton />
+          </p>
+
+          <p className="footer-info-text">
+            {t('seller')}: {siteConfig.LEGAL.seller} ({t('statusValue')}) · {t('inn')}:{' '}
+            {siteConfig.LEGAL.inn} · {t('email')}:{' '}
+            <a href={`mailto:${siteConfig.CONTACTS.email}`} className="footer-info-link">
+              {siteConfig.CONTACTS.email}
+            </a>
+          </p>
+          <p className="footer-info-text">{t('requisitesNote')}</p>
         </div>
 
         <div className="footer-divider" />
@@ -63,6 +99,7 @@ export function Footer() {
               <a href={`mailto:${siteConfig.CONTACTS.email}`} className="footer-company-link">
                 {siteConfig.CONTACTS.email}
               </a>
+              . {t('legalNote')}
             </p>
           </div>
 

@@ -1,9 +1,9 @@
 {
   "meta": {
     "siteTitle": "MacFlow — live wallpapers for macOS",
-    "siteDescription": "MacFlow is a macOS app for live wallpapers: videos and images on your desktop, lock screen and screensaver. 24-hour trial, prices in rubles.",
-    "ogDescription": "Videos and images on your desktop, lock screen and screensaver. 24-hour trial, prices in rubles.",
-    "twitterDescription": "Live wallpapers, lock screen and screensaver. 24-hour trial."
+    "siteDescription": "MacFlow is a native macOS 26 app for live wallpapers: video and images on your desktop, Lock Screen and Screen Saver. Per-display scenes, playlists, automations and the Bend effect. 24-hour trial.",
+    "ogDescription": "Desktop, Lock Screen and Screen Saver. Per-display scenes, playlists, automations and the Bend effect. 24-hour trial.",
+    "twitterDescription": "Live wallpapers for macOS: three surfaces, per-display scenes and the Bend effect. 24-hour trial."
   },
   "common": {
     "skipToContent": "Skip to content",
@@ -34,7 +34,11 @@
     "copied": "Copied",
     "notFound": "Not found",
     "mockBadge": "Demo data",
-    "page": "Page"
+    "page": "Page",
+    "required": "required",
+    "optional": "optional",
+    "requiredHint": "Fields marked with an asterisk are required.",
+    "learnMore": "Learn more"
   },
   "nav": {
     "wallpapers": "Catalog",
@@ -58,62 +62,70 @@
   },
   "home": {
     "hero": {
-      "badge": "Version 1.0 for macOS 15+",
+      "badge": "Version 1.0 · macOS 26",
       "title": "Live wallpapers for your Mac",
-      "titleAccent": "in 4K",
-      "subtitle": "Video and images on your desktop, Lock Screen and Screen Saver. Lid-fold effect, music sync and the full catalog in one native app.",
-      "cta": "Download for free",
-      "ctaSecondary": "Browse the catalog",
-      "trialNote": "24-hour free trial — no card required",
+      "titleAccent": "on three surfaces",
+      "subtitle": "Video and images on your desktop, Lock Screen and Screen Saver. Per-display scenes, playlists, automations and the Bend effect.",
+      "cta": "See features",
+      "ctaSecondary": "Pricing",
+      "trialNote": "24-hour free trial",
       "appPreviewLabel": "MacFlow app preview",
       "stats": {
-        "wallpapers": "wallpapers in the catalog",
-        "categories": "categories",
-        "resolution": "maximum resolution",
-        "trial": "hours of free trial"
+        "wallpapers": "surfaces",
+        "categories": "Bend effects",
+        "resolution": "ambient sounds",
+        "trial": "hours of trial"
       }
     },
     "featured": {
-      "eyebrow": "Popular",
-      "title": "The wallpapers that get the most likes",
-      "description": "This selection updates automatically: the more likes a wallpaper gets, the higher it rises in the catalog and the app.",
-      "cta": "Full catalog"
+      "eyebrow": "Selection",
+      "title": "Scenes worth keeping",
+      "description": "Examples of live wallpapers from the app. The public catalog is still in preparation.",
+      "cta": "About the app"
     },
     "categories": {
-      "eyebrow": "Categories",
+      "eyebrow": "Scenes",
       "title": "Pick your mood",
-      "description": "Nine categories — from calm nature to neon cyberpunk.",
+      "description": "Playlists and slideshows are built from your files and scenes.",
       "cta": "See all",
       "count": "{count} wallpapers"
     },
     "benefits": {
       "eyebrow": "Features",
       "title": "Built for macOS, not for a browser",
-      "description": "A native Swift app: hardware video decoding, better battery life and no unnecessary permissions.",
+      "description": "A native Swift app. No subscription, no hidden charges and no unnecessary permissions.",
       "items": {
-        "menuBar": {
-          "title": "Lives in the menu bar",
-          "description": "No extra Dock icon. Pause, switch and manage playlists straight from the menu bar."
+        "surfaces": {
+          "title": "Three surfaces",
+          "description": "Desktop, Lock Screen and Screen Saver. The Lock Screen continues the current desktop wallpaper when this mode is on."
         },
-        "lockScreen": {
-          "title": "Lock Screen and Screen Saver",
-          "description": "Live wallpapers run on the Lock Screen and in Screen Saver on macOS 26 (Tahoe) and later."
+        "scenes": {
+          "title": "Scenes for every display",
+          "description": "Your own wallpaper, playlist or slideshow on each display. Same, per-display and span modes for 2–3 displays."
+        },
+        "playlists": {
+          "title": "Playlists and slideshows",
+          "description": "Collections for every mood, intervals from 60 seconds to 24 hours and schedule switching."
+        },
+        "automations": {
+          "title": "Automations",
+          "description": "Switch scenes on a schedule, when apps launch, when an external display connects or when running on battery."
+        },
+        "import": {
+          "title": "Your own videos and images",
+          "description": "Import MP4, MOV and M4V, plus images. Files stay on your Mac."
         },
         "bend": {
           "title": "Bend effect",
-          "description": "When you close the lid, the display physically folds with it. Duo, Ghost, Roll and Iris modes."
+          "description": "When you close the MacBook lid, the display folds with it. Six effects and three intensity levels."
         },
-        "performance": {
+        "atmosphere": {
+          "title": "Effects and atmosphere",
+          "description": "Eight video filters, ten ambient sounds and Music Sync: sound-reactive wallpapers via the microphone, analysed on-device."
+        },
+        "energy": {
           "title": "Battery friendly",
-          "description": "VideoToolbox instead of the CPU, auto-pause behind full-screen apps and in Low Power Mode."
-        },
-        "playlists": {
-          "title": "Playlists",
-          "description": "Build collections for every mood and switch between them on a schedule."
-        },
-        "import": {
-          "title": "Your own videos",
-          "description": "Import MP4, MOV and M4V — the app picks the optimal quality and bitrate for you."
+          "description": "Automatic, Quality and Saver modes. Pause on battery, in Low Power Mode and behind full-screen apps."
         }
       }
     },
@@ -124,8 +136,8 @@
       "rating": "Rated {rating} out of 5"
     },
     "cta": {
-      "title": "Try it free for 24 hours",
-      "description": "Full catalog, live Lock Screen and the Bend effect. No card needed.",
+      "title": "Try it for 24 hours",
+      "description": "Three surfaces, per-display scenes and the Bend effect. No payment required.",
       "button": "Download MacFlow",
       "secondary": "See pricing"
     },
@@ -138,7 +150,7 @@
   },
   "catalog": {
     "title": "Live wallpaper catalog",
-    "subtitle": "4K video and images, ready to set in a single click.",
+    "subtitle": "Video and images, ready to set in the app.",
     "searchPlaceholder": "Search by title, tag or author…",
     "searchLabel": "Search the catalog",
     "filters": "Filters",
@@ -184,7 +196,7 @@
     "category": "Category",
     "buy": "Buy",
     "accessTitle": "Available in the app",
-    "accessBody": "Included in the Premium catalog — download the app to set this wallpaper.",
+    "accessBody": "Download the app to set this wallpaper.",
     "addToFavorites": "Add to favorites",
     "removeFromFavorites": "Remove from favorites",
     "download": "Download",
@@ -204,46 +216,63 @@
     "trial": "Free trial",
     "trialBadge": "24 hours free",
     "trialPrice": "0 ₽",
-    "trialDescription": "Full catalog, live Lock Screen and the Bend effect for 24 hours.",
+    "trialDescription": "All app features for 24 hours from server registration. No card required.",
     "lifetime": "Premium forever",
-    "lifetimeDescription": "One payment, all updates — forever. Activated on up to three personal Macs.",
+    "lifetimeDescription": "The features of the current major version, bug fixes and compatibility. No expiry.",
     "yearly": "Premium for a year",
-    "yearlyDescription": "The same features for 12 months. Full catalog and every update.",
+    "yearlyDescription": "The same feature set for 12 months from server activation. No auto-renewal.",
     "mostPopular": "Most popular",
     "perYear": "per year",
     "oneTime": "one-time",
     "trialDiscountTitle": "−22% during the first 24 hours",
-    "trialDiscountBody": "If you decide to buy Premium during the trial, the price is 690 ₽ instead of 890 ₽.",
+    "trialDiscountBody": "If you buy Premium forever during the trial, the price is 690 ₽ instead of 890 ₽. Promo terms still need confirmation.",
     "featuresTitle": "What Premium includes",
     "features": {
-      "catalog": "Full cloud catalog",
-      "lockscreen": "Live Lock Screen and Screen Saver",
-      "favorites": "Unlimited favorites and playlists",
-      "updates": "Updates and new effects",
-      "support": "Priority support",
-      "import": "Import of your own videos"
+      "surfaces": "Desktop, Lock Screen and Screen Saver",
+      "scenes": "Scenes and layouts for 2–3 displays",
+      "playlists": "Playlists, slideshows and schedules",
+      "automations": "Automations by time, app, display and battery",
+      "import": "Import of your own videos and images",
+      "effects": "Bend, video filters, ambient sounds and Music Sync",
+      "energy": "Energy modes and auto-pause",
+      "updates": "Fixes and compatibility for the current major version"
     },
     "cta": "Download and try it",
-    "compareTitle": "Plan comparison"
+    "compareTitle": "Plan comparison",
+    "annualNote": "Annual Premium lasts 12 months. There is no automatic renewal or charge.",
+    "lifetimeNote": "Premium forever keeps the features of the current major version. New major features may have separate terms.",
+    "paymentNote": "Payment in roubles via a payment provider. The site never receives or stores the full card number, CVV/CVC or one-time codes.",
+    "packsTitle": "Digital packs",
+    "packsBody": "Separate wallpaper packs are sold on their own and are not included in Premium. A pack link lasts 30 days; a replacement link is available for up to 12 months via support.",
+    "packsPrice": "99 ₽ per pack",
+    "packsNote": "Packs will be published after the rights to the materials are verified and payment is connected.",
+    "legalNote": "The seller is an individual on the self-employment tax regime. Details and payment terms require review before publication.",
+    "devicesNote": "The activation limit will be shown before payment. Outdated values are not published."
   },
   "about": {
     "title": "About the app",
     "subtitle": "MacFlow is a native macOS app for live wallpapers, written in Swift.",
     "whatTitle": "What is MacFlow",
-    "whatBody": "MacFlow turns video loops and still images into your desktop, Lock Screen and Screen Saver background. The app lives in the menu bar, stays out of the Dock and runs on a dedicated wallpaper extension, so the animation keeps going even when the window is closed.",
+    "whatBody": "MacFlow turns video loops and images into your desktop, Lock Screen and Screen Saver background. The app lives in the menu bar and stays out of the Dock. The Lock Screen continues the current desktop wallpaper, while the Screen Saver receives the current source.",
     "featuresTitle": "Key features",
-    "featuresBody": "Everything that makes the app feel alive.",
+    "featuresBody": "Scenes, playlists, automations and effects in one app.",
     "screenshotsTitle": "Interface",
     "screenshotsBody": "Main window, player, catalog and the Bend effect.",
+    "shotMain": "MacFlow main window",
+    "shotPlayer": "MacFlow player",
+    "shotCatalog": "Wallpaper catalog",
+    "shotBend": "Bend effect",
     "demoTitle": "Video walkthrough",
-    "demoBody": "A two-minute tour of every feature. The video ships with the release.",
+    "demoBody": "The video will appear together with the published build.",
     "requirementsTitle": "System requirements",
     "requirementsBody": "Check whether your Mac is supported.",
     "macos": "macOS",
+    "macosValue": "macOS 26 (Tahoe) or later",
     "chip": "Processor",
-    "architecture": "Apple Silicon and Intel",
+    "architecture": "Apple Silicon",
+    "architectureNote": "A universal Intel build is not published.",
     "extensions": "Extensions",
-    "extensionsValue": "Live Lock Screen and Screen Saver — from macOS 26 (Tahoe)",
+    "extensionsValue": "Live Lock Screen and Screen Saver — part of macOS 26",
     "version": "Version",
     "download": "Download the app"
   },
@@ -255,51 +284,53 @@
     "items": {
       "trial": {
         "q": "What is included in the free trial?",
-        "a": "For all 24 hours you get the full catalog, live Lock Screen wallpapers and the Bend effect. No card or registration required. The counter does not reset when you reinstall the app."
+        "a": "24 hours from the first launch registered by the server. Internet is required to start. No card is needed. Reinstalling should not automatically reset the timer, but we do not promise absolute protection against a repeat trial."
       },
       "system": {
         "q": "What are the system requirements?",
-        "a": "MacFlow requires macOS 15 (Sequoia) or later. It runs on Apple Silicon and Intel. Live Lock Screen and Screen Saver motion require macOS 26 (Tahoe) or later."
+        "a": "MacFlow requires macOS 26 (Tahoe) or later and runs on Apple Silicon. Live Lock Screen and Screen Saver motion are part of the same macOS version."
       },
       "battery": {
         "q": "How does the app affect battery life?",
-        "a": "Video is decoded on the hardware through VideoToolbox instead of the CPU. Playback pauses automatically behind full-screen apps, on low battery and in Low Power Mode. Actual usage depends on your Mac, the codec and the number of displays."
+        "a": "There are Automatic, Quality and Saver modes. Playback can pause on battery, in Low Power Mode and behind full-screen apps. Actual usage depends on your Mac, the codec and the number of displays."
       },
       "bends": {
         "q": "What is the Bend effect?",
-        "a": "When you close the MacBook lid, the display folds along with it — just like on flexible panels. Several modes are available: Duo, Ghost, Roll, Shutter, Flex and Iris. It needs the lid angle sensor and works on Apple laptops."
+        "a": "When you close the MacBook lid, the display folds with it. Six effects are available — Duo, Ghost, Roll, Shutter, Flex and Iris — plus three intensity levels. It needs the lid angle sensor and works on Apple laptops."
       },
       "music": {
         "q": "Do the wallpapers react to music?",
-        "a": "Yes. The app includes Music Sync: wallpapers react to album art from Apple Music and Spotify, and the built-in player syncs volume and rhythm."
+        "a": "Yes. Music Sync reacts to sound through the microphone, analysed on-device. It is not an Apple Music or Spotify integration — the app does not need access to your media library."
       },
       "license": {
         "q": "Is it a subscription or a one-time purchase?",
-        "a": "One-time purchase. Premium forever costs 890 ₽ and never expires, including every future update. A lifetime license activates on up to three personal Macs."
+        "a": "A one-time purchase. Annual Premium lasts 12 months with no auto-renewal. Premium forever keeps the features of the current major version, bug fixes and compatibility; new major features may have separate terms."
       },
       "devices": {
         "q": "How many devices does one purchase cover?",
-        "a": "Premium forever covers three personal Macs. If you stop using one, deactivate it and activate the license on the new device. The yearly plan is limited to one Mac for the period of subscription."
+        "a": "The activation limit has not been approved yet, so we do not publish a number. It will be shown before payment. A license transfer to a new Mac is handled through support."
       },
       "payment": {
         "q": "How does payment work?",
-        "a": "Payments go through Russian providers (LAVA or Robokassa): bank card, SBP and other available methods. Card details never reach the website — the provider handles the payment. Demo mode: purchase buttons show a placeholder."
+        "a": "Payment will be made in roubles through a payment provider: bank card and other available methods. The site never receives the full card number, CVV/CVC or one-time codes. Payment is not connected yet."
       },
       "import": {
         "q": "Can I use my own videos?",
-        "a": "Yes. Drag an MP4, MOV or M4V file into the app window and it is added to your library. Your files stay on your Mac and are never uploaded."
+        "a": "Yes. The app imports MP4, MOV and M4V, plus images. Your files stay on your Mac and are never uploaded."
       },
       "catalog": {
         "q": "How often do new wallpapers arrive?",
-        "a": "The catalog is updated several times a month. Premium users get new loops automatically — there is nothing extra to buy."
+        "a": "The public catalog is not connected yet, so we do not promise a schedule. You can add your own videos and images right now."
       }
     }
   },
   "support": {
     "title": "Support",
-    "subtitle": "Describe the problem — we reply within one business day.",
+    "subtitle": "Describe the problem — we will reply to the email you provide.",
     "formTitle": "Contact support",
-    "name": "Your name",
+    "requiredHint": "Fields marked with an asterisk are required.",
+    "name": "Name",
+    "nameOptional": "Name (optional)",
     "namePlaceholder": "John Smith",
     "email": "Email",
     "emailPlaceholder": "you@example.com",
@@ -307,22 +338,31 @@
     "topicPlaceholder": "For example: the video will not play",
     "message": "Message",
     "messagePlaceholder": "Describe the problem in as much detail as you can…",
-    "send": "Send",
-    "sending": "Sending…",
-    "success": "Message sent",
-    "successBody": "We will reply to the email you provided. In demo mode nothing is actually sent.",
-    "error": "Could not send",
+    "send": "Prepare email",
+    "sending": "Preparing…",
+    "success": "Email is ready",
+    "successBody": "Your mail client will open with a prepared message. If it does not open, email support@macflow.ru.",
+    "error": "Could not prepare the email",
+    "consentLabel": "I consent to the processing of my personal data to receive a reply",
+    "consentLink": "consent to personal data processing",
+    "consentRequired": "Please tick the personal data consent.",
+    "privacyPrefix": "and the",
+    "privacyLink": "Personal Data Processing Policy",
+    "mailtoNote": "The form does not send data to a server: the button opens your mail client with a prepared message.",
+    "mailtoCta": "Open email",
+    "noBackend": "Server-side delivery is not connected yet.",
     "contactsTitle": "Other ways to reach us",
     "emailLabel": "Email",
     "telegramLabel": "Telegram",
     "responseTime": "Response time",
-    "responseTimeValue": "Within one business day, Mon–Fri 10:00–19:00 (MSK)",
+    "responseTimeValue": "Business days, Mon–Fri",
     "faqLink": "Check the FAQ first — it answers half of the questions.",
     "errors": {
       "name": "Please enter your name — at least 2 characters",
       "email": "Please enter a valid email address",
       "topic": "Please describe the subject — at least 3 characters",
-      "message": "The message is too short — at least 10 characters"
+      "message": "The message is too short — at least 10 characters",
+      "consent": "Please tick the personal data consent"
     }
   },
   "account": {
@@ -378,25 +418,28 @@
       "created": "Created"
     },
     "mockNotice": "Demo mode: tables run on mock data, buttons are placeholders. Real CRUD operations appear once the API is connected.",
+    "staticNotice": "The admin area is unavailable in the static site build: catalog management is connected together with the API and server-side authentication. The password hash is not included in the public build.",
     "success": "Action executed (placeholder)"
   },
   "legal": {
     "lastUpdated": "Revision from {date}",
-    "disclaimer": "Document template. Requires review by a lawyer before publication.",
+    "disclaimer": "Working draft. Review by a Russian lawyer and tax specialist is required before publication.",
+    "reviewNotice": "This document is published as a working draft. The seller's details and some terms are not confirmed yet.",
     "tocTitle": "Contents",
     "backToTop": "Back to top",
     "privacyTitle": "Personal data processing policy",
     "termsTitle": "Terms of use",
     "offerTitle": "Public offer",
+    "consentTitle": "Consent to personal data processing",
     "operatorTitle": "Personal data operator",
-    "operatorValue": "Ivanov Ivan Ivanovich (placeholder)",
+    "operatorValue": "Aleksandr Karkatov, an individual on the self-employment tax regime. INN and address — [TO BE CONFIRMED].",
     "requisitesTitle": "Company details",
-    "requisitesValue": "INN 000000000000, OGRNIP 000000000000000, Moscow, 1 Example Street"
+    "requisitesValue": "Seller: Aleksandr Karkatov, an individual on the self-employment tax regime. INN, address and domain — [TO BE CONFIRMED]. Support: support@macflow.ru [TO BE CONFIRMED]."
   },
   "errors": {
     "notFoundTitle": "Page not found",
     "notFoundBody": "The link may be outdated or there is a typo in the address. Head back home — MacFlow live wallpapers are waiting there.",
-    "notFoundCta": "View wallpapers",
+    "notFoundCta": "Go home",
     "errorTitle": "Something broke",
     "errorBody": "We already know about the issue. Try reloading the page — it may help.",
     "errorCta": "Reload the page",
@@ -405,14 +448,14 @@
   },
   "onboarding": {
     "step1Title": "Welcome to MacFlow",
-    "step1Body": "Live wallpapers for macOS: video on your desktop, Lock Screen and Screen Saver. Here is how it all works.",
-    "step2Title": "Pick a theme",
-    "step2Body": "The site works in both dark and light themes. Your choice is stored in the browser.",
+    "step1Body": "Live wallpapers for macOS: desktop, Lock Screen and Screen Saver. Here is how it all works.",
+    "step2Title": "Dark theme",
+    "step2Body": "The site uses a dark theme, just like the app.",
     "step3Title": "Install the app",
-    "step3Body": "The app is free for the first 24 hours: the full catalog and the Bend effect with no limits.",
-    "feature1": "Full 4K catalog",
-    "feature2": "Live Lock Screen wallpapers",
-    "feature3": "The Bend lid-fold effect",
+    "step3Body": "The first 24 hours are free. Premium unlocks the features of the current app version.",
+    "feature1": "Three surfaces: desktop, Lock Screen and Screen Saver",
+    "feature2": "Scenes and layouts for multiple displays",
+    "feature3": "Bend, video filters and ambient sounds",
     "next": "Next",
     "back": "Back",
     "skip": "Skip",
@@ -420,26 +463,33 @@
   },
   "download": {
     "title": "Download MacFlow",
-    "subtitle": "The macOS 15+ app. The first 24 hours are free.",
+    "subtitle": "A native app for macOS 26 (Tahoe). The first 24 hours are free.",
     "button": "Download for macOS",
-    "universal": "Universal build (Apple Silicon and Intel)",
-    "universalNote": "Works on any Mac — the file is bigger, but it installs everywhere.",
-    "silicon": "Apple Silicon only",
-    "siliconNote": "Optimized for M1–M4: faster decoding and less load.",
+    "unavailable": "The build is not published yet",
+    "unavailableBody": "We do not publish a file link until the build is signed and verified. As soon as the DMG is ready, the link will appear on this page.",
+    "universal": "Apple Silicon build",
+    "universalNote": "The app is built for Apple Silicon. A universal Intel build is not published.",
+    "silicon": "Requirements",
+    "siliconNote": "macOS 26 (Tahoe) or later.",
     "version": "Version",
     "size": "Size",
+    "sizePending": "to be confirmed",
     "requirementsTitle": "Requirements",
-    "macos": "macOS 15 (Sequoia) or later",
-    "chip": "Apple Silicon or Intel",
-    "freeSpace": "300 MB of free space",
-    "stepsTitle": "Installation in a minute",
+    "macos": "macOS 26 (Tahoe) or later",
+    "chip": "Apple Silicon",
+    "freeSpace": "Free space — to be confirmed",
+    "stepsTitle": "Installation after release",
     "step1": "Download the .dmg file",
     "step2": "Open it and drag MacFlow into Applications",
     "step3": "Launch the app from the menu bar and pick a wallpaper",
     "faqTitle": "What happens next?",
-    "faqBody": "After installation you get a 24-hour trial: the full catalog, live Lock Screen wallpapers and the Bend effect. No account required.",
-    "trust": "No registration · No subscription · 24-hour trial",
-    "note": "Demo mode: the real application files appear once the build is published."
+    "faqBody": "After installation you get a 24-hour trial: all app features, no card. Internet is required to start.",
+    "trust": "No auto-renewal · 24-hour trial · macOS 26",
+    "note": "DMG links will appear after the signed build is published.",
+    "statusTitle": "Build status",
+    "statusValue": "Preparing for release",
+    "supportCta": "Ask about availability",
+    "supportNote": "Want to know when it is published? Contact support."
   },
   "footer": {
     "description": "Live wallpapers for macOS: desktop, Lock Screen and Screen Saver.",
@@ -449,22 +499,53 @@
     "privacy": "Privacy policy",
     "terms": "Terms of use",
     "offer": "Public offer",
+    "consent": "Personal data consent",
     "download": "Download",
     "rights": "All rights reserved.",
     "inn": "INN",
     "ogrnip": "OGRNIP",
-    "consent": "Consent to PD processing",
-    "credit": "a simple, macOS-native app designed with care."
+    "seller": "Seller",
+    "sellerValue": "Aleksandr Karkatov, an individual on the self-employment tax regime",
+    "status": "Status",
+    "statusValue": "Self-employed",
+    "email": "Support",
+    "address": "Address",
+    "requisites": "Company details",
+    "requisitesNote": "INN, address and domain require confirmation.",
+    "cookieSettings": "Cookie settings",
+    "credit": "a native macOS app designed with care.",
+    "legalNote": "These documents are a working draft and require review by a lawyer."
+  },
+  "cookie": {
+    "title": "Cookies and optional technologies",
+    "body": "The site uses technical cookies for the interface to work. Optional analytics is enabled only with your consent.",
+    "acceptAll": "Accept all",
+    "rejectOptional": "Reject optional",
+    "customize": "Customise",
+    "save": "Save choice",
+    "settingsTitle": "Cookie settings",
+    "necessaryTitle": "Technical cookies",
+    "necessaryBody": "Required for the site to work and to remember your choice. They cannot be disabled.",
+    "analyticsTitle": "Analytics",
+    "analyticsBody": "Helps us understand how the site is used. Analytics is not configured or running right now.",
+    "marketingTitle": "Marketing",
+    "marketingBody": "No advertising technologies are used.",
+    "alwaysOn": "Always on",
+    "policyLink": "Personal Data Processing Policy",
+    "saved": "Your choice has been saved",
+    "close": "Close",
+    "settingsLink": "Change cookie settings",
+    "noOptional": "Optional technologies are not in use right now. You can change your choice at any time."
   },
   "toast": {
     "paymentSoon": "Payments are coming soon",
     "paymentSoonBody": "The provider is not connected yet. Card and SBP payments will be available here shortly.",
-    "sent": "Message sent",
-    "sentBody": "In demo mode nothing is sent to the server.",
-    "sentError": "Could not send",
+    "sent": "Email is ready",
+    "sentBody": "Your mail client will open. No data is sent to a server.",
+    "sentError": "Could not prepare the email",
     "favoriteAdded": "Added to favorites",
     "favoriteRemoved": "Removed from favorites",
-    "downloadSoon": "Downloads appear once storage is connected",
+    "downloadSoon": "The build is not published yet",
     "adminAction": "Action executed",
     "adminActionBody": "This is a placeholder — real CRUD operations appear once the API is connected.",
     "copied": "Copied",
@@ -474,45 +555,42 @@
     "hero": {
       "title": "MacFlow",
       "tagline": "Live Wallpaper for Mac",
-      "description": "The live wallpaper app for Mac that won't touch your battery.",
-      "descriptionSecond": "Lock Screen support, native Swift — no subscription, low CPU, no login.",
+      "description": "Live wallpapers for your desktop, Lock Screen and Screen Saver — in one native app.",
+      "descriptionSecond": "Per-display scenes, playlists, automations and the Bend effect. No subscription and no hidden charges.",
       "download": "Download for macOS",
       "watchDemo": "Watch Demo",
-      "noSubscriptions": "No subscriptions. Install via",
-      "homebrew": "Homebrew",
-      "requires": "Requires macOS 15.0 or later.",
-      "copyCommand": "Copy install command",
-      "copied": "Copied",
+      "noSubscriptions": "No auto-renewal.",
+      "requires": "Requires macOS 26 (Tahoe) or later.",
       "unlock": "Click to unlock",
-      "notificationTitle": "MacFlow Supports Lock Screen",
-      "notificationBody": "Add live wallpapers to your lock screen.",
+      "notificationTitle": "MacFlow supports Lock Screen",
+      "notificationBody": "The Lock Screen continues the current wallpaper.",
       "personalFolder": "Personal Stuff",
-      "personalPopup": "Privacy Please 😭"
+      "personalPopup": "Privacy first"
     },
     "demo": {
       "label": "Demo",
       "title": "Watch it in action",
-      "subtitle": "See MacFlow in motion: 4K live wallpapers on your Mac, built to stay light on CPU and battery."
+      "subtitle": "Live wallpapers in motion: desktop, Lock Screen and Screen Saver."
     },
     "lockScreen": {
       "label": "Lock Screen",
-      "title": "Customize Your Lock Screen",
-      "subtitle": "Personalize your Mac with stunning live wallpapers that extend to your lock screen."
+      "title": "Lock Screen in motion",
+      "subtitle": "The Lock Screen continues the current desktop wallpaper when this mode is on."
     },
     "gallery": {
       "label": "Gallery",
-      "title": "Wallpapers you'll love",
-      "subtitle": "A growing collection of cinematic live wallpapers, curated for quality and performance.",
+      "title": "Scenes you'll love",
+      "subtitle": "Examples of live wallpapers you can set in the app.",
       "link": "Get all wallpapers in the app"
     },
     "stats": {
       "label": "MacFlow Stats",
       "title": "Built to feel alive",
-      "subtitle": "Real numbers from the app and the catalog.",
+      "subtitle": "Verified numbers from the app.",
       "items": {
-        "wallpapers": "4K wallpapers in the catalog",
-        "categories": "categories for every mood",
-        "resolution": "maximum resolution",
+        "surfaces": "surfaces",
+        "effects": "Bend effects",
+        "sounds": "ambient sounds",
         "trial": "hours of free trial"
       }
     },
@@ -520,61 +598,61 @@
       "label": "Features",
       "title": "Everything you need.",
       "titleAccent": "Nothing you don't.",
-      "subtitle": "MacFlow is engineered for performance, privacy, and simplicity."
+      "subtitle": "Scenes, playlists, automations and effects — without unnecessary settings."
     },
     "works": {
       "label": "Works with",
       "items": {
         "macos": {
-          "name": "macOS 15+",
-          "note": "Sequoia & Tahoe"
+          "name": "macOS 26+",
+          "note": "Tahoe"
         },
         "silicon": {
           "name": "Apple Silicon",
-          "note": "M1–M4 native"
+          "note": "Native"
         },
         "displays": {
-          "name": "4K Displays",
+          "name": "Displays",
           "note": "Retina & external"
         },
         "multi": {
           "name": "Multi-Monitor",
-          "note": "Per-screen wallpapers"
+          "note": "2–3 screens"
         }
       }
     },
     "testimonials": {
-      "label": "Loved by Users",
+      "label": "Reviews",
       "title": "What people are saying",
       "subtitle": "Impressions from people who use MacFlow every day.",
       "items": {
         "one": {
-          "text": "I've tried a lot of live wallpaper apps, but MacFlow is the first one that actually feels native to macOS. Clean UI, beautiful 4K wallpapers, and zero distractions like ads or sign-ups.",
+          "text": "I set MacFlow on my MacBook and forgot about stock wallpapers. The Bend effect when closing the lid looks exactly as promised.",
           "name": "Artem Kovalev",
           "role": "iOS developer"
         },
         "two": {
-          "text": "I love that the catalog is small but every clip is genuinely high quality. The previews don't lie — what you see on the site is exactly what you get on your desktop. Bought Premium and never looked back.",
+          "text": "I love building a playlist for every mood and switching it on a schedule. The previews don't lie.",
           "name": "Marina Sokolova",
           "role": "Designer"
         },
         "three": {
-          "text": "Set a moody “Rain at the window” loop as my desktop and my MacBook got quieter — the video is decoded through VideoToolbox instead of the CPU. The 24-hour trial was enough to decide.",
+          "text": "Set a rainy window loop and turned on battery saver. My laptop got quieter.",
           "name": "Igor Dementyev",
           "role": "Student"
         },
         "four": {
-          "text": "Great curation and a clean interface. Prices in rubles are a nice touch. I would love more playlist control from the site, but the app handles that even better.",
+          "text": "Clean interface and prices in roubles. I would love more playlist control from the site, but the app handles that better.",
           "name": "Olga Veselova",
           "role": "Video editor"
         },
         "five": {
-          "text": "Live wallpapers on the lock screen are something no built-in macOS tool can do. The app is stable on macOS 15 and the lid-fold animation looks stunning.",
+          "text": "Live wallpapers on the lock screen are something the built-in macOS tool cannot do. It runs reliably on macOS 26.",
           "name": "Dmitry Orlov",
           "role": "System administrator"
         },
         "six": {
-          "text": "Being able to import my own clips matters. I build playlists for every mood — rain, sunset, city — and the app is remarkably gentle on the battery.",
+          "text": "Being able to import my own clips matters. I build playlists for rain, sunset and city moods.",
           "name": "Alina Nesterova",
           "role": "Photographer"
         }
@@ -591,12 +669,12 @@
     "cta": {
       "title": "Ready to transform",
       "titleAccent": "your Mac experience?",
-      "description": "Join thousands of Mac users enjoying cinematic live wallpapers. Download free and get started in seconds.",
+      "description": "Download MacFlow and try it for 24 hours. Scenes, playlists and the Bend effect — no subscription.",
       "download": "Download for macOS",
       "watchDemo": "Watch Demo",
-      "trust1": "No login required",
+      "trust1": "No card for the trial",
       "trust2": "24-hour free trial",
-      "trust3": "macOS 15.0+"
+      "trust3": "macOS 26+"
     }
   }
 }

@@ -17,8 +17,6 @@ type LockScreenHeroProps = {
 const APPLE_PATH =
   'M17.05 20.28c-.98.95-2.05.88-3.08.4-1.09-.5-2.08-.48-3.24 0-1.44.62-2.2.44-3.06-.4C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z';
 
-const BREW_COMMAND = 'brew install macflow';
-
 function GlassFilter() {
   return (
     <svg style={{ display: 'none' }} aria-hidden="true">
@@ -83,16 +81,12 @@ export function LockScreenHero({ heroMedia, folders, demoHref }: LockScreenHeroP
   const [toastVisible, setToastVisible] = useState(false);
   const [activeFolder, setActiveFolder] = useState<string | null>(null);
   const [popupVisible, setPopupVisible] = useState(false);
-  const [brewOpen, setBrewOpen] = useState(false);
-  const [brewCopied, setBrewCopied] = useState(false);
   const [clock, setClock] = useState('12:00');
   const [date, setDate] = useState('');
 
   const relockTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const popupTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const brewTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const copiedTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const clearRelock = useCallback(() => {
     if (relockTimer.current) {
@@ -131,8 +125,6 @@ export function LockScreenHero({ heroMedia, folders, demoHref }: LockScreenHeroP
       clearRelock();
       if (toastTimer.current) clearTimeout(toastTimer.current);
       if (popupTimer.current) clearTimeout(popupTimer.current);
-      if (brewTimer.current) clearTimeout(brewTimer.current);
-      if (copiedTimer.current) clearTimeout(copiedTimer.current);
     },
     [clearRelock],
   );
@@ -184,17 +176,6 @@ export function LockScreenHero({ heroMedia, folders, demoHref }: LockScreenHeroP
     setPopupVisible(true);
     if (popupTimer.current) clearTimeout(popupTimer.current);
     popupTimer.current = setTimeout(() => setPopupVisible(false), 3000);
-  };
-
-  const copyBrew = async () => {
-    try {
-      await navigator.clipboard.writeText(BREW_COMMAND);
-      setBrewCopied(true);
-      if (copiedTimer.current) clearTimeout(copiedTimer.current);
-      copiedTimer.current = setTimeout(() => setBrewCopied(false), 2000);
-    } catch {
-      /* clipboard может быть недоступен без https */
-    }
   };
 
   const media = current ?? heroMedia;
@@ -459,83 +440,7 @@ export function LockScreenHero({ heroMedia, folders, demoHref }: LockScreenHeroP
 
         <div className="disclaimers animate-slide-up">
           <p>
-            {t('noSubscriptions')}{' '}
-            <span
-              className={`disclaimer-brew-wrap ${brewOpen ? 'disclaimer-brew-wrap--tooltip-open' : ''}`}
-              onMouseEnter={() => {
-                if (brewTimer.current) clearTimeout(brewTimer.current);
-                setBrewOpen(true);
-              }}
-              onMouseLeave={() => {
-                brewTimer.current = setTimeout(() => setBrewOpen(false), 200);
-              }}
-              onFocus={() => setBrewOpen(true)}
-              onBlur={(event) => {
-                if (!event.currentTarget.contains(event.relatedTarget as Node)) {
-                  setBrewOpen(false);
-                }
-              }}
-            >
-              <a
-                href="https://brew.sh"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="disclaimer-brew-link"
-              >
-                {t('homebrew')}
-              </a>
-              <span className="disclaimer-brew-tooltip" role="tooltip">
-                <code className="disclaimer-brew-cmd" aria-label={BREW_COMMAND}>
-                  <span className="disclaimer-brew-prompt">$</span>
-                  <span className="disclaimer-brew-bin">brew</span>
-                  <span className="disclaimer-brew-kw">install</span>
-                  <span className="disclaimer-brew-arg">macflow</span>
-                </code>
-                <span className="disclaimer-brew-divider" aria-hidden="true" />
-                <button
-                  type="button"
-                  className="disclaimer-brew-copy"
-                  aria-label={brewCopied ? t('copied') : t('copyCommand')}
-                  data-copied={brewCopied ? 'true' : undefined}
-                  onClick={(event) => {
-                    event.preventDefault();
-                    event.stopPropagation();
-                    void copyBrew();
-                  }}
-                >
-                  {brewCopied ? (
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                      <path
-                        d="M5 13l4 4L19 7"
-                        stroke="currentColor"
-                        strokeWidth="2.2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  ) : (
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                      <rect
-                        x="9"
-                        y="9"
-                        width="13"
-                        height="13"
-                        rx="2"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                      />
-                      <path
-                        d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
-                      />
-                    </svg>
-                  )}
-                </button>
-              </span>
-            </span>
-            .
+            {t('noSubscriptions')}
             <br />
             {t('requires')}
           </p>

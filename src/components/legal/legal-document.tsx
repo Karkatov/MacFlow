@@ -58,6 +58,15 @@ export async function LegalDocumentView({ document }: { document: LegalDocument 
           </Reveal>
         )}
 
+        <Reveal>
+          <p
+            role="note"
+            className="mt-4 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 text-xs leading-relaxed text-amber-200/90"
+          >
+            {t('reviewNotice')}
+          </p>
+        </Reveal>
+
         <div className="mt-10 space-y-10">
           {document.sections.map((section, index) => (
             <Reveal key={section.id} direction={index % 2 === 0 ? 'right' : 'left'} delay={0.02}>

@@ -41,6 +41,9 @@ export default async function AdminPage({ params }: { params: Promise<{ locale: 
   const t = await getTranslations('admin');
   // Никакого пароля по умолчанию: без ADMIN_PASSWORD админка не откроется.
   const password = process.env.ADMIN_PASSWORD ?? '';
+  // В статической сборке хеш пароля попал бы в публичный HTML. Не публикуем его.
+  const isStaticExport = process.env.NEXT_OUTPUT === 'export';
+  const passwordHash = isStaticExport ? '' : hashPassword(password);
 
   return (
     <div className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 lg:py-16">
@@ -55,11 +58,13 @@ export default async function AdminPage({ params }: { params: Promise<{ locale: 
 
       <Reveal delay={0.08} direction="scale">
         <div className="mt-10">
-          <AdminPanel
-            passwordHash={hashPassword(password)}
-            wallpapers={mockWallpapers}
-            users={mockUsers}
-          />
+          {isStaticExport ? (
+            <p className="border-border/60 bg-card/40 text-muted-foreground rounded-2xl border p-5 text-sm leading-relaxed backdrop-blur-xl">
+              {t('staticNotice')}
+            </p>
+          ) : (
+            <AdminPanel passwordHash={passwordHash} wallpapers={mockWallpapers} users={mockUsers} />
+          )}
         </div>
       </Reveal>
     </div>

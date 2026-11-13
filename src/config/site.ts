@@ -51,17 +51,26 @@ export const siteConfig = {
   },
 
   // ─── Контакты ──────────────────────────────────────────────
+  // support@macflow.ru — адрес из юридического комплекта v0.6.
+  // ПОДТВЕРДИТЬ, что ящик создан и работает, до публикации.
   CONTACTS: {
-    email: 'hello@macflow.app',
-    telegram: '@macflow',
+    email: 'support@macflow.ru',
+    /** Telegram не подтверждён — не публикуем ссылку, пока аккаунт не создан. */
+    telegram: '',
   },
 
-  // ─── Реквизиты (ПЛЕЙСХОЛДЕРЫ — заполнить перед публикацией) ─
+  // ─── Реквизиты (ПЛЕЙСХОЛДЕРЫ — заполнить и проверить юристом) ─
+  // Продавец — физическое лицо на НПД. ИНН, адрес и домен не подтверждены,
+  // поэтому здесь намеренно оставлены понятные placeholders.
   LEGAL: {
-    inn: '000000000000',
-    ogrnip: '000000000000000',
-    address: 'г. Москва, ул. Примерная, д. 1',
-    email: 'hello@macflow.app',
+    seller: 'Александр Каркатов',
+    status: 'физическое лицо, применяющее НПД',
+    inn: '[УКАЗАТЬ И ПРОВЕРИТЬ ИНН]',
+    address: '[УКАЗАТЬ АДРЕС ДЛЯ ЮРИДИЧЕСКИ ЗНАЧИМЫХ СООБЩЕНИЙ]',
+    email: 'support@macflow.ru',
+    domain: '[ПОДТВЕРДИТЬ ДОМЕН]',
+    /** Пометка для страниц и документов: реквизиты требуют проверки. */
+    verified: false,
   },
 
   // ─── Приложение ────────────────────────────────────────────
@@ -69,9 +78,11 @@ export const siteConfig = {
     name: 'MacFlow',
     bundleId: 'com.macflow.app',
     version: '1.0.0',
-    minMacOS: '15.0',
-    /** Live Lock Screen и заставка требуют macOS 26 (Tahoe) */
+    /** Package.swift: .macOS(.v26) — приложение требует macOS 26 (Tahoe). */
+    minMacOS: '26.0',
     minMacOSAdvanced: '26.0',
+    /** Сборка DMG ещё не опубликована. Кнопки скачивания должны быть честно отключены. */
+    downloadAvailable: false,
     downloadUrl: '/download/MacFlow.dmg',
     downloadUrlUniversal: '/download/MacFlow-universal.dmg',
   },
@@ -125,11 +136,24 @@ export const pricing = {
   trialHours: 24,
   lifetime: 890,
   yearly: 490,
-  /** Скидочная цена Premium внутри пробного периода. */
+  /** Скидочная цена Premium внутри пробного периода (условия промо не утверждены). */
   trialDiscount: 690,
   /** Максимальный размер скидки в процентах (690 ₽ вместо 890 ₽ = −22%). */
   trialDiscountPercent: 22,
+  /** Один цифровой пак. Состав и права на материалы требуют проверки. */
+  pack: 99,
 } as const;
+
+/**
+ * Необязательные cookie-технологии.
+ *
+ * Пока аналитика не настроена (ID пустые), баннер согласия не показывается:
+ * запускать необязательные скрипты нечего. Настройки cookie при этом всегда
+ * доступны из футера.
+ */
+export const optionalCookiesConfigured = Boolean(
+  siteConfig.ANALYTICS.YM_ID || siteConfig.ANALYTICS.GA_ID,
+);
 
 /** Количество активов на одной странице каталога. */
 export const PAGE_SIZE = 12;

@@ -1,132 +1,230 @@
 import type { LegalDocument, Locale } from './types';
+import { siteConfig, pricing } from '@/config/site';
 
-/** Публичная оферта. */
+const SELLER = siteConfig.LEGAL.seller;
+const EMAIL = siteConfig.CONTACTS.email;
+
+/**
+ * Публичная оферта: Premium и цифровые паки.
+ *
+ * Рабочая редакция по юридическому комплекту v0.6. Цены и реквизиты требуют
+ * сверки с checkout. Требует проверки юристом и налоговым специалистом.
+ */
 export const publicOffer: Record<Locale, LegalDocument> = {
   ru: {
     title: 'Публичная оферта',
-    updatedAt: '2026-10-23',
+    updatedAt: '2026-11-12',
     intro:
-      'Настоящий документ является предложением заключить лицензионный договор на изложенных ниже условиях.',
+      'Настоящий документ является предложением заключить лицензионный договор на изложенных ниже условиях. Он охватывает Premium и отдельные цифровые паки. Рабочая редакция: цены, реквизиты и порядок оплаты требуют подтверждения.',
     sections: [
       {
-        id: 'terms',
-        title: '1. Термины',
-        list: [
-          'Программа — программа для ЭВМ «MacFlow» для macOS, включая собственный код, интерфейс и компоненты, права на которые принадлежат Лицензиару либо используются им на законном основании.',
-          'Контент — видео, изображения, заставки и иные материалы, поставляемые вместе с Программой. Права на материалы определяются правами соответствующих правообладателей.',
-          'Лицензиат — физическое лицо, приобретающее право использовать Программу для личных целей.',
-          'Лицензия — простая (неисключительная) лицензия в пределах, прямо указанных в оферте и выбранном тарифе.',
-          'Сайт — сайт, указанный в реквизитах Лицензиара.',
+        id: 'seller',
+        title: '1. Продавец',
+        paragraphs: [
+          `Продавец: ${SELLER}, физическое лицо, применяющее налог на профессиональный доход.`,
+          `ИНН: ${siteConfig.LEGAL.inn}. Адрес для юридически значимых сообщений: ${siteConfig.LEGAL.address}. Email: ${EMAIL}. Сайт: ${siteConfig.LEGAL.domain}.`,
+          'Продавец предоставляет права только в объёме, которым законно располагает.',
         ],
       },
       {
-        id: 'subject',
-        title: '2. Предмет договора',
+        id: 'product',
+        title: '2. Продукт и предмет',
         paragraphs: [
-          '2.1. Лицензиар предоставляет Лицензиату за вознаграждение простую (неисключительную) лицензию на установку и использование Программы на условиях выбранного тарифа. Исключительные права не отчуждаются.',
-          '2.2. Разрешается устанавливать, запускать и использовать Программу на устройстве, соответствующем опубликованным системным требованиям, для личных некоммерческих целей.',
-          '2.3. Пользователь вправе добавлять собственные файлы в качестве обоев, если обладает необходимыми правами на эти файлы.',
-          '2.4. Лицензия не предоставляет прав на копирование, распространение или публичный показ стороннего Контента вне предусмотренного функционала Программы.',
-        ],
-      },
-      {
-        id: 'tariffs',
-        title: '3. Тарифы, срок и обновления',
-        paragraphs: [
-          '3.1. Цена, срок лицензии, включённые функции и условия обновлений отображаются на Сайте до оплаты и фиксируются в подтверждении заказа.',
-          '3.2. Если тариф прямо обозначен как бессрочный (Lifetime), право использовать приобретённую версию Программы предоставляется бессрочно. Бессрочность не означает обязательство выпускать обновления бессрочно.',
-          '3.3. Новая редакция оферты применяется к новым заказам. Она не изменяет задним числом уже предоставленную лицензию.',
+          'MacFlow — программа для macOS, распространяемая с сайта в формате DMG. Premium — лицензия на функции программы.',
+          'Пак — самостоятельный цифровой набор файлов, оформляемый по отдельным условиям. Покупка Premium не включает платные паки; покупка пака не активирует Premium.',
+          'Состав Premium-функций указан на странице цен и в приложении до оплаты.',
         ],
       },
       {
         id: 'acceptance',
-        title: '4. Заключение договора и акцепт',
+        title: '3. Акцепт',
         paragraphs: [
-          '4.1. Акцепт осуществляется оплатой выбранного тарифа после предоставления доступа к оферте и явного подтверждения согласия с ней.',
-          '4.2. Договор считается заключённым в момент, определяемый применимым законодательством и фактическим порядком оформления заказа.',
+          'До оплаты Покупателю доступны сведения о продавце, свойствах и системных требованиях продукта, цене, сроке, составе функций, ограничениях, способе получения, лицензии и порядке обращений.',
+          'Чекбоксы не отмечаются заранее. Сервер фиксирует версию документов, дату и время, заказ, продукт, цену и подтверждение.',
+          'Возврат пользователя на страницу «успешно» сам по себе не подтверждает оплату: заказ считается оплаченным после серверной проверки подлинного уведомления провайдера.',
         ],
       },
       {
-        id: 'payment',
-        title: '5. Оплата и предоставление доступа',
+        id: 'price',
+        title: '4. Цена и оплата',
         paragraphs: [
-          '5.1. Оплата производится в рублях через платёжный сервис, указанный на Сайте.',
-          '5.2. Доступ предоставляется после подтверждения успешной оплаты способом, указанным на Сайте.',
+          `Рабочие цены, подлежащие подтверждению: годовой Premium — ${pricing.yearly} ₽; бессрочный Premium — ${pricing.lifetime} ₽; промо — ${pricing.trialDiscount} ₽; один пак — ${pricing.pack} ₽.`,
+          'Применяется сумма, показанная в checkout непосредственно перед оплатой. Промо-цена действует только при отображении предложения и раскрытии условий до оплаты.',
+          'Оплата проходит через внешний интерфейс платёжного провайдера. Продавец не запрашивает и не хранит полный номер карты, CVV/CVC, PIN или одноразовые банковские коды.',
+          'Формирование и передача чека НПД, номенклатура и порядок возврата согласуются с налоговым специалистом и провайдером.',
         ],
       },
       {
-        id: 'restrictions',
-        title: '6. Ограничения использования',
+        id: 'yearly',
+        title: '5. Годовой Premium',
         paragraphs: [
-          '6.1. Без разрешения правообладателя Лицензиат не вправе распространять Программу, передавать ключи третьим лицам, сдавать её в аренду, перепродавать доступ, удалять уведомления об авторских правах или использовать Программу для нарушения закона и прав третьих лиц.',
-          '6.2. Ограничения не применяются в той мере, в какой действие прямо разрешено императивными нормами законодательства РФ.',
+          'Годовой Premium действует 12 месяцев с момента серверной активации после подтверждения оплаты.',
+          'Автоматического продления и автоматического списания нет. Для нового периода нужна новая покупка.',
+          'По окончании срока Premium-функции могут стать недоступны. Это не прекращает права на отдельно купленные паки и не является основанием удалять локальные файлы.',
         ],
       },
       {
-        id: 'returns',
-        title: '7. Возвраты и претензии',
+        id: 'lifetime',
+        title: '6. Бессрочный Premium',
         paragraphs: [
-          '7.1. Права потребителя, которые нельзя ограничить договором, сохраняются в полной мере.',
-          '7.2. При проблемах с оплатой, активацией или работой Программы пользователь обращается по контактам Сайта.',
+          'Предоставляет право без ограничения срока использовать набор Premium-функций, доступный на момент покупки, для соответствующей основной версии MacFlow.',
+          'Включает исправления ошибок и улучшения совместимости этого набора. Новые крупные функции, самостоятельные сервисы и новые основные версии могут иметь отдельные условия, но право использовать уже приобретённый набор сохраняется.',
+        ],
+      },
+      {
+        id: 'trial',
+        title: '7. Trial',
+        paragraphs: [
+          'Trial длится 24 часа с момента первого запуска, зарегистрированного сервером. Скачивание и установка не запускают отсчёт. Для начала и регистрации нужен интернет.',
+          'Переустановка сама по себе не должна сбрасывать Trial, насколько это обеспечено реализацией. Поведение уже начатого Trial при обрыве интернета требует отдельного описания после проверки кода.',
+          'Trial и ознакомление с программой не доказывают отсутствие недостатков и не ограничивают права потребителя.',
+        ],
+      },
+      {
+        id: 'packs',
+        title: '8. Цифровые паки',
+        paragraphs: [
+          'Карточка пака до оплаты указывает название, состав и количество файлов, форматы, разрешение и размеры, ориентацию, общий размер загрузки, совместимость, цену, способ получения и срок ссылки.',
+          'После подтверждения оплаты предоставляется ссылка. Она действует 30 календарных дней; в течение срока разрешены повторные скачивания. В течение 12 месяцев с даты покупки поддержка может выдать новую ссылку после проверки заказа.',
+          'Истечение ссылки не прекращает лицензию на уже полученные файлы.',
+          'Покупателю предоставляется личная неисключительная лицензия на использование файлов как обоев на собственных устройствах, в том числе через MacFlow и другие программы, для личных некоммерческих целей.',
+          'Запрещены перепродажа, переиздание, публичное размещение исходников, включение в коммерческие наборы и коммерческое использование без отдельного разрешения. Исключительные права не передаются.',
+          'До публикации каждого пака проверяется происхождение всех изображений, видео, шрифтов, музыки и иных элементов; лицензии и договоры сохраняются.',
+        ],
+      },
+      {
+        id: 'support',
+        title: '9. Поддержка, претензии и возвраты',
+        paragraphs: [
+          `Обращения: ${EMAIL}. Для поиска заказа могут быть запрошены номер заказа и email. Продавец не запрашивает пароли, полные данные карты, CVV/CVC и одноразовые коды.`,
+          'Обращения рассматриваются по существу в соответствии с применимым законодательством. Сам по себе цифровой способ доставки не является универсальным основанием для отказа.',
+          'Trial, активация и скачивание не означают автоматического отказа от законных требований. Условия, ухудшающие положение потребителя по сравнению с обязательными нормами закона, не применяются.',
+          'Возврат производится тем же способом оплаты через провайдера, где это возможно. Срок зачисления также зависит от банка. Корректировка чека НПД согласуется с налоговым специалистом.',
+        ],
+      },
+      {
+        id: 'data',
+        title: '10. Персональные данные',
+        paragraphs: [
+          'Обработка персональных данных регулируется отдельной Политикой. Данные для заказа, оплаты, активации и исполнения закона обрабатываются на соответствующем основании.',
+          'Реклама направляется только при наличии отдельного добровольного согласия, когда оно требуется. Согласие на рекламу не является условием покупки.',
         ],
       },
       {
         id: 'liability',
-        title: '8. Ответственность',
+        title: '11. Ответственность и заключительные положения',
         paragraphs: [
-          '8.1. Ничто в оферте не исключает обязательства или ответственность, которые не могут быть исключены или ограничены законом.',
-          '8.2. Лицензиар не отвечает за файлы, добавленные пользователем, в той мере, в какой это допускается законом.',
-        ],
-      },
-      {
-        id: 'personal',
-        title: '9. Персональные данные',
-        paragraphs: [
-          '9.1. Обработка персональных данных осуществляется по опубликованной Политике обработки персональных данных и законодательству РФ.',
-        ],
-      },
-      {
-        id: 'ip',
-        title: '10. Интеллектуальная собственность',
-        paragraphs: [
-          '10.1. Лицензиар предоставляет только те права на Программу и материалы, которыми законно располагает. Права на сторонние компоненты и Контент регулируются соответствующими лицензиями.',
-        ],
-      },
-      {
-        id: 'final',
-        title: '11. Заключительные положения',
-        paragraphs: [
-          '11.1. К договору применяется законодательство РФ с учётом обязательных норм защиты прав потребителей.',
-          '11.2. Претензии направляются по контактам Лицензиара.',
+          'Стороны несут ответственность по законодательству Российской Федерации. Ничто не исключает ответственность, которую нельзя исключить или ограничить законом.',
+          'Новая редакция применяется к новым заказам и не ухудшает задним числом права по ранее оплаченным продуктам.',
         ],
       },
     ],
   },
   en: {
-    title: 'Public Offer Agreement',
-    updatedAt: '2026-10-23',
+    title: 'Public Offer',
+    updatedAt: '2026-11-12',
     intro:
-      'This document is an offer to enter into a license agreement on the terms set forth below.',
+      'This document is an offer to conclude a license agreement on the terms below. It covers Premium and separate digital packs. Working draft: prices, details and payment procedure require confirmation.',
     sections: [
       {
-        id: 'subject',
-        title: '1. Subject',
+        id: 'seller',
+        title: '1. Seller',
         paragraphs: [
-          'The Licensor grants the Licensee a non-exclusive license to use the MacFlow application under the terms of the selected tariff.',
+          `Seller: ${SELLER}, an individual applying the self-employment tax regime.`,
+          `INN: ${siteConfig.LEGAL.inn}. Address for legally significant communications: ${siteConfig.LEGAL.address}. Email: ${EMAIL}. Site: ${siteConfig.LEGAL.domain}.`,
+          'The Seller grants rights only to the extent it lawfully holds them.',
         ],
       },
       {
-        id: 'payment',
-        title: '2. Payment and Access',
+        id: 'product',
+        title: '2. Product and subject',
         paragraphs: [
-          'Payment is made in rubles via the payment service specified on the site. Access is granted after successful payment confirmation.',
+          'MacFlow is a macOS app distributed from the site as a DMG. Premium is a license for the app features.',
+          'A pack is a standalone digital file set governed by separate terms. Buying Premium does not include paid packs; buying a pack does not activate Premium.',
+          'The Premium feature set is shown on the pricing page and in the app before payment.',
         ],
       },
       {
-        id: 'final',
-        title: '3. Final Provisions',
+        id: 'acceptance',
+        title: '3. Acceptance',
         paragraphs: [
-          'Russian law applies to the agreement, taking into account mandatory consumer protection rules.',
+          'Before payment, the Buyer has access to information about the seller, the product properties and system requirements, price, term, feature set, limitations, delivery method, license and complaint procedure.',
+          'Checkboxes are not pre-ticked. The server records the document version, date and time, order, product, price and confirmation.',
+          'Returning to a “success” page does not by itself confirm payment: an order is paid after the server verifies a genuine provider notification.',
+        ],
+      },
+      {
+        id: 'price',
+        title: '4. Price and payment',
+        paragraphs: [
+          `Working prices subject to confirmation: annual Premium — ${pricing.yearly} ₽; Premium forever — ${pricing.lifetime} ₽; promo — ${pricing.trialDiscount} ₽; one pack — ${pricing.pack} ₽.`,
+          'The amount shown in the checkout immediately before payment applies. The promo price is valid only when the offer is displayed and its terms are disclosed before payment.',
+          'Payment is made through the external interface of the payment provider. The Seller does not request or store the full card number, CVV/CVC, PIN or one-time banking codes.',
+          'Self-employment tax receipt generation and transfer, nomenclature and refund procedure are agreed with a tax specialist and the provider.',
+        ],
+      },
+      {
+        id: 'yearly',
+        title: '5. Annual Premium',
+        paragraphs: [
+          'Annual Premium lasts 12 months from server activation after payment confirmation.',
+          'There is no automatic renewal or automatic charge. A new period requires a new purchase.',
+          'When the term ends, Premium features may become unavailable. This does not terminate rights to separately purchased packs and is not a reason to delete local files.',
+        ],
+      },
+      {
+        id: 'lifetime',
+        title: '6. Premium forever',
+        paragraphs: [
+          'Grants the right to use, without a time limit, the Premium feature set available at the time of purchase for the corresponding major version of MacFlow.',
+          'It includes bug fixes and compatibility improvements for that set. New major features, standalone services and new major versions may have separate terms, but the right to use the already purchased set is preserved.',
+        ],
+      },
+      {
+        id: 'trial',
+        title: '7. Trial',
+        paragraphs: [
+          'The Trial lasts 24 hours from the first launch registered by the server. Downloading and installing do not start the countdown. Internet is required to start and register.',
+          'Reinstallation should not by itself reset the Trial, to the extent implemented. The behaviour of an already started Trial when the connection drops requires a separate description after code review.',
+          'The Trial and familiarisation with the app do not prove the absence of defects and do not limit consumer rights.',
+        ],
+      },
+      {
+        id: 'packs',
+        title: '8. Digital packs',
+        paragraphs: [
+          'Before payment, a pack card states the title, contents and number of files, formats, resolution and dimensions, orientation, total download size, compatibility, price, delivery method and link term.',
+          'After payment confirmation, a link is provided. It is valid for 30 calendar days; repeated downloads are allowed during that period. Within 12 months of purchase, support may issue a new link after verifying the order.',
+          'Expiry of the link does not terminate the license for files already received.',
+          'The Buyer receives a personal non-exclusive license to use the files as wallpapers on their own devices, including via MacFlow and other apps, for personal non-commercial purposes.',
+          'Resale, re-publication, public posting of source files, inclusion in commercial sets and commercial use without separate permission are prohibited. Exclusive rights are not transferred.',
+          'Before each pack is published, the origin of all images, videos, fonts, music and other elements is verified; licenses and agreements are retained.',
+        ],
+      },
+      {
+        id: 'support',
+        title: '9. Support, claims and refunds',
+        paragraphs: [
+          `Requests: ${EMAIL}. An order number and email may be requested to locate the order. The Seller does not request passwords, full card details, CVV/CVC or one-time codes.`,
+          'Requests are considered on their merits under applicable law. Digital delivery alone is not a universal ground for refusal.',
+          'The Trial, activation and download are not an automatic waiver of lawful claims. Terms that worsen the consumer’s position compared to mandatory law do not apply.',
+          'Refunds are made via the original payment method through the provider where possible. Crediting time also depends on the bank. Adjustment of the self-employment tax receipt is agreed with a tax specialist.',
+        ],
+      },
+      {
+        id: 'data',
+        title: '10. Personal data',
+        paragraphs: [
+          'Personal data processing is governed by a separate Policy. Data for ordering, payment, activation and legal compliance is processed on the appropriate basis.',
+          'Advertising is sent only with separate voluntary consent where required. Consent to advertising is not a condition of purchase.',
+        ],
+      },
+      {
+        id: 'liability',
+        title: '11. Liability and final provisions',
+        paragraphs: [
+          'The parties are liable under the laws of the Russian Federation. Nothing excludes liability that cannot be excluded or limited by law.',
+          'A new revision applies to new orders and does not retroactively worsen rights under previously paid products.',
         ],
       },
     ],

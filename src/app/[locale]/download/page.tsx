@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { Apple, CheckCircle2, Cpu, Download, HardDrive, MonitorSmartphone } from 'lucide-react';
+import { Apple, CheckCircle2, Cpu, Download, HardDrive, Info } from 'lucide-react';
 import { routing, type Locale } from '@/i18n/routing';
+import { Link } from '@/i18n/navigation';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { siteConfig } from '@/config/site';
 import { Button } from '@/components/ui/button';
@@ -32,25 +33,7 @@ export default async function DownloadPage({ params }: { params: Promise<{ local
   setRequestLocale(locale);
 
   const t = await getTranslations('download');
-
-  const builds = [
-    {
-      id: 'universal',
-      name: t('universal'),
-      note: t('universalNote'),
-      url: siteConfig.APP.downloadUrlUniversal,
-      size: '48 МБ',
-      icon: MonitorSmartphone,
-    },
-    {
-      id: 'silicon',
-      name: t('silicon'),
-      note: t('siliconNote'),
-      url: siteConfig.APP.downloadUrl,
-      size: '26 МБ',
-      icon: Cpu,
-    },
-  ];
+  const nav = await getTranslations('nav');
 
   const requirements = [
     { icon: Apple, label: t('requirementsTitle'), value: t('macos') },
@@ -72,37 +55,67 @@ export default async function DownloadPage({ params }: { params: Promise<{ local
         </header>
       </Reveal>
 
-      {/* Сборки */}
-      <StaggerGroup className="mt-12 grid gap-5 sm:grid-cols-2">
-        {builds.map((build, index) => (
-          <StaggerItem
-            key={build.id}
-            className="h-full"
-            direction={index % 2 === 0 ? 'left' : 'right'}
-          >
-            <div className="border-border/70 bg-card/50 flex h-full flex-col rounded-3xl border p-6 backdrop-blur-xl">
-              <span className="bg-brand/10 text-brand-foreground ring-brand/20 flex size-11 items-center justify-center rounded-xl ring-1">
-                <build.icon className="size-5" aria-hidden="true" />
-              </span>
-
-              <h2 className="text-foreground mt-4 text-base font-semibold">{build.name}</h2>
-              <p className="text-muted-foreground mt-2 flex-1 text-sm leading-relaxed">
-                {build.note}
+      {/* Статус сборки */}
+      <Reveal direction="scale">
+        <div className="border-brand/25 bg-brand/8 mt-10 rounded-3xl border p-6 backdrop-blur-xl sm:p-8">
+          <div className="flex items-start gap-4">
+            <span className="bg-brand/15 text-brand-foreground flex size-11 shrink-0 items-center justify-center rounded-xl">
+              <Info className="size-5" aria-hidden="true" />
+            </span>
+            <div>
+              <p className="text-muted-foreground text-xs tracking-[0.14em] uppercase">
+                {t('statusTitle')}
               </p>
-
-              <p className="text-muted-foreground mt-4 text-xs">
-                {t('version')}: {siteConfig.APP.version} · {t('size')}: {build.size}
+              <p className="text-foreground mt-1 text-lg font-semibold">{t('unavailable')}</p>
+              <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
+                {t('unavailableBody')}
               </p>
+              <p className="text-muted-foreground mt-2 text-xs">{t('statusValue')}</p>
+            </div>
+          </div>
+        </div>
+      </Reveal>
 
+      {/* Сборка */}
+      <StaggerGroup className="mt-8 grid gap-5">
+        <StaggerItem className="h-full" direction="left">
+          <div className="border-border/70 bg-card/50 flex h-full flex-col rounded-3xl border p-6 backdrop-blur-xl sm:p-8">
+            <span className="bg-brand/10 text-brand-foreground ring-brand/20 flex size-11 items-center justify-center rounded-xl ring-1">
+              <Cpu className="size-5" aria-hidden="true" />
+            </span>
+
+            <h2 className="text-foreground mt-4 text-base font-semibold">{t('universal')}</h2>
+            <p className="text-muted-foreground mt-2 flex-1 text-sm leading-relaxed">
+              {t('universalNote')}
+            </p>
+
+            <p className="text-muted-foreground mt-4 text-xs">
+              {t('version')}: {siteConfig.APP.version} · {t('size')}: {t('sizePending')}
+            </p>
+
+            {siteConfig.APP.downloadAvailable ? (
               <Button asChild variant="gradient" size="lg" className="mt-4">
-                <a href={build.url} download>
+                <a href={siteConfig.APP.downloadUrl} download>
                   <Download className="size-4" aria-hidden="true" />
                   {t('button')}
                 </a>
               </Button>
-            </div>
-          </StaggerItem>
-        ))}
+            ) : (
+              <Button
+                type="button"
+                variant="secondary"
+                size="lg"
+                className="mt-4 cursor-not-allowed"
+                disabled
+                aria-disabled="true"
+                title={t('unavailable')}
+              >
+                <Download className="size-4" aria-hidden="true" />
+                {t('button')}
+              </Button>
+            )}
+          </div>
+        </StaggerItem>
       </StaggerGroup>
 
       {/* Требования */}
@@ -162,6 +175,17 @@ export default async function DownloadPage({ params }: { params: Promise<{ local
           <p className="text-muted-foreground mx-auto mt-2 max-w-xl text-sm leading-relaxed">
             {t('faqBody')}
           </p>
+          <p className="text-muted-foreground mx-auto mt-3 max-w-xl text-sm leading-relaxed">
+            {t('supportNote')}
+          </p>
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+            <Button asChild variant="gradient">
+              <Link href="/support">{t('supportCta')}</Link>
+            </Button>
+            <Button asChild variant="outline">
+              <Link href="/pricing">{nav('pricing')}</Link>
+            </Button>
+          </div>
           <p className="text-muted-foreground/80 mt-4 text-xs">{t('note')}</p>
         </div>
       </Reveal>

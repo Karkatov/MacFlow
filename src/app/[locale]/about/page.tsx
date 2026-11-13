@@ -37,15 +37,15 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   const t = await getTranslations('about');
 
   const screenshots = [
-    { src: cdnUrl('/placeholders/screenshots/app-main.svg'), label: 'Основное окно' },
-    { src: cdnUrl('/placeholders/screenshots/app-player.svg'), label: 'Плеер' },
-    { src: cdnUrl('/placeholders/screenshots/app-catalog.svg'), label: 'Каталог' },
-    { src: cdnUrl('/placeholders/screenshots/app-bend.svg'), label: 'Эффект Bend' },
+    { src: cdnUrl('/placeholders/screenshots/app-main.svg'), label: t('shotMain') },
+    { src: cdnUrl('/placeholders/screenshots/app-player.svg'), label: t('shotPlayer') },
+    { src: cdnUrl('/placeholders/screenshots/app-catalog.svg'), label: t('shotCatalog') },
+    { src: cdnUrl('/placeholders/screenshots/app-bend.svg'), label: t('shotBend') },
   ];
 
   const requirements = [
-    { icon: Apple, label: t('macos'), value: `macOS ${siteConfig.APP.minMacOS} (Sequoia) и новее` },
-    { icon: Cpu, label: t('chip'), value: t('architecture') },
+    { icon: Apple, label: t('macos'), value: t('macosValue') },
+    { icon: Cpu, label: t('chip'), value: `${t('architecture')} — ${t('architectureNote')}` },
     { icon: Layers3, label: t('extensions'), value: t('extensionsValue') },
     { icon: MonitorSmartphone, label: t('version'), value: siteConfig.APP.version },
   ];

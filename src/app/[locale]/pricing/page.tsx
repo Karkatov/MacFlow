@@ -38,14 +38,17 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
 
   const t = await getTranslations('pricing');
   const tCommon = await getTranslations('common');
+  const tFooter = await getTranslations('footer');
 
   const featureKeys = [
-    'catalog',
-    'lockscreen',
-    'favorites',
-    'updates',
-    'support',
+    'surfaces',
+    'scenes',
+    'playlists',
+    'automations',
     'import',
+    'effects',
+    'energy',
+    'updates',
   ] as const;
 
   const plans = [
@@ -254,6 +257,38 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
                 ))}
               </tbody>
             </table>
+          </div>
+        </Reveal>
+      </section>
+      {/* Примечания к тарифам */}
+      <Reveal direction="left">
+        <div className="border-border/60 bg-card/40 mt-10 space-y-2 rounded-2xl border p-5 text-sm leading-relaxed backdrop-blur-xl">
+          <p className="text-muted-foreground">{t('annualNote')}</p>
+          <p className="text-muted-foreground">{t('lifetimeNote')}</p>
+          <p className="text-muted-foreground">{t('paymentNote')}</p>
+          <p className="text-muted-foreground">{t('devicesNote')}</p>
+          <p className="text-muted-foreground">
+            {t('legalNote')}{' '}
+            <Link
+              href="/legal/offer"
+              className="text-brand-foreground underline underline-offset-2"
+            >
+              {tFooter('offer')}
+            </Link>
+            .
+          </p>
+        </div>
+      </Reveal>
+
+      {/* Цифровые паки */}
+      <section className="mt-16">
+        <h2 className="text-foreground text-display-sm">{t('packsTitle')}</h2>
+
+        <Reveal direction="right">
+          <div className="border-border/70 bg-card/50 mt-6 rounded-2xl border p-6 backdrop-blur-xl">
+            <p className="text-foreground text-lg font-semibold">{t('packsPrice')}</p>
+            <p className="text-muted-foreground mt-2 text-sm leading-relaxed">{t('packsBody')}</p>
+            <p className="text-muted-foreground mt-3 text-xs">{t('packsNote')}</p>
           </div>
         </Reveal>
       </section>

@@ -10,7 +10,6 @@ import { GalleryMarquee } from '@/components/home/gallery-marquee';
 import { StatsSection } from '@/components/home/stats-section';
 import { FeaturesSection } from '@/components/home/features-section';
 import { WorksWithSection } from '@/components/home/works-with-section';
-import { TestimonialsSection } from '@/components/home/testimonials-section';
 import { LaptopSection } from '@/components/home/laptop-section';
 import { FaqSection, type FaqItem } from '@/components/home/faq-section';
 import { CtaSection } from '@/components/home/cta-section';
@@ -25,12 +24,11 @@ export async function generateMetadata({
   params: Promise<{ locale: Locale }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'landing.hero' });
   const tMeta = await getTranslations({ locale, namespace: 'meta' });
 
   return buildMetadata({
     title: tMeta('siteTitle'),
-    description: t('description'),
+    description: tMeta('siteDescription'),
     path: '/',
     locale,
   });
@@ -62,7 +60,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
       <StatsSection />
       <FeaturesSection />
       <WorksWithSection />
-      <TestimonialsSection />
       <LaptopSection />
       <FaqSection items={faqItems} />
       <CtaSection demoHref={demoHref} />

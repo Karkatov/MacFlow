@@ -1,144 +1,172 @@
 import type { LegalDocument, Locale } from './types';
+import { siteConfig } from '@/config/site';
 
-/** Условия использования сайта и приложения (шаблон). */
+const SELLER = siteConfig.LEGAL.seller;
+const EMAIL = siteConfig.CONTACTS.email;
+
+/**
+ * Пользовательское соглашение и лицензия на приложение.
+ *
+ * Рабочая редакция по юридическому комплекту v0.6. Требует проверки юристом.
+ */
 export const termsOfUse: Record<Locale, LegalDocument> = {
   ru: {
-    title: 'Условия использования',
-    updatedAt: '2026-10-01',
+    title: 'Пользовательское соглашение',
+    updatedAt: '2026-11-12',
     intro:
-      'Условия регулируют использование сайта macflow.app и приложения MacFlow для macOS. Продолжая использование, вы принимаете эти условия.',
+      'Соглашение регулирует использование сайта и приложения MacFlow для macOS. Условия покупки Premium изложены в Публичной оферте, условия цифровых паков — в отдельном разделе оферты. Рабочая редакция требует проверки юристом.',
     sections: [
       {
         id: 'subject',
-        title: '1. Предмет договора',
+        title: '1. Предмет',
         paragraphs: [
-          'Исполнитель предоставляет право использования программного обеспечения MacFlow (далее — Программа) на условиях настоящих Условий и Публичной оферты.',
-          'Программа распространяется в виде триала (24 часа) и платных версий: Premium навсегда и Premium на год.',
+          `Лицензиар: ${SELLER}, физическое лицо, применяющее налог на профессиональный доход. Контакт: ${EMAIL}.`,
+          'MacFlow — программа для macOS, распространяемая напрямую с сайта в формате DMG. App Store не используется.',
+          'Соглашение применяется к сайту, приложению, обновлениям и связанным материалам. Исключительные права не отчуждаются.',
         ],
       },
       {
         id: 'license',
         title: '2. Лицензия',
         paragraphs: [
-          'После оплаты Пользователю предоставляется простая (неисключительная) лицензия на использование Программы на срок, указанный при покупке.',
-          'Лицензия Premium «навсегда» распространяется не более чем на три личных компьютера Mac пользователя. Лицензия «на год» — на один Mac.',
+          'Предоставляется простая (неисключительная), непередаваемая лицензия на использование программы в личных целях в пределах оплаченного тарифа.',
+          'Разрешено устанавливать и запускать программу на личных устройствах пользователя, использовать её функции в личных целях и добавлять собственные файлы при наличии прав на них.',
+          'Разрешено создавать резервные копии в пределах, допускаемых законом.',
         ],
       },
       {
-        id: 'requirements',
-        title: '3. Требования к оборудованию',
+        id: 'term',
+        title: '3. Срок действия',
         paragraphs: [
-          'Программа требует macOS 15 (Sequoia) или более позднюю версию. Живые обои на экране блокировки и в заставке доступны начиная с macOS 26 (Tahoe).',
-          'Использование собственных видео и файлов плейлиста возможно только при наличии достаточного свободного места на диске.',
+          'Годовой Premium действует 12 месяцев с момента серверной активации после подтверждения оплаты. Автоматического продления и списаний нет.',
+          'Бессрочный Premium действует без ограничения срока для набора функций, доступного на момент покупки, и соответствующей основной версии. Включены исправления ошибок и улучшения совместимости этого набора.',
+          'Новые крупные функции, самостоятельные сервисы и новые основные версии могут иметь отдельные условия. Право использовать уже приобретённый набор сохраняется.',
+          'Окончание годового Premium само по себе не удаляет локальную библиотеку, файлы и настройки.',
         ],
       },
       {
-        id: 'payment',
-        title: '4. Оплата',
+        id: 'devices',
+        title: '4. Устройства и перенос',
         paragraphs: [
-          'Стоимость указана на странице «Цены» в рублях Российской Федерации. Оплата производится через платёжного провайдера.',
-          'Услуга считается оказанной в момент предоставления доступа к приобретённым материалам.',
+          'Лимит активаций не утверждён и будет показан до оплаты. Устаревшие значения не публикуются.',
+          'При замене Mac лицензия переносится через поддержку. Переустановка приложения или обновление macOS сами по себе не прекращают оплаченную лицензию.',
         ],
       },
       {
-        id: 'obligations',
-        title: '5. Обязанности пользователя',
+        id: 'technical',
+        title: '5. Техническая проверка',
+        paragraphs: [
+          'Проектный принцип — случайный идентификатор установки и криптографическая пара ключей: приватный ключ хранится в macOS Keychain, публичный ключ и серверные даты — на сервере. Серийный номер Mac, MAC-адрес и скрытый аппаратный отпечаток для этого не используются.',
+          'Очистка Keychain или новая учётная запись могут повлиять на идентификатор установки. Абсолютную защиту от повторного запуска Trial Лицензиар не обещает.',
+        ],
+      },
+      {
+        id: 'restrictions',
+        title: '6. Ограничения',
         list: [
-          'не использовать Программу в нарушение законодательства Российской Федерации;',
-          'не распространять Программу и материалы каталога в виде исходных файлов (кроме личного некоммерческого использования);',
-          'не использовать каталог для перепродажи и публикации в сторонних сервисах.',
+          'Не распространять установщик, ключи или доступ третьим лицам без разрешения.',
+          'Не сдавать программу в аренду, не продавать доступ и не обходить проверку лицензии.',
+          'Не удалять уведомления об авторских правах.',
+          'Не использовать программу для нарушения закона или прав третьих лиц.',
+          'Не перепродавать и не публиковать исходники цифровых паков; условия использования паков изложены в оферте.',
         ],
       },
       {
-        id: 'ip',
-        title: '6. Интеллектуальная собственность',
+        id: 'content',
+        title: '7. Пользовательский контент',
         paragraphs: [
-          'Исключительные права на Программу принадлежат Исполнителю. Права на материалы каталога принадлежат их правообладателям; лицензия действует только в рамках Программы.',
-          'Товарные знаки и логотипы принадлежат их владельцам.',
+          'Пользователь может добавлять собственные видео и изображения. Ответственность за наличие прав на такие файлы и за их содержание несёт пользователь.',
+          'Файлы обрабатываются локально на устройстве пользователя и не отправляются на сервер для воспроизведения обоев.',
         ],
       },
       {
         id: 'liability',
-        title: '7. Ответственность',
+        title: '8. Ответственность и изменения',
         paragraphs: [
-          'Программа предоставляется «как есть» (as is). Исполнитель не гарантирует, что её использование не приведёт к потере данных или повреждению оборудования.',
-          'Ответственность Исполнителя ограничена стоимостью приобретённой лицензии.',
+          'Стороны несут ответственность по законодательству Российской Федерации. Ничто в соглашении не исключает ответственность, которую нельзя исключить или ограничить законом.',
+          'Trial и ознакомление с программой не доказывают отсутствие недостатков и не ограничивают права потребителя.',
+          'Новая редакция применяется к новым отношениям и не ухудшает задним числом права по ранее оплаченным продуктам.',
         ],
-      },
-      {
-        id: 'contacts',
-        title: '8. Контакты',
-        paragraphs: ['Вопросы по настоящим Условиям: hello@macflow.app.'],
       },
     ],
   },
   en: {
-    title: 'Terms of use',
-    updatedAt: '2026-10-01',
+    title: 'Terms of Use',
+    updatedAt: '2026-11-12',
     intro:
-      'These terms govern the use of macflow.app and the MacFlow macOS application. By continuing to use the service you accept these terms.',
+      'These Terms govern use of the MacFlow site and macOS app. Premium purchase terms are set out in the Public Offer; digital pack terms are in a separate section of the Offer. This working draft requires legal review.',
     sections: [
       {
         id: 'subject',
-        title: '1. Subject of the agreement',
+        title: '1. Subject',
         paragraphs: [
-          'The Service Provider grants the right to use the MacFlow software (the "Application") subject to these Terms and the Public Offer.',
-          'The Application is distributed as a free trial (24 hours) and as paid versions: Premium forever and Premium for a year.',
+          `Licensor: ${SELLER}, an individual applying the self-employment tax regime. Contact: ${EMAIL}.`,
+          'MacFlow is a macOS app distributed directly from the site as a DMG. The App Store is not used.',
+          'These Terms apply to the site, the app, updates and related materials. Exclusive rights are not transferred.',
         ],
       },
       {
         id: 'license',
         title: '2. License',
         paragraphs: [
-          'After payment the user receives a simple (non-exclusive) license to use the Application for the period selected at checkout.',
-          'A "forever" Premium license covers no more than three personal Macs. A yearly license covers one Mac.',
+          'A simple (non-exclusive), non-transferable license is granted to use the app for personal purposes within the paid plan.',
+          'You may install and run the app on your personal devices, use its features for personal purposes and add your own files if you hold the rights to them.',
+          'You may make backups to the extent permitted by law.',
         ],
       },
       {
-        id: 'requirements',
-        title: '3. System requirements',
+        id: 'term',
+        title: '3. Term',
         paragraphs: [
-          'The Application requires macOS 15 (Sequoia) or later. Live Lock Screen and Screen Saver wallpapers require macOS 26 (Tahoe) or later.',
-          'Using your own videos and local playlists requires enough free disk space.',
+          'Annual Premium lasts 12 months from server activation after payment confirmation. There is no automatic renewal or charge.',
+          'Premium forever has no expiry for the feature set available at the time of purchase and the corresponding major version. It includes bug fixes and compatibility improvements for that set.',
+          'New major features, standalone services and new major versions may have separate terms. The right to use the already purchased set is preserved.',
+          'Expiry of annual Premium does not by itself delete your local library, files or settings.',
         ],
       },
       {
-        id: 'payment',
-        title: '4. Payment',
+        id: 'devices',
+        title: '4. Devices and transfer',
         paragraphs: [
-          'Prices are listed on the Pricing page in Russian roubles. Payment is made through a payment provider.',
-          'The service is considered rendered at the moment access to the purchased materials is granted.',
+          'The activation limit is not approved and will be shown before payment. Outdated values are not published.',
+          'When you replace your Mac, the license is transferred via support. Reinstalling the app or updating macOS does not by itself terminate a paid license.',
         ],
       },
       {
-        id: 'obligations',
-        title: '5. User obligations',
+        id: 'technical',
+        title: '5. Technical verification',
+        paragraphs: [
+          'The design principle is a random installation identifier and a cryptographic key pair: the private key is stored in the macOS Keychain, the public key and server dates on the server. The Mac serial number, MAC address and hidden hardware fingerprint are not used for this.',
+          'Clearing the Keychain or using a new account may affect the installation identifier. The Licensor does not promise absolute protection against restarting the Trial.',
+        ],
+      },
+      {
+        id: 'restrictions',
+        title: '6. Restrictions',
         list: [
-          'do not use the Application in violation of applicable law;',
-          'do not redistribute the Application or catalog files (except for personal non-commercial use);',
-          'do not resell or republish catalog content in third-party services.',
+          'Do not distribute the installer, keys or access to third parties without permission.',
+          'Do not rent out the app, sell access or bypass license verification.',
+          'Do not remove copyright notices.',
+          'Do not use the app to violate the law or third-party rights.',
+          'Do not resell or publish digital pack source files; pack usage terms are set out in the Offer.',
         ],
       },
       {
-        id: 'ip',
-        title: '6. Intellectual property',
+        id: 'content',
+        title: '7. User content',
         paragraphs: [
-          'Exclusive rights to the Application belong to the Service Provider. Rights to catalog materials belong to their respective owners; the license applies only within the Application.',
-          'Trademarks and logos belong to their owners.',
+          'You may add your own videos and images. You are responsible for holding the rights to such files and for their content.',
+          'Files are processed locally on your device and are not uploaded to a server for wallpaper playback.',
         ],
       },
       {
         id: 'liability',
-        title: '7. Disclaimer',
+        title: '8. Liability and changes',
         paragraphs: [
-          'The Application is provided "as is". The Service Provider does not guarantee that its use will not cause data loss or hardware damage.',
-          'The Service Provider liability is limited to the price of the purchased license.',
+          'The parties are liable under the laws of the Russian Federation. Nothing in these Terms excludes liability that cannot be excluded or limited by law.',
+          'The Trial and familiarisation with the app do not prove the absence of defects and do not limit consumer rights.',
+          'A new revision applies to new relationships and does not retroactively worsen rights under previously paid products.',
         ],
-      },
-      {
-        id: 'contacts',
-        title: '8. Contacts',
-        paragraphs: ['Questions about these terms: hello@macflow.app.'],
       },
     ],
   },

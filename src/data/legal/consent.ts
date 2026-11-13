@@ -1,77 +1,116 @@
 import type { LegalDocument, Locale } from './types';
+import { siteConfig } from '@/config/site';
 
-/** Согласие на обработку персональных данных. */
+const SELLER = siteConfig.LEGAL.seller;
+const EMAIL = siteConfig.CONTACTS.email;
+
+/**
+ * Отдельное согласие на обработку персональных данных и на рекламу.
+ *
+ * Рабочая редакция по юридическому комплекту v0.6. Согласие оформляется
+ * отдельно от акцепта оферты. Требует проверки юристом.
+ */
 export const personalDataConsent: Record<Locale, LegalDocument> = {
   ru: {
     title: 'Согласие на обработку персональных данных',
-    updatedAt: '2026-10-23',
+    updatedAt: '2026-11-12',
     intro:
-      'Настоящее отдельное согласие регулирует обработку персональных данных только для конкретной указанной цели. Согласие является добровольным.',
+      'Настоящее отдельное согласие применяется только там, где обработка действительно основана на согласии. Оно оформляется отдельным действием и не объединяется с принятием оферты или лицензии. Реквизиты и цели требуют подтверждения.',
     sections: [
       {
-        id: 'purpose',
-        title: '1. Конкретная цель и данные',
+        id: 'consent',
+        title: '1. Текст согласия',
         paragraphs: [
-          'Я даю Оператору согласие на обработку перечисленных ниже персональных данных только для цели, указанной в настоящем документе и показанной мне до выражения согласия.',
-        ],
-        list: [
-          'email — для направления информационных сообщений по конкретной указанной цели;',
-          'имя (при наличии) — для персонализации сообщений.',
-        ],
-      },
-      {
-        id: 'actions',
-        title: '2. Действия и передача',
-        paragraphs: [
-          'Для указанной цели Оператор может собирать, записывать, систематизировать, хранить, уточнять, использовать, удалять и уничтожать перечисленные данные.',
-          'Передача данных третьим лицам осуществляется только в случае, если это необходимо для достижения указанной цели и предусмотрено отдельным указанием в форме согласия.',
+          `Я, субъект персональных данных, свободно, своей волей и в своём интересе даю ${SELLER}, физическому лицу, применяющему НПД, ИНН ${siteConfig.LEGAL.inn}, адрес ${siteConfig.LEGAL.address}, согласие на обработку указанных ниже данных для конкретной цели, показанной мне до выражения согласия.`,
+          'Цель обработки: ответ на обращение в поддержку и связанная с ним переписка. Категории данных: email, имя (если указано), тема и текст обращения, дата и технические журналы, необходимые для ответа.',
+          'Операции: сбор, запись, систематизация, накопление, хранение, уточнение, извлечение, использование, блокирование, удаление и уничтожение.',
+          `Срок: до достижения цели или отзыва согласия, если закон не требует иного. Отзыв: ${EMAIL}, тема «Отзыв согласия».`,
         ],
       },
       {
-        id: 'term',
-        title: '3. Срок действия и отзыв согласия',
+        id: 'separate',
+        title: '2. Отдельное действие',
         paragraphs: [
-          'Срок действия согласия определяется в форме, при которой оно запрашивается, либо до момента его отзыва.',
-          'Согласие можно отозвать по адресу электронной почты Оператора, указанному в Политике обработки персональных данных.',
-          'После получения отзыва Оператор прекращает обработку, основанную на согласии, и удаляет данные в сроки, предусмотренные законодательством РФ, если нет иного законного основания для дальнейшей обработки.',
+          'Согласие оформляется отдельным неотмеченным чекбоксом или кнопкой и не объединяется с «Принимаю оферту» или с согласием на рекламу.',
+          'Молчание, заранее проставленная галочка или сам факт покупки не считаются согласием.',
+          'Сервер или форма фиксирует версию текста, цель, перечень данных, дату и время, форму, источник и действие пользователя — если такая фиксация реализована.',
         ],
       },
       {
-        id: 'confirmation',
-        title: '4. Подтверждение',
+        id: 'basis',
+        title: '3. Когда согласие не требуется',
         paragraphs: [
-          'Я подтверждаю, что ознакомился(ась) с настоящим отдельным согласием и Политикой обработки персональных данных, понимаю конкретную цель и перечень данных и предоставляю согласие добровольно.',
-          'Обработка, необходимая для исполнения договора или обязанности по закону, осуществляется на соответствующем правовом основании и не требует настоящего согласия.',
+          'Данные, необходимые для заказа, оплаты, лицензирования, доставки и исполнения закона, обрабатываются на договорном или законном основании. Избыточное согласие не является условием покупки.',
+          'Отзыв согласия не прекращает обработку, если у Оператора есть иное законное основание или обязанность продолжать хранение.',
         ],
       },
       {
-        id: 'contacts',
-        title: '5. Контакты Оператора',
+        id: 'advertising',
+        title: '4. Согласие на рекламу (отдельно)',
         paragraphs: [
-          'Оператор: [ЗАПОЛНИТЬ: ФИО/наименование, статус, ИНН, адрес для обращений].',
-          'Email: [ЗАПОЛНИТЬ].',
+          `Я отдельно и добровольно соглашаюсь получать от MacFlow / ${SELLER} рекламные и информационно-рекламные сообщения о новых версиях, функциях, предложениях и продуктах на указанный мной email.`,
+          `Согласие действует до отзыва. Отзыв — ссылка отписки, если она реализована, или письмо на ${EMAIL} с темой «Отписка от рекламы». Отказ от рекламы не влияет на покупку, лицензию, поддержку и обязательные сервисные уведомления.`,
+          'Чекбокс рекламы пустой по умолчанию и не обязателен для покупки. Рекламные базы покупателей паков и пользователей приложения не объединяются без отдельного основания.',
+        ],
+      },
+      {
+        id: 'rights',
+        title: '5. Права субъекта',
+        paragraphs: [
+          `Субъект вправе отозвать согласие, запросить информацию об обработке, уточнение, блокирование или уничтожение данных при наличии оснований. Запрос: ${EMAIL}, тема «Персональные данные».`,
+          'Порядок обработки, сроки хранения и меры защиты описаны в Политике обработки персональных данных.',
         ],
       },
     ],
   },
   en: {
     title: 'Consent to Personal Data Processing',
-    updatedAt: '2026-10-23',
+    updatedAt: '2026-11-12',
     intro:
-      'This separate consent regulates the processing of personal data for a specific purpose only. Consent is voluntary.',
+      'This separate consent applies only where processing is genuinely based on consent. It is given by a separate action and is not combined with accepting the offer or license. Details and purposes require confirmation.',
     sections: [
       {
-        id: 'purpose',
-        title: '1. Purpose and Data',
+        id: 'consent',
+        title: '1. Consent text',
         paragraphs: [
-          'I consent to the processing of the following personal data solely for the specific purpose stated before giving this consent: email and, if provided, name.',
+          `I, the data subject, freely, of my own will and in my own interest, give ${SELLER}, an individual applying the self-employment tax regime, INN ${siteConfig.LEGAL.inn}, address ${siteConfig.LEGAL.address}, consent to the processing of the data listed below for the specific purpose shown to me before consent is given.`,
+          'Purpose: responding to a support request and related correspondence. Data categories: email, name (if provided), subject and text of the request, date and technical logs needed to reply.',
+          'Operations: collection, recording, systematisation, accumulation, storage, clarification, retrieval, use, blocking, deletion and destruction.',
+          `Term: until the purpose is achieved or consent is withdrawn, unless the law requires otherwise. Withdrawal: ${EMAIL}, subject “Withdrawal of Consent”.`,
         ],
       },
       {
-        id: 'withdrawal',
-        title: '2. Withdrawal',
+        id: 'separate',
+        title: '2. Separate action',
         paragraphs: [
-          'I may withdraw this consent at any time by contacting the Operator. After withdrawal, processing based on this consent will be terminated to the extent required by law.',
+          'Consent is given via a separate unticked checkbox or button and is not combined with “I accept the offer” or with advertising consent.',
+          'Silence, a pre-ticked box or the mere fact of purchase does not constitute consent.',
+          'The server or form records the text version, purpose, data list, date and time, form, source and user action — where such recording is implemented.',
+        ],
+      },
+      {
+        id: 'basis',
+        title: '3. When consent is not required',
+        paragraphs: [
+          'Data required for ordering, payment, licensing, delivery and legal compliance is processed on a contractual or legal basis. Excessive consent is not a condition of purchase.',
+          'Withdrawal of consent does not stop processing where the Operator has another lawful basis or a storage obligation.',
+        ],
+      },
+      {
+        id: 'advertising',
+        title: '4. Advertising consent (separate)',
+        paragraphs: [
+          `I separately and voluntarily agree to receive advertising and promotional messages from MacFlow / ${SELLER} about new versions, features, offers and products at the email I provide.`,
+          `Consent is valid until withdrawn. Withdrawal is via an unsubscribe link, if implemented, or an email to ${EMAIL} with the subject “Unsubscribe”. Refusing advertising does not affect purchase, license, support or mandatory service notifications.`,
+          'The advertising checkbox is unticked by default and is not required for purchase. Advertising databases of pack buyers and app users are not merged without a separate basis.',
+        ],
+      },
+      {
+        id: 'rights',
+        title: '5. Data subject rights',
+        paragraphs: [
+          `The data subject may withdraw consent, request information about processing, clarification, blocking or destruction of data where grounds exist. Requests: ${EMAIL}, subject “Personal Data”.`,
+          'Processing procedure, retention periods and security measures are described in the Personal Data Processing Policy.',
         ],
       },
     ],

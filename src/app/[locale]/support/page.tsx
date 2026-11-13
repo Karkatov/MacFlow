@@ -32,6 +32,7 @@ export default async function SupportPage({ params }: { params: Promise<{ locale
   setRequestLocale(locale);
 
   const t = await getTranslations('support');
+  const telegram: string = siteConfig.CONTACTS.telegram;
 
   const contacts = [
     {
@@ -40,12 +41,16 @@ export default async function SupportPage({ params }: { params: Promise<{ locale
       value: siteConfig.CONTACTS.email,
       href: `mailto:${siteConfig.CONTACTS.email}`,
     },
-    {
-      icon: MessageCircle,
-      label: t('telegramLabel'),
-      value: siteConfig.CONTACTS.telegram,
-      href: `https://t.me/${siteConfig.CONTACTS.telegram.replace('@', '')}`,
-    },
+    ...(telegram
+      ? [
+          {
+            icon: MessageCircle,
+            label: t('telegramLabel'),
+            value: telegram,
+            href: `https://t.me/${telegram.replace('@', '')}`,
+          },
+        ]
+      : []),
     {
       icon: Clock,
       label: t('responseTime'),

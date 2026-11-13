@@ -1,5 +1,5 @@
 import { getTranslations } from 'next-intl/server';
-import { galleryItems, mediaCounts, type MediaItem } from '@/lib/media/library';
+import { galleryItems, type MediaItem } from '@/lib/media/library';
 import { CountUp } from './count-up';
 import { LazyVideo } from './lazy-video';
 
@@ -25,24 +25,26 @@ export async function StatsSection() {
     );
   };
 
+  // Только проверенные по исходникам цифры. Каталог и разрешения не публикуем,
+  // пока реальная библиотека не подключена.
   const cards = [
     {
-      key: 'wallpapers',
-      value: mediaCounts.images + mediaCounts.videos,
-      suffix: '+',
-      title: t('items.wallpapers'),
-    },
-    {
-      key: 'categories',
-      value: 9,
+      key: 'surfaces',
+      value: 3,
       suffix: '',
-      title: t('items.categories'),
+      title: t('items.surfaces'),
     },
     {
-      key: 'resolution',
-      value: 4,
-      suffix: 'K',
-      title: t('items.resolution'),
+      key: 'effects',
+      value: 6,
+      suffix: '',
+      title: t('items.effects'),
+    },
+    {
+      key: 'sounds',
+      value: 10,
+      suffix: '',
+      title: t('items.sounds'),
     },
     {
       key: 'trial',

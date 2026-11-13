@@ -1,22 +1,35 @@
 import { getTranslations } from 'next-intl/server';
-import { BatteryCharging, Layers, ListMusic, Lock, MonitorPlay, Upload } from 'lucide-react';
+import {
+  BatteryCharging,
+  CalendarClock,
+  Layers,
+  ListMusic,
+  Monitor,
+  MonitorSmartphone,
+  Upload,
+  Waves,
+} from 'lucide-react';
 
 const featureIcons = {
-  performance: { Icon: BatteryCharging, className: 'icon-teal' },
-  menuBar: { Icon: MonitorPlay, className: 'icon-green' },
-  lockScreen: { Icon: Lock, className: 'icon-purple' },
-  bend: { Icon: Layers, className: 'icon-orange' },
+  surfaces: { Icon: Monitor, className: 'icon-teal' },
+  scenes: { Icon: MonitorSmartphone, className: 'icon-green' },
   playlists: { Icon: ListMusic, className: 'icon-blue' },
+  automations: { Icon: CalendarClock, className: 'icon-purple' },
   import: { Icon: Upload, className: 'icon-pink' },
+  bend: { Icon: Layers, className: 'icon-orange' },
+  atmosphere: { Icon: Waves, className: 'icon-teal' },
+  energy: { Icon: BatteryCharging, className: 'icon-green' },
 } as const;
 
 const featureOrder = [
-  'performance',
-  'menuBar',
-  'lockScreen',
-  'bend',
+  'surfaces',
+  'scenes',
   'playlists',
+  'automations',
   'import',
+  'bend',
+  'atmosphere',
+  'energy',
 ] as const;
 
 /** Сетка возможностей с иконками и stagger-анимацией. */

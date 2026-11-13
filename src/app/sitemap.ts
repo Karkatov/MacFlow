@@ -28,6 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/legal/privacy', priority: 0.3, changeFrequency: 'yearly' as const },
     { path: '/legal/terms', priority: 0.3, changeFrequency: 'yearly' as const },
     { path: '/legal/offer', priority: 0.3, changeFrequency: 'yearly' as const },
+    { path: '/legal/consent', priority: 0.3, changeFrequency: 'yearly' as const },
   ];
 
   const entries: MetadataRoute.Sitemap = [];
