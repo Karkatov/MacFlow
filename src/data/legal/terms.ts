@@ -48,7 +48,7 @@ export const termsOfUse: Record<Locale, LegalDocument> = {
         id: 'devices',
         title: '4. Устройства и перенос',
         paragraphs: [
-          'Лимит активаций не утверждён и будет показан до оплаты. Устаревшие значения не публикуются.',
+          'Одна лицензия действует до двух одновременно активных Mac. Дополнительных ограничений нет.',
           'При замене Mac лицензия переносится через поддержку. Переустановка приложения или обновление macOS сами по себе не прекращают оплаченную лицензию.',
         ],
       },
@@ -57,7 +57,8 @@ export const termsOfUse: Record<Locale, LegalDocument> = {
         title: '5. Техническая проверка',
         paragraphs: [
           'Проектный принцип — случайный идентификатор установки и криптографическая пара ключей: приватный ключ хранится в macOS Keychain, публичный ключ и серверные даты — на сервере. Серийный номер Mac, MAC-адрес и скрытый аппаратный отпечаток для этого не используются.',
-          'Очистка Keychain или новая учётная запись могут повлиять на идентификатор установки. Абсолютную защиту от повторного запуска Trial Лицензиар не обещает.',
+          'До подключения серверной активации Trial работает локально: отметка о начале хранится на устройстве и сохраняется между запусками. Интернет и регистрация не нужны; после Trial остаётся временный доступ на 3 минуты.',
+          'Очистка Keychain или новая учётная запись могут повлиять на идентификатор установки после подключения серверной активации. Абсолютную защиту от повторного запуска Trial Лицензиар не обещает.',
         ],
       },
       {
@@ -128,7 +129,7 @@ export const termsOfUse: Record<Locale, LegalDocument> = {
         id: 'devices',
         title: '4. Devices and transfer',
         paragraphs: [
-          'The activation limit is not approved and will be shown before payment. Outdated values are not published.',
+          'One license works on up to two Macs at the same time. There are no other limits.',
           'When you replace your Mac, the license is transferred via support. Reinstalling the app or updating macOS does not by itself terminate a paid license.',
         ],
       },
@@ -137,7 +138,8 @@ export const termsOfUse: Record<Locale, LegalDocument> = {
         title: '5. Technical verification',
         paragraphs: [
           'The design principle is a random installation identifier and a cryptographic key pair: the private key is stored in the macOS Keychain, the public key and server dates on the server. The Mac serial number, MAC address and hidden hardware fingerprint are not used for this.',
-          'Clearing the Keychain or using a new account may affect the installation identifier. The Licensor does not promise absolute protection against restarting the Trial.',
+          'Until server activation is connected, the Trial runs locally: the start marker is stored on the device and survives app restarts. No internet or sign-up is required; after the Trial, a 3-minute temporary access remains.',
+          'Clearing the Keychain or using a new account may affect the installation identifier after server activation is connected. The Licensor does not promise absolute protection against restarting the Trial.',
         ],
       },
       {

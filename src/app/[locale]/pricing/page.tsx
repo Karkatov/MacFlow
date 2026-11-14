@@ -1,13 +1,12 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { Check, Flame, Sparkles } from 'lucide-react';
+import { Check, Clock3, Sparkles } from 'lucide-react';
 import { routing, type Locale } from '@/i18n/routing';
 import { Link } from '@/i18n/navigation';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { pricing } from '@/config/site';
 import { formatPrice } from '@/lib/utils/format';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
 import { MaskReveal, Reveal, StaggerGroup, StaggerItem } from '@/components/shared/motion';
 import { BuyButton } from '@/components/wallpaper/buy-button';
 
@@ -53,37 +52,34 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
 
   const plans = [
     {
-      id: 'trial',
-      name: t('trial'),
-      badge: t('trialBadge'),
-      price: t('trialPrice'),
-      period: '',
-      description: t('trialDescription'),
-      cta: tCommon('install'),
-      featured: false,
-      action: { type: 'link' as const, href: '/download' as const },
-    },
-    {
-      id: 'lifetime',
-      name: t('lifetime'),
-      badge: t('mostPopular'),
-      price: formatPrice(pricing.lifetime),
-      period: t('oneTime'),
-      description: t('lifetimeDescription'),
-      cta: tCommon('buy'),
-      featured: true,
-      action: { type: 'buy' as const, kind: 'subscription' as const, itemId: 'lifetime' },
-    },
-    {
       id: 'yearly',
       name: t('yearly'),
       badge: null,
       price: formatPrice(pricing.yearly),
       period: t('perYear'),
       description: t('yearlyDescription'),
-      cta: tCommon('buy'),
       featured: false,
-      action: { type: 'buy' as const, kind: 'subscription' as const, itemId: 'yearly' },
+      variant: 'outline' as const,
+    },
+    {
+      id: 'special',
+      name: t('special'),
+      badge: t('specialBadge'),
+      price: formatPrice(pricing.special),
+      period: t('specialPeriod'),
+      description: t('specialDescription'),
+      featured: true,
+      variant: 'gradient' as const,
+    },
+    {
+      id: 'lifetime',
+      name: t('lifetime'),
+      badge: null,
+      price: formatPrice(pricing.lifetime),
+      period: t('oneTime'),
+      description: t('lifetimeDescription'),
+      featured: false,
+      variant: 'outline' as const,
     },
   ];
 
@@ -99,13 +95,29 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
         <p className="text-muted-foreground text-lead mt-6 max-w-2xl">{t('subtitle')}</p>
       </Reveal>
 
+      {/* Честный статус Trial */}
+      <Reveal direction="scale">
+        <div className="border-brand/25 bg-brand/8 mt-8 flex flex-col gap-4 rounded-2xl border p-5 sm:flex-row sm:items-start">
+          <span className="bg-brand/15 text-brand-foreground flex size-10 shrink-0 items-center justify-center rounded-xl">
+            <Clock3 className="size-5" aria-hidden="true" />
+          </span>
+          <div>
+            <p className="text-foreground text-sm font-semibold">{t('trialTitle')}</p>
+            <p className="text-muted-foreground mt-1 text-sm leading-relaxed">{t('trialBody')}</p>
+            <p className="text-muted-foreground mt-2 text-xs leading-relaxed">
+              {t('afterTrialNote')}
+            </p>
+          </div>
+        </div>
+      </Reveal>
+
       {/* Тарифы */}
-      <StaggerGroup className="mt-12 grid gap-5 lg:grid-cols-3">
+      <StaggerGroup className="mt-10 grid gap-5 lg:grid-cols-3">
         {plans.map((plan) => (
           <StaggerItem
             key={plan.id}
             className="h-full"
-            direction={plan.featured ? 'scale' : plan.id === 'trial' ? 'left' : 'right'}
+            direction={plan.featured ? 'scale' : plan.id === 'yearly' ? 'left' : 'right'}
           >
             <div className="relative h-full">
               {plan.featured && (
@@ -125,7 +137,7 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
                 {plan.badge && (
                   <span className="absolute top-5 right-5">
                     <Badge variant="brand">
-                      {plan.featured && <Flame className="size-3" aria-hidden="true" />}
+                      <Sparkles className="size-3" aria-hidden="true" />
                       {plan.badge}
                     </Badge>
                   </span>
@@ -135,13 +147,11 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
                   {plan.name}
                 </h2>
 
-                <p className="mt-4 flex items-baseline gap-2">
+                <p className="mt-4 flex flex-wrap items-baseline gap-2">
                   <span className="text-foreground text-4xl font-bold tracking-tight">
                     {plan.price}
                   </span>
-                  {plan.period && (
-                    <span className="text-muted-foreground text-sm">{plan.period}</span>
-                  )}
+                  <span className="text-muted-foreground text-sm">{plan.period}</span>
                 </p>
 
                 <p className="text-muted-foreground mt-3 flex-1 text-sm leading-relaxed">
@@ -149,50 +159,13 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
                 </p>
 
                 <div className="mt-6">
-                  {plan.action.type === 'buy' ? (
-                    <BuyButton
-                      kind={plan.action.kind}
-                      itemId={plan.action.itemId}
-                      title={plan.name}
-                      price={plan.id === 'lifetime' ? pricing.lifetime : pricing.yearly}
-                      priceLabel={plan.cta}
-                      variant={plan.featured ? 'gradient' : 'outline'}
-                      size="lg"
-                      className="w-full"
-                    />
-                  ) : (
-                    <Button asChild variant="outline" size="lg" className="w-full">
-                      <Link href="/download">{plan.cta}</Link>
-                    </Button>
-                  )}
+                  <BuyButton variant={plan.variant} size="lg" className="w-full" />
                 </div>
               </div>
             </div>
           </StaggerItem>
         ))}
       </StaggerGroup>
-
-      {/* Скидка на триал */}
-      <Reveal direction="left">
-        <div className="border-brand/25 bg-brand/8 mt-6 flex flex-col items-start gap-3 rounded-2xl border p-5 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-start gap-3">
-            <Sparkles className="text-brand-foreground mt-0.5 size-5 shrink-0" aria-hidden="true" />
-            <div>
-              <p className="text-foreground text-sm font-semibold">{t('trialDiscountTitle')}</p>
-              <p className="text-muted-foreground mt-1 text-sm">{t('trialDiscountBody')}</p>
-            </div>
-          </div>
-
-          <BuyButton
-            kind="subscription"
-            itemId="lifetime-trial"
-            title={t('lifetime')}
-            price={pricing.trialDiscount}
-            priceLabel={formatPrice(pricing.trialDiscount)}
-            variant="outline"
-          />
-        </div>
-      </Reveal>
 
       {/* Что входит в Premium */}
       <section className="mt-16">
@@ -218,20 +191,17 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
 
         <Reveal direction="scale">
           <div className="border-border/70 mt-6 overflow-x-auto rounded-2xl border">
-            <table className="w-full min-w-[560px] border-collapse text-sm">
+            <table className="w-full min-w-[520px] border-collapse text-sm">
               <thead>
                 <tr className="bg-card/60 text-left">
                   <th scope="col" className="text-muted-foreground px-4 py-3 font-medium">
                     {tCommon('all')}
                   </th>
                   <th scope="col" className="text-foreground px-4 py-3 font-medium">
-                    {t('trial')}
+                    {t('trialTitle')}
                   </th>
                   <th scope="col" className="text-foreground px-4 py-3 font-medium">
-                    {t('lifetime')}
-                  </th>
-                  <th scope="col" className="text-foreground px-4 py-3 font-medium">
-                    {t('yearly')}
+                    {t('comparePremium')}
                   </th>
                 </tr>
               </thead>
@@ -250,20 +220,21 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
                     <td className="px-4 py-3">
                       <Check className="text-brand-foreground size-4" aria-hidden="true" />
                     </td>
-                    <td className="px-4 py-3">
-                      <Check className="text-brand-foreground size-4" aria-hidden="true" />
-                    </td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
         </Reveal>
+
+        <p className="text-muted-foreground mt-3 text-xs leading-relaxed">{t('compareNote')}</p>
       </section>
+
       {/* Примечания к тарифам */}
       <Reveal direction="left">
         <div className="border-border/60 bg-card/40 mt-10 space-y-2 rounded-2xl border p-5 text-sm leading-relaxed backdrop-blur-xl">
           <p className="text-muted-foreground">{t('annualNote')}</p>
+          <p className="text-muted-foreground">{t('specialNote')}</p>
           <p className="text-muted-foreground">{t('lifetimeNote')}</p>
           <p className="text-muted-foreground">{t('paymentNote')}</p>
           <p className="text-muted-foreground">{t('devicesNote')}</p>

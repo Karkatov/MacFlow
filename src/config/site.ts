@@ -12,7 +12,7 @@
 /** Режим работы сайта: моки или реальный API. */
 export const USE_MOCK_DATA = process.env.NEXT_PUBLIC_USE_MOCK_DATA !== 'false';
 
-/** Платёжный провайдер. 'none' — кнопки покупки показывают тост-заглушку. */
+/** Платёжный провайдер. 'none' — кнопки покупки показывают «Скоро» и отключены. */
 export type PaymentProvider = 'none' | 'lava' | 'robokassa';
 
 const paymentProvider = (process.env.NEXT_PUBLIC_PAYMENT_PROVIDER ?? 'none') as PaymentProvider;
@@ -130,19 +130,29 @@ export const navLinks = [
   { href: '/support', labelKey: 'support' },
 ] as const;
 
-/** Цены. Все значения — в копейках-рублях, форматирование — Intl.NumberFormat('ru-RU'). */
+/** Цены. Все значения — в рублях, форматирование — Intl.NumberFormat('ru-RU'). */
 export const pricing = {
-  trialDays: 1,
+  /** Локальный Trial: 24 часа по реальному времени. */
   trialHours: 24,
   lifetime: 890,
   yearly: 490,
-  /** Скидочная цена Premium внутри пробного периода (условия промо не утверждены). */
-  trialDiscount: 690,
-  /** Максимальный размер скидки в процентах (690 ₽ вместо 890 ₽ = −22%). */
-  trialDiscountPercent: 22,
+  /**
+   * Специальное предложение: 690 ₽ за бессрочный Premium.
+   * Результат покупки — та же бессрочная лицензия, что и за 890 ₽.
+   */
+  special: 690,
   /** Один цифровой пак. Состав и права на материалы требуют проверки. */
   pack: 99,
 } as const;
+
+/**
+ * Оплата ещё не подключена.
+ *
+ * Пока значение равно false, кнопки покупки показывают «Скоро», не открывают
+ * платёжные страницы и не имитируют успешную оплату. Это же значение должно
+ * использоваться серверной частью, когда она появится.
+ */
+export const PURCHASES_AVAILABLE = false;
 
 /**
  * Необязательные cookie-технологии.

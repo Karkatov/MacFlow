@@ -15,7 +15,7 @@ export const publicOffer: Record<Locale, LegalDocument> = {
     title: 'Публичная оферта',
     updatedAt: '2026-11-12',
     intro:
-      'Настоящий документ является предложением заключить лицензионный договор на изложенных ниже условиях. Он охватывает Premium и отдельные цифровые паки. Рабочая редакция: цены, реквизиты и порядок оплаты требуют подтверждения.',
+      'Настоящий документ является предложением заключить лицензионный договор на изложенных ниже условиях. Он охватывает Premium и отдельные цифровые паки. Рабочая редакция: цены, реквизиты и порядок оплаты требуют подтверждения. На момент публикации оплата не подключена: кнопки покупки показывают «Скоро», фиктивные платежи не проводятся, Premium локально не выдаётся.',
     sections: [
       {
         id: 'seller',
@@ -48,8 +48,9 @@ export const publicOffer: Record<Locale, LegalDocument> = {
         id: 'price',
         title: '4. Цена и оплата',
         paragraphs: [
-          `Рабочие цены, подлежащие подтверждению: годовой Premium — ${pricing.yearly} ₽; бессрочный Premium — ${pricing.lifetime} ₽; промо — ${pricing.trialDiscount} ₽; один пак — ${pricing.pack} ₽.`,
-          'Применяется сумма, показанная в checkout непосредственно перед оплатой. Промо-цена действует только при отображении предложения и раскрытии условий до оплаты.',
+          `Рабочие цены: годовой Premium — ${pricing.yearly} ₽; специальное предложение — ${pricing.special} ₽ с результатом «бессрочный Premium»; бессрочный Premium — ${pricing.lifetime} ₽; один пак — ${pricing.pack} ₽.`,
+          'Специальное предложение даёт тот же результат, что и бессрочный Premium за 890 ₽. Период и условия акции будут опубликованы до подключения оплаты; искусственных таймеров и дефицита нет.',
+          'Применяется сумма, показанная в checkout непосредственно перед оплатой. Цены указаны в рублях.',
           'Оплата проходит через внешний интерфейс платёжного провайдера. Продавец не запрашивает и не хранит полный номер карты, CVV/CVC, PIN или одноразовые банковские коды.',
           'Формирование и передача чека НПД, номенклатура и порядок возврата согласуются с налоговым специалистом и провайдером.',
         ],
@@ -58,7 +59,7 @@ export const publicOffer: Record<Locale, LegalDocument> = {
         id: 'yearly',
         title: '5. Годовой Premium',
         paragraphs: [
-          'Годовой Premium действует 12 месяцев с момента серверной активации после подтверждения оплаты.',
+          'Годовой Premium действует 12 месяцев с момента серверной активации после подтверждения оплаты. Пока оплата и серверная активация не подключены, годовой Premium не продаётся.',
           'Автоматического продления и автоматического списания нет. Для нового периода нужна новая покупка.',
           'По окончании срока Premium-функции могут стать недоступны. Это не прекращает права на отдельно купленные паки и не является основанием удалять локальные файлы.',
         ],
@@ -68,6 +69,7 @@ export const publicOffer: Record<Locale, LegalDocument> = {
         title: '6. Бессрочный Premium',
         paragraphs: [
           'Предоставляет право без ограничения срока использовать набор Premium-функций, доступный на момент покупки, для соответствующей основной версии MacFlow.',
+          'Специальное предложение за 690 ₽ предоставляет тот же набор прав, что и бессрочный Premium за 890 ₽.',
           'Включает исправления ошибок и улучшения совместимости этого набора. Новые крупные функции, самостоятельные сервисы и новые основные версии могут иметь отдельные условия, но право использовать уже приобретённый набор сохраняется.',
         ],
       },
@@ -75,8 +77,9 @@ export const publicOffer: Record<Locale, LegalDocument> = {
         id: 'trial',
         title: '7. Trial',
         paragraphs: [
-          'Trial длится 24 часа с момента первого запуска, зарегистрированного сервером. Скачивание и установка не запускают отсчёт. Для начала и регистрации нужен интернет.',
-          'Переустановка сама по себе не должна сбрасывать Trial, насколько это обеспечено реализацией. Поведение уже начатого Trial при обрыве интернета требует отдельного описания после проверки кода.',
+          'Trial длится 24 часа по реальному времени с первого запуска. Сейчас он работает локально: отметка о начале хранится на устройстве и сохраняется между запусками, интернет и регистрация не нужны.',
+          'Переустановка сама по себе не должна сбрасывать Trial, насколько это обеспечено реализацией. Абсолютной защиты от повторного запуска нет.',
+          'После окончания Trial приложение не блокируется полностью: остаётся временный доступ на 3 минуты. Это временный локальный режим до подключения серверной активации.',
           'Trial и ознакомление с программой не доказывают отсутствие недостатков и не ограничивают права потребителя.',
         ],
       },
@@ -124,7 +127,7 @@ export const publicOffer: Record<Locale, LegalDocument> = {
     title: 'Public Offer',
     updatedAt: '2026-11-12',
     intro:
-      'This document is an offer to conclude a license agreement on the terms below. It covers Premium and separate digital packs. Working draft: prices, details and payment procedure require confirmation.',
+      'This document is an offer to conclude a license agreement on the terms below. It covers Premium and separate digital packs. Working draft: prices, details and payment procedure require confirmation. Payment is not connected at the time of publication: purchase buttons show “Soon”, no fake payments are made, and Premium is not granted locally.',
     sections: [
       {
         id: 'seller',
@@ -157,8 +160,9 @@ export const publicOffer: Record<Locale, LegalDocument> = {
         id: 'price',
         title: '4. Price and payment',
         paragraphs: [
-          `Working prices subject to confirmation: annual Premium — ${pricing.yearly} ₽; Premium forever — ${pricing.lifetime} ₽; promo — ${pricing.trialDiscount} ₽; one pack — ${pricing.pack} ₽.`,
-          'The amount shown in the checkout immediately before payment applies. The promo price is valid only when the offer is displayed and its terms are disclosed before payment.',
+          `Working prices: annual Premium — ${pricing.yearly} ₽; special offer — ${pricing.special} ₽ with the result “Premium forever”; Premium forever — ${pricing.lifetime} ₽; one pack — ${pricing.pack} ₽.`,
+          'The special offer produces the same result as Premium forever at 890 ₽. The promo period and terms will be published before payment is connected; there are no artificial timers or scarcity.',
+          'The amount shown in the checkout immediately before payment applies. Prices are in rubles.',
           'Payment is made through the external interface of the payment provider. The Seller does not request or store the full card number, CVV/CVC, PIN or one-time banking codes.',
           'Self-employment tax receipt generation and transfer, nomenclature and refund procedure are agreed with a tax specialist and the provider.',
         ],
@@ -167,7 +171,7 @@ export const publicOffer: Record<Locale, LegalDocument> = {
         id: 'yearly',
         title: '5. Annual Premium',
         paragraphs: [
-          'Annual Premium lasts 12 months from server activation after payment confirmation.',
+          'Annual Premium lasts 12 months from server activation after payment confirmation. While payment and server activation are not connected, annual Premium is not sold.',
           'There is no automatic renewal or automatic charge. A new period requires a new purchase.',
           'When the term ends, Premium features may become unavailable. This does not terminate rights to separately purchased packs and is not a reason to delete local files.',
         ],
@@ -177,6 +181,7 @@ export const publicOffer: Record<Locale, LegalDocument> = {
         title: '6. Premium forever',
         paragraphs: [
           'Grants the right to use, without a time limit, the Premium feature set available at the time of purchase for the corresponding major version of MacFlow.',
+          'The 690 ₽ special offer grants the same rights as Premium forever at 890 ₽.',
           'It includes bug fixes and compatibility improvements for that set. New major features, standalone services and new major versions may have separate terms, but the right to use the already purchased set is preserved.',
         ],
       },
@@ -184,8 +189,9 @@ export const publicOffer: Record<Locale, LegalDocument> = {
         id: 'trial',
         title: '7. Trial',
         paragraphs: [
-          'The Trial lasts 24 hours from the first launch registered by the server. Downloading and installing do not start the countdown. Internet is required to start and register.',
-          'Reinstallation should not by itself reset the Trial, to the extent implemented. The behaviour of an already started Trial when the connection drops requires a separate description after code review.',
+          'The Trial lasts 24 hours in real time from the first launch. It currently runs locally: the start marker is stored on the device and survives app restarts; internet and sign-up are not required.',
+          'Reinstallation should not by itself reset the Trial, to the extent implemented. There is no absolute protection against restarting it.',
+          'After the Trial ends, the app is not fully blocked: a 3-minute temporary access remains. This is a temporary local mode until server activation is connected.',
           'The Trial and familiarisation with the app do not prove the absence of defects and do not limit consumer rights.',
         ],
       },

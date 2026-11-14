@@ -42,7 +42,7 @@ export const privacyPolicy: Record<Locale, LegalDocument> = {
         list: [
           'Сайт и поддержка: email, имя (если указано), текст обращения, дата и технические журналы, необходимые для ответа.',
           'Заказ Premium: email, идентификатор заказа, продукт, сумма, валюта, статус оплаты, время и идентификатор лицензии.',
-          'Trial и активация: случайный идентификатор установки, публичный ключ, версия приложения и macOS, серверные даты, код ошибки и ограниченный технический контекст.',
+          'Trial: сейчас дата первого запуска и статус Trial хранятся локально на устройстве. После подключения серверной активации могут обрабатываться случайный идентификатор установки, публичный ключ, версия приложения и macOS, серверные даты, код ошибки и ограниченный технический контекст.',
           'Покупка пака: email заказа, идентификатор заказа, пак, статус платежа, журнал выдачи и повторной ссылки.',
           'Платёжные данные: идентификатор или токен транзакции, сумма, статус и данные уведомления провайдера.',
           'Учёт и чеки: сведения, необходимые для налогового, договорного и претензионного учёта.',
@@ -136,7 +136,7 @@ export const privacyPolicy: Record<Locale, LegalDocument> = {
         list: [
           'Site and support: email, name (if provided), message text, date and technical logs needed to reply.',
           'Premium order: email, order ID, product, amount, currency, payment status, time and license ID.',
-          'Trial and activation: random installation ID, public key, app and macOS version, server dates, error code and limited technical context.',
+          'Trial: the first-launch date and trial status are currently stored locally on the device. After server activation is connected, a random installation ID, public key, app and macOS version, server dates, error code and limited technical context may be processed.',
           'Pack purchase: order email, order ID, pack, payment status, link issue and re-issue log.',
           'Payment data: transaction ID or token, amount, status and provider notification data.',
           'Accounting and receipts: information required for tax, contractual and claims records.',

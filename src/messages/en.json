@@ -212,42 +212,47 @@
   },
   "pricing": {
     "title": "Pricing",
-    "subtitle": "24 hours free, then Premium for a year or forever. All prices in roubles.",
-    "trial": "Free trial",
-    "trialBadge": "24 hours free",
-    "trialPrice": "0 ₽",
-    "trialDescription": "All app features for 24 hours from server registration. No card required.",
+    "subtitle": "A 24-hour local trial, then Premium for a year, a special offer, or a lifetime license. All prices are in rubles.",
+    "trialTitle": "Trial access — 24 hours",
+    "trialBody": "The trial runs locally on your Mac: no card, sign-up, or server. It counts real time and survives app restarts.",
+    "afterTrialNote": "After the trial the app is not fully blocked: a 3-minute temporary access remains. This is a local mode until server activation is connected.",
     "lifetime": "Premium forever",
-    "lifetimeDescription": "The features of the current major version, bug fixes and compatibility. No expiry.",
+    "lifetimeDescription": "Features of the current major version, bug fixes, and compatibility. No time limit.",
     "yearly": "Premium for a year",
-    "yearlyDescription": "The same feature set for 12 months from server activation. No auto-renewal.",
-    "mostPopular": "Most popular",
+    "yearlyDescription": "All Premium features for 12 months. No auto-renewal or recurring charges.",
+    "special": "Special offer",
+    "specialBadge": "Special offer",
+    "specialPeriod": "one-time · Premium forever",
+    "specialDescription": "Premium forever at a special price. The purchase result is the same lifetime license as the 890 ₽ plan.",
     "perYear": "per year",
     "oneTime": "one-time",
-    "trialDiscountTitle": "−22% during the first 24 hours",
-    "trialDiscountBody": "If you buy Premium forever during the trial, the price is 690 ₽ instead of 890 ₽. Promo terms still need confirmation.",
+    "soon": "Soon",
+    "soonBody": "Payment is not connected yet. We do not open fake checkout pages or grant Premium before payment and server activation are ready.",
     "featuresTitle": "What Premium includes",
     "features": {
-      "surfaces": "Desktop, Lock Screen and Screen Saver",
+      "surfaces": "Desktop, Lock Screen, and screen saver",
       "scenes": "Scenes and layouts for 2–3 displays",
-      "playlists": "Playlists, slideshows and schedules",
-      "automations": "Automations by time, app, display and battery",
-      "import": "Import of your own videos and images",
-      "effects": "Bend, video filters, ambient sounds and Music Sync",
-      "energy": "Energy modes and auto-pause",
+      "playlists": "Playlists, slideshows, and schedules",
+      "automations": "Automations by time, app, display, and battery",
+      "import": "Import your own videos and images",
+      "effects": "Bend effect, video filters, ambient sounds, and Music Sync",
+      "energy": "Power modes and auto-pause",
       "updates": "Fixes and compatibility for the current major version"
     },
-    "cta": "Download and try it",
+    "cta": "Download and try",
     "compareTitle": "Plan comparison",
-    "annualNote": "Annual Premium lasts 12 months. There is no automatic renewal or charge.",
-    "lifetimeNote": "Premium forever keeps the features of the current major version. New major features may have separate terms.",
-    "paymentNote": "Payment in roubles via a payment provider. The site never receives or stores the full card number, CVV/CVC or one-time codes.",
+    "comparePremium": "Premium",
+    "compareNote": "The 24-hour trial includes all Premium features. After the trial ends, the app stays open for temporary access and purchase.",
+    "annualNote": "Annual Premium lasts 12 months. There is no automatic renewal or recurring charge.",
+    "specialNote": "The special offer is 690 ₽ for Premium forever. The promo period and terms will be published before payment is connected; there are no timers or artificial scarcity.",
+    "lifetimeNote": "Premium forever preserves the right to the current major version features. New major features may have separate terms.",
+    "paymentNote": "Payment is not connected yet, so buttons honestly show “Soon”. When payment launches, it will run in rubles through a payment provider; the site does not receive or store the full card number, CVV/CVC, or one-time codes.",
     "packsTitle": "Digital packs",
-    "packsBody": "Separate wallpaper packs are sold on their own and are not included in Premium. A pack link lasts 30 days; a replacement link is available for up to 12 months via support.",
+    "packsBody": "Separate wallpaper packs are sold on their own and are not included in Premium. Packs you buy stay yours after Premium ends. A pack link is valid for 30 days; support can re-issue it within 12 months.",
     "packsPrice": "99 ₽ per pack",
-    "packsNote": "Packs will be published after the rights to the materials are verified and payment is connected.",
-    "legalNote": "The seller is an individual on the self-employment tax regime. Details and payment terms require review before publication.",
-    "devicesNote": "The activation limit will be shown before payment. Outdated values are not published."
+    "packsNote": "Packs will be published after material rights are verified and payment is connected.",
+    "legalNote": "The seller is an individual under the self-employment tax regime. Details and payment terms require verification before publication.",
+    "devicesNote": "One license works on up to two Macs at the same time. We do not add any other limits."
   },
   "about": {
     "title": "About the app",
@@ -284,7 +289,7 @@
     "items": {
       "trial": {
         "q": "What is included in the free trial?",
-        "a": "24 hours from the first launch registered by the server. Internet is required to start. No card is needed. Reinstalling should not automatically reset the timer, but we do not promise absolute protection against a repeat trial."
+        "a": "24 hours from the first launch in real time. The trial runs locally and survives app restarts; reinstallation should not reset it where possible. No card or sign-up is required. This is a temporary local mode until server activation is connected; we do not promise absolute protection against restarting the trial. After the trial the app is not fully blocked — a 3-minute temporary access remains."
       },
       "system": {
         "q": "What are the system requirements?",
@@ -304,15 +309,15 @@
       },
       "license": {
         "q": "Is it a subscription or a one-time purchase?",
-        "a": "A one-time purchase. Annual Premium lasts 12 months with no auto-renewal. Premium forever keeps the features of the current major version, bug fixes and compatibility; new major features may have separate terms."
+        "a": "A one-time purchase with no auto-renewal. Annual Premium lasts 12 months. The 690 ₽ special offer and the 890 ₽ Premium forever produce the same result: a lifetime license for the current major version features, including bug fixes and compatibility."
       },
       "devices": {
         "q": "How many devices does one purchase cover?",
-        "a": "The activation limit has not been approved yet, so we do not publish a number. It will be shown before payment. A license transfer to a new Mac is handled through support."
+        "a": "One license works on up to two Macs at the same time. There are no other limits. If you replace your Mac, contact support."
       },
       "payment": {
         "q": "How does payment work?",
-        "a": "Payment will be made in roubles through a payment provider: bank card and other available methods. The site never receives the full card number, CVV/CVC or one-time codes. Payment is not connected yet."
+        "a": "Payment is not connected yet: the pricing page and the app honestly show “Soon”. We do not open fake checkout pages, accept card details, or grant Premium locally. When payment launches, it will run in rubles through a payment provider. The site does not receive the full card number, CVV/CVC, or one-time codes."
       },
       "import": {
         "q": "Can I use my own videos?",
@@ -367,32 +372,17 @@
   },
   "account": {
     "title": "Account",
-    "subtitle": "Purchases, downloads and access status.",
-    "loginTitle": "Sign in with email",
-    "loginSubtitle": "No password needed — we send a sign-in link to your address.",
-    "email": "Email",
-    "emailPlaceholder": "you@example.com",
-    "signIn": "Sign in",
-    "signOut": "Sign out",
-    "signedInAs": "Signed in as {email}",
+    "subtitle": "Account, purchases, and licenses will appear once the server side is connected.",
+    "soon": "Soon",
+    "unavailableTitle": "Your account is not available yet",
+    "unavailableBody": "Sign-in, purchase history, licenses, and sync will appear after server authentication is connected. We do not show a fake sign-in or demo purchases.",
     "purchases": "Purchases",
-    "purchasesSubtitle": "Payment history and receipts.",
+    "purchasesSoon": "Payment history and receipts will appear here when payment and accounts are connected.",
     "downloads": "Downloads",
-    "downloadsSubtitle": "Wallpaper files available to you.",
-    "emptyPurchases": "No purchases yet",
-    "emptyPurchasesHint": "Buy something in the catalog and it will show up here.",
-    "emptyDownloads": "No downloads yet",
-    "emptyDownloadsHint": "Get Premium to download wallpapers from the catalog.",
-    "amount": "Amount",
-    "date": "Date",
-    "status": "Status",
-    "invoice": "Receipt",
-    "statusPaid": "Paid",
-    "statusPending": "Pending",
-    "statusRefunded": "Refunded",
-    "download": "Download",
-    "mockNotice": "Demo mode: sign-in, purchases and downloads are placeholders. See the README for wiring up the real API.",
-    "demoHint": "For the demo use email: demo@macflow.app"
+    "downloadsSoon": "Wallpaper files and re-issued links will be available after the catalog and payment are connected.",
+    "license": "License",
+    "licenseSoon": "Premium status and device binding will appear after server activation.",
+    "supportHint": "For access or license questions, email support@macflow.ru — this support address is active."
   },
   "admin": {
     "title": "Admin",
@@ -463,7 +453,7 @@
   },
   "download": {
     "title": "Download MacFlow",
-    "subtitle": "A native app for macOS 26 (Tahoe). The first 24 hours are free.",
+    "subtitle": "A native app for macOS 26 (Tahoe). The first 24 hours are a local trial with no card.",
     "button": "Download for macOS",
     "unavailable": "The build is not published yet",
     "unavailableBody": "We do not publish a file link until the build is signed and verified. As soon as the DMG is ready, the link will appear on this page.",
@@ -483,7 +473,7 @@
     "step2": "Open it and drag MacFlow into Applications",
     "step3": "Launch the app from the menu bar and pick a wallpaper",
     "faqTitle": "What happens next?",
-    "faqBody": "After installation you get a 24-hour trial: all app features, no card. Internet is required to start.",
+    "faqBody": "After installation, a 24-hour local trial starts: all app features, no card or sign-up. The countdown survives app restarts. This is a temporary mode until server activation is connected.",
     "trust": "No auto-renewal · 24-hour trial · macOS 26",
     "note": "DMG links will appear after the signed build is published.",
     "statusTitle": "Build status",
