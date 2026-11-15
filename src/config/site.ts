@@ -28,7 +28,9 @@ export const siteConfig = {
   // ─── Данные и инфраструктура ───────────────────────────────
   USE_MOCK_DATA,
   /** TODO: подключить API (бэкенд MacFlow). Пусто = работаем на моках. */
-  API_BASE_URL: process.env.NEXT_PUBLIC_API_BASE_URL ?? '',
+  API_BASE_URL:
+    process.env.NEXT_PUBLIC_API_BASE_URL ??
+    (process.env.NODE_ENV === 'development' ? 'http://127.0.0.1:8000' : ''),
   /** TODO: подключить S3 (Timeweb). Путь: {S3_BASE_URL}/wallpapers/{id}.mp4 */
   S3_BASE_URL: process.env.NEXT_PUBLIC_S3_BASE_URL ?? '',
   /** TODO: подключить CDN перед S3. */

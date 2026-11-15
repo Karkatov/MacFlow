@@ -7,6 +7,7 @@ import { LockScreenHero } from '@/components/home/lock-screen-hero';
 import { DemoSection } from '@/components/home/demo-section';
 import { LockScreenSection } from '@/components/home/lock-screen-section';
 import { GalleryMarquee } from '@/components/home/gallery-marquee';
+import { ServerGallery } from '@/components/home/server-gallery';
 import { StatsSection } from '@/components/home/stats-section';
 import { FeaturesSection } from '@/components/home/features-section';
 import { WorksWithSection } from '@/components/home/works-with-section';
@@ -56,7 +57,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
       <LockScreenHero heroMedia={heroMedia} folders={folders} demoHref={demoHref} />
       <DemoSection />
       <LockScreenSection />
-      <GalleryMarquee />
+      <ServerGallery fallback={<GalleryMarquee />} />
       <StatsSection />
       <FeaturesSection />
       <WorksWithSection />

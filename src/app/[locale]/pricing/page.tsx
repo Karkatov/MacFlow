@@ -1,14 +1,14 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { Check, Clock3, Sparkles } from 'lucide-react';
+import { Check, Clock3 } from 'lucide-react';
 import { routing, type Locale } from '@/i18n/routing';
 import { Link } from '@/i18n/navigation';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { pricing } from '@/config/site';
 import { formatPrice } from '@/lib/utils/format';
-import { Badge } from '@/components/ui/badge';
-import { MaskReveal, Reveal, StaggerGroup, StaggerItem } from '@/components/shared/motion';
-import { BuyButton } from '@/components/wallpaper/buy-button';
+import { MaskReveal, Reveal } from '@/components/shared/motion';
+import { PricingPlans } from '@/components/pricing/pricing-plans';
+import { TrialMarker } from '@/components/pricing/trial-marker';
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -107,65 +107,13 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
             <p className="text-muted-foreground mt-2 text-xs leading-relaxed">
               {t('afterTrialNote')}
             </p>
+            <TrialMarker />
           </div>
         </div>
       </Reveal>
 
-      {/* Тарифы */}
-      <StaggerGroup className="mt-10 grid gap-5 lg:grid-cols-3">
-        {plans.map((plan) => (
-          <StaggerItem
-            key={plan.id}
-            className="h-full"
-            direction={plan.featured ? 'scale' : plan.id === 'yearly' ? 'left' : 'right'}
-          >
-            <div className="relative h-full">
-              {plan.featured && (
-                <span
-                  aria-hidden="true"
-                  className="bg-brand/25 animate-pulse-glow pointer-events-none absolute -inset-2 rounded-[32px] blur-2xl"
-                />
-              )}
-
-              <div
-                className={
-                  plan.featured
-                    ? 'border-brand/40 from-brand/12 to-card/60 hover:border-brand/60 relative flex h-full flex-col rounded-3xl border bg-gradient-to-b p-7 shadow-[0_30px_90px_-40px_var(--brand-glow-strong)] backdrop-blur-xl transition-[transform,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-1 hover:shadow-[0_36px_100px_-36px_var(--brand-glow-strong)]'
-                    : 'border-border/70 bg-card/50 hover:border-brand/45 relative flex h-full flex-col rounded-3xl border p-7 backdrop-blur-xl transition-[transform,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-1 hover:shadow-[0_24px_70px_-32px_var(--brand-glow)]'
-                }
-              >
-                {plan.badge && (
-                  <span className="absolute top-5 right-5">
-                    <Badge variant="brand">
-                      <Sparkles className="size-3" aria-hidden="true" />
-                      {plan.badge}
-                    </Badge>
-                  </span>
-                )}
-
-                <h2 className="text-foreground pr-24 text-lg font-semibold tracking-tight">
-                  {plan.name}
-                </h2>
-
-                <p className="mt-4 flex flex-wrap items-baseline gap-2">
-                  <span className="text-foreground text-4xl font-bold tracking-tight">
-                    {plan.price}
-                  </span>
-                  <span className="text-muted-foreground text-sm">{plan.period}</span>
-                </p>
-
-                <p className="text-muted-foreground mt-3 flex-1 text-sm leading-relaxed">
-                  {plan.description}
-                </p>
-
-                <div className="mt-6">
-                  <BuyButton variant={plan.variant} size="lg" className="w-full" />
-                </div>
-              </div>
-            </div>
-          </StaggerItem>
-        ))}
-      </StaggerGroup>
+      {/* Тарифы: 690 ₽ видны только при активном локальном Trial */}
+      <PricingPlans plans={plans} />
 
       {/* Что входит в Premium */}
       <section className="mt-16">

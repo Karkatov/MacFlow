@@ -61,6 +61,22 @@ const basePath = process.env.NEXT_BASE_PATH ?? '';
 const assetPrefix = process.env.NEXT_ASSET_PREFIX ?? '';
 const accessClosed = isSiteAccessEnabled();
 
+// Origin каталога MacFlow. В dev это локальный сервер, в production — API.
+// Нужен в CSP, чтобы сайт мог загружать обои и превью с сервера.
+const apiOrigin = (() => {
+  const value = process.env.NEXT_PUBLIC_API_BASE_URL ?? '';
+  if (!value) return '';
+  try {
+    return new URL(value).origin;
+  } catch {
+    return '';
+  }
+})();
+// Локальный API разрешаем только в dev: production-сборка не должна
+// ссылаться на несуществующий локальный сервер.
+const localOrigins =
+  process.env.NODE_ENV === 'development' ? ' http://127.0.0.1:8000 http://localhost:8000' : '';
+
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 
 /**
@@ -86,10 +102,10 @@ const securityHeaders = [
       // Next.js инжектит inline-скрипты; 'unsafe-eval' нужен только в dev (HMR).
       "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
       "style-src 'self' 'unsafe-inline'",
-      "img-src 'self' data: blob: https:",
-      "media-src 'self' blob: https:",
+      `img-src 'self' data: blob: https:${localOrigins}`,
+      `media-src 'self' blob: https:${localOrigins}`,
       "font-src 'self' data:",
-      "connect-src 'self' https: wss:",
+      `connect-src 'self' https: wss:${localOrigins}${apiOrigin ? ` ${apiOrigin}` : ''}`,
       "frame-ancestors 'none'",
       "base-uri 'self'",
       "form-action 'self'",
