@@ -14,6 +14,7 @@ export function Footer() {
 
   const productLinks = [
     { href: '/pricing', label: nav('pricing') },
+    { href: '/packs', label: nav('packs') },
     { href: '/download', label: t('download') },
     { href: '/about', label: nav('about') },
     { href: '/faq', label: nav('faq') },

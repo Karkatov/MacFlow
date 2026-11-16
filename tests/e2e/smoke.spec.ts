@@ -21,7 +21,9 @@ test.describe('MacFlow', () => {
     await expect(page).toHaveTitle(/MacFlow/);
     await expect(page.locator('h1').first()).toBeVisible();
     await expect(page.getByRole('link', { name: /цены/i }).first()).toBeVisible();
-    await expect(page.locator('#gallery')).toBeVisible();
+    // С подключённым API лента рендерится серверной галереей (#catalog),
+    // без API остаётся статическая (#gallery).
+    await expect(page.locator('#gallery, #catalog').first()).toBeVisible();
   });
 
   test('страница скачивания доступна', async ({ page }) => {

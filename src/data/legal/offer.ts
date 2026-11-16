@@ -15,7 +15,7 @@ export const publicOffer: Record<Locale, LegalDocument> = {
     title: 'Публичная оферта',
     updatedAt: '2026-11-12',
     intro:
-      'Настоящий документ является предложением заключить лицензионный договор на изложенных ниже условиях. Он охватывает Premium и отдельные цифровые паки. Рабочая редакция: цены, реквизиты и порядок оплаты требуют подтверждения. На момент публикации оплата не подключена: кнопки покупки показывают «Скоро», фиктивные платежи не проводятся, Premium локально не выдаётся.',
+      'Настоящий документ является предложением заключить лицензионный договор на изложенных ниже условиях. Он охватывает Premium и отдельные цифровые паки. Рабочая редакция: цены, реквизиты и порядок оплаты требуют подтверждения. Оплата проходит через внешний интерфейс платёжного провайдера; фиктивных платежей нет, Premium выдаётся только после серверного подтверждения оплаты.',
     sections: [
       {
         id: 'seller',
@@ -49,7 +49,7 @@ export const publicOffer: Record<Locale, LegalDocument> = {
         title: '4. Цена и оплата',
         paragraphs: [
           `Рабочие цены: годовой Premium — ${pricing.yearly} ₽; специальное предложение — ${pricing.special} ₽ с результатом «бессрочный Premium»; бессрочный Premium — ${pricing.lifetime} ₽; один пак — ${pricing.pack} ₽.`,
-          'Специальное предложение даёт тот же результат, что и бессрочный Premium за 890 ₽. Период и условия акции будут опубликованы до подключения оплаты; искусственных таймеров и дефицита нет.',
+          'Специальное предложение даёт тот же результат, что и бессрочный Premium за 890 ₽. Оно доступно во время 24-часового Trial; искусственных таймеров и дефицита нет.',
           'Применяется сумма, показанная в checkout непосредственно перед оплатой. Цены указаны в рублях.',
           'Оплата проходит через внешний интерфейс платёжного провайдера. Продавец не запрашивает и не хранит полный номер карты, CVV/CVC, PIN или одноразовые банковские коды.',
           'Формирование и передача чека НПД, номенклатура и порядок возврата согласуются с налоговым специалистом и провайдером.',
@@ -59,7 +59,7 @@ export const publicOffer: Record<Locale, LegalDocument> = {
         id: 'yearly',
         title: '5. Годовой Premium',
         paragraphs: [
-          'Годовой Premium действует 12 месяцев с момента серверной активации после подтверждения оплаты. Пока оплата и серверная активация не подключены, годовой Premium не продаётся.',
+          'Годовой Premium действует 12 месяцев с момента серверной активации после подтверждения оплаты.',
           'Автоматического продления и автоматического списания нет. Для нового периода нужна новая покупка.',
           'По окончании срока Premium-функции могут стать недоступны. Это не прекращает права на отдельно купленные паки и не является основанием удалять локальные файлы.',
         ],
@@ -127,7 +127,7 @@ export const publicOffer: Record<Locale, LegalDocument> = {
     title: 'Public Offer',
     updatedAt: '2026-11-12',
     intro:
-      'This document is an offer to conclude a license agreement on the terms below. It covers Premium and separate digital packs. Working draft: prices, details and payment procedure require confirmation. Payment is not connected at the time of publication: purchase buttons show “Soon”, no fake payments are made, and Premium is not granted locally.',
+      'This document is an offer to conclude a license agreement on the terms below. It covers Premium and separate digital packs. Working draft: prices, details and payment procedure require confirmation. Payment goes through the external interface of the payment provider; there are no fake payments, and Premium is granted only after server-side payment confirmation.',
     sections: [
       {
         id: 'seller',
@@ -161,7 +161,7 @@ export const publicOffer: Record<Locale, LegalDocument> = {
         title: '4. Price and payment',
         paragraphs: [
           `Working prices: annual Premium — ${pricing.yearly} ₽; special offer — ${pricing.special} ₽ with the result “Premium forever”; Premium forever — ${pricing.lifetime} ₽; one pack — ${pricing.pack} ₽.`,
-          'The special offer produces the same result as Premium forever at 890 ₽. The promo period and terms will be published before payment is connected; there are no artificial timers or scarcity.',
+          'The special offer produces the same result as Premium forever at 890 ₽. It is available during the 24-hour trial; there are no artificial timers or scarcity.',
           'The amount shown in the checkout immediately before payment applies. Prices are in rubles.',
           'Payment is made through the external interface of the payment provider. The Seller does not request or store the full card number, CVV/CVC, PIN or one-time banking codes.',
           'Self-employment tax receipt generation and transfer, nomenclature and refund procedure are agreed with a tax specialist and the provider.',
@@ -171,7 +171,7 @@ export const publicOffer: Record<Locale, LegalDocument> = {
         id: 'yearly',
         title: '5. Annual Premium',
         paragraphs: [
-          'Annual Premium lasts 12 months from server activation after payment confirmation. While payment and server activation are not connected, annual Premium is not sold.',
+          'Annual Premium lasts 12 months from server activation after payment confirmation.',
           'There is no automatic renewal or automatic charge. A new period requires a new purchase.',
           'When the term ends, Premium features may become unavailable. This does not terminate rights to separately purchased packs and is not a reason to delete local files.',
         ],

@@ -56,6 +56,7 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
       name: t('yearly'),
       badge: null,
       price: formatPrice(pricing.yearly),
+      amount: pricing.yearly,
       period: t('perYear'),
       description: t('yearlyDescription'),
       featured: false,
@@ -66,6 +67,7 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
       name: t('special'),
       badge: t('specialBadge'),
       price: formatPrice(pricing.special),
+      amount: pricing.special,
       period: t('specialPeriod'),
       description: t('specialDescription'),
       featured: true,
@@ -76,6 +78,7 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
       name: t('lifetime'),
       badge: null,
       price: formatPrice(pricing.lifetime),
+      amount: pricing.lifetime,
       period: t('oneTime'),
       description: t('lifetimeDescription'),
       featured: false,
@@ -204,10 +207,20 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
         <h2 className="text-foreground text-display-sm">{t('packsTitle')}</h2>
 
         <Reveal direction="right">
-          <div className="border-border/70 bg-card/50 mt-6 rounded-2xl border p-6 backdrop-blur-xl">
-            <p className="text-foreground text-lg font-semibold">{t('packsPrice')}</p>
-            <p className="text-muted-foreground mt-2 text-sm leading-relaxed">{t('packsBody')}</p>
-            <p className="text-muted-foreground mt-3 text-xs">{t('packsNote')}</p>
+          <div className="border-border/70 bg-card/50 mt-6 flex flex-col gap-4 rounded-2xl border p-6 backdrop-blur-xl sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="text-foreground text-lg font-semibold">{t('packsPrice')}</p>
+              <p className="text-muted-foreground mt-2 max-w-xl text-sm leading-relaxed">
+                {t('packsBody')}
+              </p>
+              <p className="text-muted-foreground mt-3 text-xs">{t('packsNote')}</p>
+            </div>
+            <Link
+              href="/packs"
+              className="border-brand/40 bg-brand/10 text-brand-foreground hover:bg-brand/15 inline-flex h-11 shrink-0 items-center justify-center rounded-full border px-6 text-sm font-medium transition-colors"
+            >
+              {t('packsOpen')}
+            </Link>
           </div>
         </Reveal>
       </section>

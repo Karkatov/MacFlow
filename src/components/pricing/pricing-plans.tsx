@@ -11,6 +11,8 @@ export type PricingCardPlan = {
   name: string;
   badge: string | null;
   price: string;
+  /** Числовая цена в рублях — уходит в заказ. */
+  amount: number;
   period: string;
   description: string;
   featured: boolean;
@@ -85,7 +87,15 @@ export function PricingPlans({ plans }: { plans: PricingCardPlan[] }) {
                 </p>
 
                 <div className="mt-6">
-                  <BuyButton variant={plan.variant} size="lg" className="w-full" />
+                  <BuyButton
+                    product="plan"
+                    planId={plan.id}
+                    title={plan.name}
+                    amount={plan.amount}
+                    variant={plan.variant}
+                    size="lg"
+                    className="w-full"
+                  />
                 </div>
               </div>
             </div>

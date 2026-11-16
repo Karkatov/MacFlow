@@ -12,10 +12,10 @@
 /** Режим работы сайта: моки или реальный API. */
 export const USE_MOCK_DATA = process.env.NEXT_PUBLIC_USE_MOCK_DATA !== 'false';
 
-/** Платёжный провайдер. 'none' — кнопки покупки показывают «Скоро» и отключены. */
-export type PaymentProvider = 'none' | 'lava' | 'robokassa';
+/** Платёжный провайдер на сервере. Сайт не выбирает его сам: ссылку оплаты возвращает API. */
+export type PaymentProvider = 'local' | 'robokassa';
 
-const paymentProvider = (process.env.NEXT_PUBLIC_PAYMENT_PROVIDER ?? 'none') as PaymentProvider;
+const paymentProvider = (process.env.NEXT_PUBLIC_PAYMENT_PROVIDER ?? 'local') as PaymentProvider;
 
 export const siteConfig = {
   name: 'MacFlow',
@@ -127,6 +127,7 @@ export function cdnUrl(path: string): string {
 export const navLinks = [
   { href: '/', labelKey: 'home' },
   { href: '/pricing', labelKey: 'pricing' },
+  { href: '/packs', labelKey: 'packs' },
   { href: '/about', labelKey: 'about' },
   { href: '/faq', labelKey: 'faq' },
   { href: '/support', labelKey: 'support' },
@@ -148,13 +149,13 @@ export const pricing = {
 } as const;
 
 /**
- * Оплата ещё не подключена.
+ * Покупка доступна, когда задан адрес API.
  *
- * Пока значение равно false, кнопки покупки показывают «Скоро», не открывают
- * платёжные страницы и не имитируют успешную оплату. Это же значение должно
- * использоваться серверной частью, когда она появится.
+ * Сайт создаёт заказы через `/api/orders`, а ссылку на оплату (локальный
+ * эмулятор или Robokassa) возвращает сервер. Без адреса API покупка честно
+ * недоступна — кнопка открывает диалог с объяснением, а не фиктивную оплату.
  */
-export const PURCHASES_AVAILABLE = false;
+export const PURCHASES_AVAILABLE = Boolean(siteConfig.API_BASE_URL);
 
 /**
  * Необязательные cookie-технологии.
