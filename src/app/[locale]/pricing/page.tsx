@@ -8,7 +8,6 @@ import { pricing } from '@/config/site';
 import { formatPrice } from '@/lib/utils/format';
 import { MaskReveal, Reveal } from '@/components/shared/motion';
 import { PricingPlans } from '@/components/pricing/pricing-plans';
-import { TrialMarker } from '@/components/pricing/trial-marker';
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -110,12 +109,11 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
             <p className="text-muted-foreground mt-2 text-xs leading-relaxed">
               {t('afterTrialNote')}
             </p>
-            <TrialMarker />
           </div>
         </div>
       </Reveal>
 
-      {/* Тарифы: 690 ₽ видны только при активном локальном Trial */}
+      {/* Тарифы: годовой, специальное предложение и бессрочный */}
       <PricingPlans plans={plans} />
 
       {/* Что входит в Premium */}

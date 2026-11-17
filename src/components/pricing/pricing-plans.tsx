@@ -4,7 +4,6 @@ import { Sparkles } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { BuyButton } from '@/components/wallpaper/buy-button';
 import { StaggerGroup, StaggerItem } from '@/components/shared/motion';
-import { useLocalTrial } from '@/hooks/use-local-trial';
 
 export type PricingCardPlan = {
   id: string;
@@ -19,28 +18,12 @@ export type PricingCardPlan = {
   variant: 'gradient' | 'outline' | 'default';
 };
 
-/**
- * Сетка тарифов. Специальное предложение 690 ₽ показывается только при
- * активном локальном Trial; после его окончания остаются два обычных тарифа.
- * Серверная разметка остаётся статической, фильтрация происходит на клиенте.
- */
+/** Сетка тарифов: три равные карточки с покупкой. */
 export function PricingPlans({ plans }: { plans: PricingCardPlan[] }) {
-  const trial = useLocalTrial();
-  const visiblePlans = plans.filter((plan) => plan.id !== 'special' || trial.active);
-  // Если специальное предложение скрыто, акцент переносится на бессрочный
-  // тариф — сетка из двух карточек не выглядит «пустой».
-  const fallbackFeatured = visiblePlans.some((plan) => plan.featured)
-    ? null
-    : (visiblePlans.find((plan) => plan.id === 'lifetime')?.id ?? null);
-
   return (
-    <StaggerGroup
-      className={`mt-10 grid gap-5 ${
-        visiblePlans.length >= 3 ? 'lg:grid-cols-3' : 'lg:mx-auto lg:max-w-4xl lg:grid-cols-2'
-      }`}
-    >
-      {visiblePlans.map((plan) => {
-        const featured = plan.featured || plan.id === fallbackFeatured;
+    <StaggerGroup className="mt-10 grid gap-5 lg:grid-cols-3">
+      {plans.map((plan) => {
+        const featured = plan.featured;
         return (
           <StaggerItem
             key={plan.id}

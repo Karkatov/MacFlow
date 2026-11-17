@@ -213,7 +213,7 @@
   },
   "pricing": {
     "title": "Pricing",
-    "subtitle": "24 hours of local access. The special offer is available during the trial; after it, choose Premium for a year or a lifetime license. All prices are in rubles.",
+    "subtitle": "A 24-hour local trial, then Premium for a year, a special offer, or a lifetime license. All prices are in rubles.",
     "trialTitle": "Trial access — 24 hours",
     "trialBody": "The trial runs locally on your Mac: no card, sign-up, or server. It counts real time and survives app restarts.",
     "afterTrialNote": "After the trial the app is not fully blocked: a 3-minute temporary access remains. This is a local mode until server activation is connected.",
@@ -243,7 +243,7 @@
     "comparePremium": "Premium",
     "compareNote": "The 24-hour trial includes all Premium features. After the trial ends, the app stays open for temporary access and purchase.",
     "annualNote": "Annual Premium lasts 12 months. There is no automatic renewal or recurring charge.",
-    "specialNote": "The special offer is 690 ₽ for Premium forever. It is available during the 24-hour trial and disappears when the trial ends. There are no timers or artificial scarcity.",
+    "specialNote": "The special offer is 690 ₽ for Premium forever. There are no timers or artificial scarcity.",
     "lifetimeNote": "Premium forever preserves the right to the current major version features. New major features may have separate terms.",
     "paymentNote": "Payment runs in rubles through a payment provider. After confirmation the server issues a license and the site shows the key and an activation link for the app. The site does not receive or store the full card number, CVV/CVC, or one-time codes.",
     "packsTitle": "Digital packs",
@@ -252,11 +252,7 @@
     "packsNote": "After payment you get a temporary download link. Support can re-issue it later.",
     "packsOpen": "Browse packs",
     "legalNote": "The seller is an individual under the self-employment tax regime. Details and payment terms require verification before publication.",
-    "devicesNote": "One license works on up to two Macs at the same time. We do not add any other limits.",
-    "trialActive": "Trial active",
-    "trialRemaining": "{time} left",
-    "trialReset": "Reset marker",
-    "trialMark": "I already have a Trial on my Mac"
+    "devicesNote": "One license works on up to two Macs at the same time. We do not add any other limits."
   },
   "packs": {
     "metaTitle": "Wallpaper packs for MacFlow",
