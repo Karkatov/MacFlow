@@ -61,18 +61,23 @@ export const siteConfig = {
     telegram: '',
   },
 
-  // ─── Реквизиты (ПЛЕЙСХОЛДЕРЫ — заполнить и проверить юристом) ─
-  // Продавец — физическое лицо на НПД. ИНН, адрес и домен не подтверждены,
-  // поэтому здесь намеренно оставлены понятные placeholders.
+  // ─── Реквизиты продавца ────────────────────────────────────
+  // Продавец — физическое лицо на НПД. ИНН и адрес нельзя придумывать:
+  // они приходят из окружения при сборке. Пока переменные не заданы,
+  // документы и футер честно пишут, что реквизиты будут опубликованы до
+  // начала продаж, а не показывают вымышленные значения.
   LEGAL: {
-    seller: 'Александр Каркатов',
+    seller: (process.env.NEXT_PUBLIC_LEGAL_SELLER ?? 'Александр Каркатов').trim(),
     status: 'физическое лицо, применяющее НПД',
-    inn: '[УКАЗАТЬ И ПРОВЕРИТЬ ИНН]',
-    address: '[УКАЗАТЬ АДРЕС ДЛЯ ЮРИДИЧЕСКИ ЗНАЧИМЫХ СООБЩЕНИЙ]',
-    email: 'support@macflow.ru',
-    domain: '[ПОДТВЕРДИТЬ ДОМЕН]',
-    /** Пометка для страниц и документов: реквизиты требуют проверки. */
-    verified: false,
+    inn: (process.env.NEXT_PUBLIC_LEGAL_INN ?? '').trim(),
+    address: (process.env.NEXT_PUBLIC_LEGAL_ADDRESS ?? '').trim(),
+    email: (process.env.NEXT_PUBLIC_LEGAL_EMAIL ?? 'support@macflow.ru').trim(),
+    domain: (process.env.NEXT_PUBLIC_LEGAL_DOMAIN ?? 'macflow.app').trim(),
+    /** Реквизиты заполнены и подтверждены (ИНН + адрес). */
+    verified: Boolean(
+      (process.env.NEXT_PUBLIC_LEGAL_INN ?? '').trim() &&
+      (process.env.NEXT_PUBLIC_LEGAL_ADDRESS ?? '').trim(),
+    ),
   },
 
   // ─── Приложение ────────────────────────────────────────────
@@ -173,3 +178,35 @@ export const PAGE_SIZE = 12;
 
 /** Ключ в localStorage: онбординг уже показан. */
 export const ONBOARDING_STORAGE_KEY = 'macflow:onboarding-seen';
+
+/**
+ * Реквизиты продавца для юридических документов.
+ *
+ * Если ИНН и адрес не заданы через окружение, документ не подставляет
+ * вымышленные значения и не показывает сырые `[УКАЗАТЬ ...]`: он прямо
+ * сообщает, что реквизиты будут опубликованы до начала продаж.
+ */
+export function legalRequisitesText(locale: 'ru' | 'en'): string {
+  const { inn, address, domain, verified } = siteConfig.LEGAL;
+  if (!verified) {
+    return locale === 'en'
+      ? 'Seller details (INN and address for legally significant communications) will be published after verification, before sales begin. This is a working draft.'
+      : 'Реквизиты продавца (ИНН и адрес для юридически значимых сообщений) будут опубликованы после проверки — до начала продаж. Это рабочая редакция документа.';
+  }
+  return locale === 'en'
+    ? `INN: ${inn}. Address for legally significant communications: ${address}. Domain: ${domain}.`
+    : `ИНН: ${inn}. Адрес для юридически значимых сообщений: ${address}. Домен: ${domain}.`;
+}
+
+/** Строка «продавец/оператор» для подвала юридических страниц. */
+export function legalOperatorText(locale: 'ru' | 'en'): string {
+  const { seller, status, verified } = siteConfig.LEGAL;
+  if (locale === 'en') {
+    return verified
+      ? `${seller}, ${status}.`
+      : `${seller}, ${status}. Seller details are published before sales begin.`;
+  }
+  return verified
+    ? `${seller}, ${status}.`
+    : `${seller}, ${status}. Реквизиты публикуются до начала продаж.`;
+}

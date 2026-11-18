@@ -11,6 +11,7 @@ import { personalDataConsent } from '@/data/legal/consent';
 import type { LegalDocument } from '@/data/legal/types';
 import { LegalDocumentView } from '@/components/legal/legal-document';
 import { Reveal } from '@/components/shared/motion';
+import { legalOperatorText, legalRequisitesText } from '@/config/site';
 
 /** Юридические документы сайта. */
 const DOCUMENTS = {
@@ -76,9 +77,9 @@ export default async function LegalPage({
       <Reveal direction="up" delay={0.1}>
         <div className="border-border/60 bg-card/40 mt-12 rounded-2xl border p-5 backdrop-blur-xl">
           <p className="text-muted-foreground text-xs">
-            {t('operatorTitle')}: {t('operatorValue')}
+            {t('operatorTitle')}: {legalOperatorText(locale)}
           </p>
-          <p className="text-muted-foreground mt-2 text-xs">{t('requisitesValue')}</p>
+          <p className="text-muted-foreground mt-2 text-xs">{legalRequisitesText(locale)}</p>
           <nav aria-label={t('tocTitle')} className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
             <Link
               href="/legal/privacy"

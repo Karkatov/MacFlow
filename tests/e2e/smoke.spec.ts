@@ -50,4 +50,28 @@ test.describe('MacFlow', () => {
 
     expect(response?.status()).toBe(404);
   });
+
+  test('юридические документы не показывают сырые плейсхолдеры', async ({ page }) => {
+    await page.goto('/ru/legal/offer');
+
+    const body = await page.locator('body').innerText();
+    expect(body).not.toMatch(/\[УКАЗАТЬ|\[ПОДТВЕРДИТЬ|TO BE CONFIRMED/);
+    expect(body).toMatch(/ИНН и адрес|Реквизиты продавца/);
+  });
+
+  test('без адреса API checkout честно сообщает, что оплата не подключена', async ({ page }) => {
+    await page.goto('/ru/pricing');
+
+    await page
+      .getByRole('button', { name: /Купить/i })
+      .first()
+      .click();
+
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByText('Оплата не настроена', { exact: true })).toBeVisible();
+    await expect(dialog.getByText(/Приём платежей пока не подключён/)).toBeVisible();
+    // Поле email и кнопка оплаты не должны появляться, пока оплата не подключена.
+    await expect(dialog.getByLabel(/Email/i)).toHaveCount(0);
+  });
 });

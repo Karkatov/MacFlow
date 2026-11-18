@@ -39,6 +39,8 @@ export interface OrderResponse {
   pack: OrderPackInfo | null;
   token?: string | null;
   premium?: boolean;
+  /** Секрет заказа. Приходит только в ответе на создание заказа. */
+  accessToken?: string | null;
 }
 
 export interface CreateOrderInput {
@@ -68,13 +70,12 @@ function baseUrl(): string {
 }
 
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
+  const headers = new Headers(init.headers);
+  headers.set('Content-Type', 'application/json');
+  headers.set('Accept', 'application/json');
   const response = await fetch(`${baseUrl()}${path}`, {
     ...init,
-    headers: {
-      'Content-Type': 'application/json',
-      Accept: 'application/json',
-      ...(init.headers ?? {}),
-    },
+    headers,
     cache: 'no-store',
   });
 
@@ -107,13 +108,22 @@ export async function createOrder(input: CreateOrderInput): Promise<OrderRespons
 }
 
 /** Текущее состояние заказа — используется для опроса после оплаты. */
-export async function getOrder(orderId: string): Promise<OrderResponse> {
-  return request<OrderResponse>(`/api/orders/${encodeURIComponent(orderId)}`);
+export async function getOrder(
+  orderId: string,
+  accessToken?: string | null,
+): Promise<OrderResponse> {
+  return request<OrderResponse>(`/api/orders/${encodeURIComponent(orderId)}`, {
+    headers: accessToken ? { 'X-Order-Token': accessToken } : undefined,
+  });
 }
 
 /** Отмена неоплаченного заказа. */
-export async function cancelOrder(orderId: string): Promise<OrderResponse> {
+export async function cancelOrder(
+  orderId: string,
+  accessToken?: string | null,
+): Promise<OrderResponse> {
   return request<OrderResponse>(`/api/orders/${encodeURIComponent(orderId)}/cancel`, {
     method: 'POST',
+    headers: accessToken ? { 'X-Order-Token': accessToken } : undefined,
   });
 }

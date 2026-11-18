@@ -76,6 +76,11 @@ const apiOrigin = (() => {
 // ссылаться на несуществующий локальный сервер.
 const localOrigins =
   process.env.NODE_ENV === 'development' ? ' http://127.0.0.1:8000 http://localhost:8000' : '';
+// 'unsafe-eval' нужен только dev-серверу (HMR). В production-сборке его нет.
+const scriptSrc =
+  process.env.NODE_ENV === 'development'
+    ? "script-src 'self' 'unsafe-inline' 'unsafe-eval'"
+    : "script-src 'self' 'unsafe-inline'";
 
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 
@@ -100,7 +105,7 @@ const securityHeaders = [
     value: [
       "default-src 'self'",
       // Next.js инжектит inline-скрипты; 'unsafe-eval' нужен только в dev (HMR).
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+      scriptSrc,
       "style-src 'self' 'unsafe-inline'",
       `img-src 'self' data: blob: https:${localOrigins}`,
       `media-src 'self' blob: https:${localOrigins}`,

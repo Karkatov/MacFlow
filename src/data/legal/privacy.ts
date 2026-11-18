@@ -1,5 +1,5 @@
 import type { LegalDocument, Locale } from './types';
-import { siteConfig } from '@/config/site';
+import { legalRequisitesText, siteConfig } from '@/config/site';
 
 const SELLER = siteConfig.LEGAL.seller;
 const EMAIL = siteConfig.CONTACTS.email;
@@ -22,7 +22,7 @@ export const privacyPolicy: Record<Locale, LegalDocument> = {
         title: '1. Оператор',
         paragraphs: [
           `Оператор: ${SELLER}, физическое лицо, применяющее налог на профессиональный доход.`,
-          `ИНН: ${siteConfig.LEGAL.inn}. Адрес для юридически значимых сообщений: ${siteConfig.LEGAL.address}.`,
+          legalRequisitesText('ru'),
           `Контакт по вопросам персональных данных: ${EMAIL} (тема письма «Персональные данные»). Домен: ${siteConfig.LEGAL.domain}.`,
           'Оператор определяет цели и состав обрабатываемых данных. Если поставщик самостоятельно определяет цели и средства обработки, его роль проверяется отдельно.',
         ],
@@ -42,7 +42,7 @@ export const privacyPolicy: Record<Locale, LegalDocument> = {
         list: [
           'Сайт и поддержка: email, имя (если указано), текст обращения, дата и технические журналы, необходимые для ответа.',
           'Заказ Premium: email, идентификатор заказа, продукт, сумма, валюта, статус оплаты, время и идентификатор лицензии.',
-          'Trial: сейчас дата первого запуска и статус Trial хранятся локально на устройстве. После подключения серверной активации могут обрабатываться случайный идентификатор установки, публичный ключ, версия приложения и macOS, серверные даты, код ошибки и ограниченный технический контекст.',
+          'Trial и лицензия: для серверной проверки Trial, привязки лицензии к устройству и ограничения числа активаций обрабатываются аппаратный идентификатор macOS (IOPlatformUUID), версия приложения и macOS, IP-адрес, серверные даты и код ошибки. Дата первого запуска дополнительно хранится локально. Серийный номер Mac и MAC-адрес не используются.',
           'Покупка пака: email заказа, идентификатор заказа, пак, статус платежа, журнал выдачи и повторной ссылки.',
           'Платёжные данные: идентификатор или токен транзакции, сумма, статус и данные уведомления провайдера.',
           'Учёт и чеки: сведения, необходимые для налогового, договорного и претензионного учёта.',
@@ -116,7 +116,7 @@ export const privacyPolicy: Record<Locale, LegalDocument> = {
         title: '1. Operator',
         paragraphs: [
           `Operator: ${SELLER}, an individual applying the self-employment tax regime.`,
-          `INN: ${siteConfig.LEGAL.inn}. Address for legally significant communications: ${siteConfig.LEGAL.address}.`,
+          legalRequisitesText('en'),
           `Personal data contact: ${EMAIL} (subject “Personal Data”). Domain: ${siteConfig.LEGAL.domain}.`,
           'The Operator determines the purposes and scope of processing. Where a provider independently determines the purposes and means of processing, its role is assessed separately.',
         ],
@@ -136,7 +136,7 @@ export const privacyPolicy: Record<Locale, LegalDocument> = {
         list: [
           'Site and support: email, name (if provided), message text, date and technical logs needed to reply.',
           'Premium order: email, order ID, product, amount, currency, payment status, time and license ID.',
-          'Trial: the first-launch date and trial status are currently stored locally on the device. After server activation is connected, a random installation ID, public key, app and macOS version, server dates, error code and limited technical context may be processed.',
+          'Trial and license: for server-side trial verification, binding the license to a device and enforcing the activation limit, the macOS hardware identifier (IOPlatformUUID), app and macOS version, IP address, server dates and an error code are processed. The first-launch date is also stored locally. The Mac serial number and MAC address are not used.',
           'Pack purchase: order email, order ID, pack, payment status, link issue and re-issue log.',
           'Payment data: transaction ID or token, amount, status and provider notification data.',
           'Accounting and receipts: information required for tax, contractual and claims records.',

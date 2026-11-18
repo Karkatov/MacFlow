@@ -1,183 +1,48 @@
 'use client';
 
-import { useState } from 'react';
+import { ExternalLink, ShieldCheck } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { toast } from 'sonner';
-import { KeyRound, Lock, ShieldCheck } from 'lucide-react';
-import type { User, Wallpaper } from '@/types';
-import { formatDateShort } from '@/lib/utils/format';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Reveal } from '@/components/shared/motion';
 
-/** SHA-256 от строки в hex. */
-async function sha256(value: string): Promise<string> {
-  const data = new TextEncoder().encode(value);
-  const digest = await crypto.subtle.digest('SHA-256', data);
-  return Array.from(new Uint8Array(digest))
-    .map((byte) => byte.toString(16).padStart(2, '0'))
-    .join('');
-}
-
 /**
- * Панель администратора.
+ * Точка входа в админку.
  *
- * Пароль проверяется на клиенте по хешу: так страница остаётся статической
- * и работает даже при полностью статическом экспорте (GitHub Pages).
- * Реальная авторизация появится вместе с бэкендом.
- *
- * TODO(бэкенд): серверная авторизация, CRUD обоев и категорий,
- * загрузка файлов и генерация превью, роли и логирование действий.
+ * Публичный сайт — статический: пароль и его хеш здесь хранить нельзя,
+ * иначе хеш уедет в HTML и его можно будет подобрать офлайн. Настоящая
+ * админка живёт на сервере MacFlow (`/admin`), защищена HTTP Basic Auth
+ * и CSRF-проверкой Origin. Сайт только ссылается на неё.
  */
-export function AdminPanel({
-  passwordHash,
-  wallpapers,
-  users,
-}: {
-  passwordHash: string;
-  wallpapers: Wallpaper[];
-  users: User[];
-}) {
+export function AdminPanel({ adminUrl }: { adminUrl?: string }) {
   const t = useTranslations('admin');
 
-  const [password, setPassword] = useState('');
-  const [unlocked, setUnlocked] = useState(false);
-  const [error, setError] = useState(false);
-
-  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    setError(false);
-
-    const hash = await sha256(password);
-    if (hash !== passwordHash) {
-      setError(true);
-      return;
-    }
-
-    setUnlocked(true);
-    setPassword('');
-    toast.success(t('success'), { description: t('mockNotice') });
-  };
-
-  if (!unlocked) {
-    return (
-      <Reveal direction="scale">
-        <div className="border-border/70 bg-card/50 mx-auto max-w-md rounded-3xl border p-6 backdrop-blur-xl sm:p-8">
-          <div className="flex items-center gap-3">
-            <span className="bg-brand/10 text-brand-foreground ring-brand/20 flex size-11 items-center justify-center rounded-xl ring-1">
-              <Lock className="size-5" aria-hidden="true" />
-            </span>
-            <h2 className="text-foreground text-lg font-semibold tracking-tight">{t('enter')}</h2>
-          </div>
-
-          <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="admin-password">{t('password')}</Label>
-              <Input
-                id="admin-password"
-                type="password"
-                autoComplete="current-password"
-                value={password}
-                onChange={(event) => setPassword(event.target.value)}
-                placeholder={t('passwordPlaceholder')}
-                aria-invalid={error}
-                required
-              />
-            </div>
-
-            {error && (
-              <p className="border-destructive/30 bg-destructive/10 text-destructive rounded-xl border px-4 py-3 text-xs">
-                {t('unauthorizedBody')}
-              </p>
-            )}
-
-            <Button type="submit" variant="gradient" className="w-full">
-              <KeyRound className="size-4" aria-hidden="true" />
-              {t('enter')}
-            </Button>
-          </form>
-        </div>
-      </Reveal>
-    );
-  }
-
   return (
-    <div className="space-y-6">
-      <Reveal>
-        <div className="flex items-center gap-3 rounded-2xl border border-emerald-400/25 bg-emerald-400/8 px-4 py-3">
-          <ShieldCheck className="size-5 text-emerald-300" aria-hidden="true" />
-          <p className="text-muted-foreground text-sm">{t('mockNotice')}</p>
+    <Reveal direction="scale">
+      <div className="border-border/70 bg-card/50 mx-auto max-w-xl rounded-3xl border p-6 backdrop-blur-xl sm:p-8">
+        <div className="flex items-center gap-3">
+          <span className="bg-brand/10 text-brand-foreground ring-brand/20 flex size-11 items-center justify-center rounded-xl ring-1">
+            <ShieldCheck className="size-5" aria-hidden="true" />
+          </span>
+          <h2 className="text-foreground text-lg font-semibold tracking-tight">
+            {t('serverOnlyTitle')}
+          </h2>
         </div>
-      </Reveal>
 
-      <Reveal delay={0.06} direction="up">
-        <Tabs defaultValue="wallpapers">
-          <TabsList>
-            <TabsTrigger value="wallpapers">{t('tabs.wallpapers')}</TabsTrigger>
-            <TabsTrigger value="users">{t('tabs.users')}</TabsTrigger>
-          </TabsList>
+        <p className="text-muted-foreground mt-4 text-sm leading-relaxed">{t('serverOnlyBody')}</p>
 
-          <TabsContent value="wallpapers">
-            <Table
-              headers={[t('columns.title'), t('columns.category'), t('columns.type')]}
-              rows={wallpapers.map((wallpaper) => [
-                wallpaper.title,
-                wallpaper.category,
-                wallpaper.mediaType,
-              ])}
-            />
-          </TabsContent>
-
-          <TabsContent value="users">
-            <Table
-              headers={[t('columns.email'), t('columns.status'), t('columns.created')]}
-              rows={users.map((user) => [
-                user.email,
-                user.subscriptionStatus,
-                formatDateShort(user.createdAt),
-              ])}
-            />
-          </TabsContent>
-        </Tabs>
-      </Reveal>
-    </div>
-  );
-}
-
-function Table({ headers, rows }: { headers: string[]; rows: string[][] }) {
-  return (
-    <div className="border-border/70 overflow-x-auto rounded-2xl border">
-      <table className="w-full min-w-[520px] border-collapse text-sm">
-        <thead>
-          <tr className="bg-card/60 text-left">
-            {headers.map((header) => (
-              <th key={header} scope="col" className="text-muted-foreground px-4 py-3 font-medium">
-                {header}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row, index) => (
-            <tr key={index} className="border-border/60 border-t">
-              {row.map((cell, cellIndex) => (
-                <td
-                  key={cellIndex}
-                  className={
-                    cellIndex === 0
-                      ? 'text-foreground px-4 py-3 font-medium'
-                      : 'text-muted-foreground px-4 py-3'
-                  }
-                >
-                  {cell}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+        {adminUrl ? (
+          <Button asChild variant="gradient" className="mt-6 w-full">
+            <a href={adminUrl} rel="noopener noreferrer">
+              <ExternalLink className="size-4" aria-hidden="true" />
+              {t('openServerAdmin')}
+            </a>
+          </Button>
+        ) : (
+          <p className="border-border/60 bg-secondary/40 text-muted-foreground mt-6 rounded-xl border p-4 text-xs leading-relaxed">
+            {t('serverUrlMissing')}
+          </p>
+        )}
+      </div>
+    </Reveal>
   );
 }

@@ -56,9 +56,9 @@ export const termsOfUse: Record<Locale, LegalDocument> = {
         id: 'technical',
         title: '5. Техническая проверка',
         paragraphs: [
-          'Проектный принцип — случайный идентификатор установки и криптографическая пара ключей: приватный ключ хранится в macOS Keychain, публичный ключ и серверные даты — на сервере. Серийный номер Mac, MAC-адрес и скрытый аппаратный отпечаток для этого не используются.',
+          'Проектный принцип — аппаратный идентификатор macOS (IOPlatformUUID) и криптографическая пара ключей: приватный ключ хранится в macOS Keychain, публичный ключ и серверные даты — на сервере. IOPlatformUUID используется только для проверки Trial, привязки лицензии к устройству и ограничения числа активаций; серийный номер Mac и MAC-адрес не используются.',
           'До подключения серверной активации Trial работает локально: отметка о начале хранится на устройстве и сохраняется между запусками. Интернет и регистрация не нужны; после Trial остаётся временный доступ на 3 минуты.',
-          'Очистка Keychain или новая учётная запись могут повлиять на идентификатор установки после подключения серверной активации. Абсолютную защиту от повторного запуска Trial Лицензиар не обещает.',
+          'Очистка Keychain удаляет локальную отметку Trial, но серверная запись по IOPlatformUUID сохраняется. Абсолютную защиту от повторного запуска Trial Лицензиар не обещает.',
         ],
       },
       {
@@ -137,9 +137,9 @@ export const termsOfUse: Record<Locale, LegalDocument> = {
         id: 'technical',
         title: '5. Technical verification',
         paragraphs: [
-          'The design principle is a random installation identifier and a cryptographic key pair: the private key is stored in the macOS Keychain, the public key and server dates on the server. The Mac serial number, MAC address and hidden hardware fingerprint are not used for this.',
+          'The design principle is the macOS hardware identifier (IOPlatformUUID) and a cryptographic key pair: the private key is stored in the macOS Keychain, the public key and server dates on the server. IOPlatformUUID is used only for trial verification, binding the license to a device and enforcing the activation limit; the Mac serial number and MAC address are not used.',
           'Until server activation is connected, the Trial runs locally: the start marker is stored on the device and survives app restarts. No internet or sign-up is required; after the Trial, a 3-minute temporary access remains.',
-          'Clearing the Keychain or using a new account may affect the installation identifier after server activation is connected. The Licensor does not promise absolute protection against restarting the Trial.',
+          'Clearing the Keychain removes the local trial marker, but the server record keyed by IOPlatformUUID remains. The Licensor does not promise absolute protection against restarting the Trial.',
         ],
       },
       {

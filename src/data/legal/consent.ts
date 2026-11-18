@@ -3,6 +3,12 @@ import { siteConfig } from '@/config/site';
 
 const SELLER = siteConfig.LEGAL.seller;
 const EMAIL = siteConfig.CONTACTS.email;
+const REQUISITES_RU = siteConfig.LEGAL.verified
+  ? `ИНН ${siteConfig.LEGAL.inn}, адрес ${siteConfig.LEGAL.address}`
+  : 'реквизиты (ИНН и адрес) публикуются до начала продаж';
+const REQUISITES_EN = siteConfig.LEGAL.verified
+  ? `INN ${siteConfig.LEGAL.inn}, address ${siteConfig.LEGAL.address}`
+  : 'seller details (INN and address) are published before sales begin';
 
 /**
  * Отдельное согласие на обработку персональных данных и на рекламу.
@@ -21,7 +27,7 @@ export const personalDataConsent: Record<Locale, LegalDocument> = {
         id: 'consent',
         title: '1. Текст согласия',
         paragraphs: [
-          `Я, субъект персональных данных, свободно, своей волей и в своём интересе даю ${SELLER}, физическому лицу, применяющему НПД, ИНН ${siteConfig.LEGAL.inn}, адрес ${siteConfig.LEGAL.address}, согласие на обработку указанных ниже данных для конкретной цели, показанной мне до выражения согласия.`,
+          `Я, субъект персональных данных, свободно, своей волей и в своём интересе даю ${SELLER}, физическому лицу, применяющему НПД, ${REQUISITES_RU}, согласие на обработку указанных ниже данных для конкретной цели, показанной мне до выражения согласия.`,
           'Цель обработки: ответ на обращение в поддержку и связанная с ним переписка. Категории данных: email, имя (если указано), тема и текст обращения, дата и технические журналы, необходимые для ответа.',
           'Операции: сбор, запись, систематизация, накопление, хранение, уточнение, извлечение, использование, блокирование, удаление и уничтожение.',
           `Срок: до достижения цели или отзыва согласия, если закон не требует иного. Отзыв: ${EMAIL}, тема «Отзыв согласия».`,
@@ -73,7 +79,7 @@ export const personalDataConsent: Record<Locale, LegalDocument> = {
         id: 'consent',
         title: '1. Consent text',
         paragraphs: [
-          `I, the data subject, freely, of my own will and in my own interest, give ${SELLER}, an individual applying the self-employment tax regime, INN ${siteConfig.LEGAL.inn}, address ${siteConfig.LEGAL.address}, consent to the processing of the data listed below for the specific purpose shown to me before consent is given.`,
+          `I, the data subject, freely, of my own will and in my own interest, give ${SELLER}, an individual applying the self-employment tax regime, ${REQUISITES_EN}, consent to the processing of the data listed below for the specific purpose shown to me before consent is given.`,
           'Purpose: responding to a support request and related correspondence. Data categories: email, name (if provided), subject and text of the request, date and technical logs needed to reply.',
           'Operations: collection, recording, systematisation, accumulation, storage, clarification, retrieval, use, blocking, deletion and destruction.',
           `Term: until the purpose is achieved or consent is withdrawn, unless the law requires otherwise. Withdrawal: ${EMAIL}, subject “Withdrawal of Consent”.`,

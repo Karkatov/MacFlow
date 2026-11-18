@@ -46,6 +46,7 @@ const PENDING_KEY = 'macflow:pending-order';
 
 interface PendingOrder {
   orderId: string;
+  accessToken?: string;
   product: 'plan' | 'pack';
   planId?: string;
   packId?: number;
@@ -132,7 +133,7 @@ export function CheckoutDialog({
   );
 
   const poll = useCallback(
-    async (orderId: string) => {
+    async (orderId: string, accessToken?: string) => {
       attemptsRef.current += 1;
       if (attemptsRef.current > 300) {
         stopPolling();
@@ -143,7 +144,7 @@ export function CheckoutDialog({
         return;
       }
       try {
-        const current = await getOrder(orderId);
+        const current = await getOrder(orderId, accessToken);
         if (!mountedRef.current) return;
         if (current.status === 'paid') {
           finishOrder(current);
@@ -163,21 +164,21 @@ export function CheckoutDialog({
   );
 
   const startPolling = useCallback(
-    (orderId: string) => {
+    (orderId: string, accessToken?: string) => {
       stopPolling();
       attemptsRef.current = 0;
       timerRef.current = window.setInterval(() => {
-        void poll(orderId);
+        void poll(orderId, accessToken);
       }, 2000);
-      void poll(orderId);
+      void poll(orderId, accessToken);
     },
     [poll, stopPolling],
   );
 
   const resumeOrder = useCallback(
-    (orderId: string) => {
+    (orderId: string, accessToken?: string) => {
       setPhase('waiting');
-      startPolling(orderId);
+      startPolling(orderId, accessToken);
     },
     [startPolling],
   );
@@ -202,7 +203,7 @@ export function CheckoutDialog({
       pending.planId === target.planId &&
       pending.packId === target.packId;
     if (pending && sameTarget) {
-      resumeOrder(pending.orderId);
+      resumeOrder(pending.orderId, pending.accessToken);
     } else {
       setPhase('form');
     }
@@ -273,6 +274,7 @@ export function CheckoutDialog({
 
       writePending({
         orderId: created.orderId,
+        accessToken: created.accessToken ?? undefined,
         product: target.product,
         planId: target.planId,
         packId: target.packId,
@@ -282,7 +284,7 @@ export function CheckoutDialog({
       if (paymentWindow) {
         paymentWindow.location.href = created.paymentUrl;
       }
-      startPolling(created.orderId);
+      startPolling(created.orderId, created.accessToken ?? undefined);
     } catch (cause) {
       paymentWindow?.close();
       if (!mountedRef.current) return;
@@ -292,24 +294,27 @@ export function CheckoutDialog({
   }, [email, finishOrder, startPolling, t, target]);
 
   const checkNow = useCallback(async () => {
-    const orderId = order?.orderId ?? readPending()?.orderId;
+    const pending = readPending();
+    const orderId = order?.orderId ?? pending?.orderId;
     if (!orderId) return;
-    await poll(orderId);
-  }, [order?.orderId, poll]);
+    await poll(orderId, order?.accessToken ?? pending?.accessToken ?? undefined);
+  }, [order?.accessToken, order?.orderId, poll]);
 
   const cancel = useCallback(async () => {
     stopPolling();
-    const orderId = order?.orderId ?? readPending()?.orderId;
+    const pending = readPending();
+    const orderId = order?.orderId ?? pending?.orderId;
+    const accessToken = order?.accessToken ?? pending?.accessToken ?? undefined;
     writePending(null);
     setPhase('canceled');
     if (orderId) {
       try {
-        await cancelOrder(orderId);
+        await cancelOrder(orderId, accessToken);
       } catch {
         // Заказ мог быть уже оплачен — не мешаем пользователю.
       }
     }
-  }, [order?.orderId, stopPolling]);
+  }, [order?.accessToken, order?.orderId, stopPolling]);
 
   const copyKey = useCallback(async () => {
     const key = order?.licenseKey;

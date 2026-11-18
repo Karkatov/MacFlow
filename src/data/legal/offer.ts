@@ -1,5 +1,5 @@
 import type { LegalDocument, Locale } from './types';
-import { siteConfig, pricing } from '@/config/site';
+import { legalRequisitesText, siteConfig, pricing } from '@/config/site';
 
 const SELLER = siteConfig.LEGAL.seller;
 const EMAIL = siteConfig.CONTACTS.email;
@@ -22,7 +22,8 @@ export const publicOffer: Record<Locale, LegalDocument> = {
         title: '1. Продавец',
         paragraphs: [
           `Продавец: ${SELLER}, физическое лицо, применяющее налог на профессиональный доход.`,
-          `ИНН: ${siteConfig.LEGAL.inn}. Адрес для юридически значимых сообщений: ${siteConfig.LEGAL.address}. Email: ${EMAIL}. Сайт: ${siteConfig.LEGAL.domain}.`,
+          legalRequisitesText('ru'),
+          `Email: ${EMAIL}. Сайт: ${siteConfig.LEGAL.domain}.`,
           'Продавец предоставляет права только в объёме, которым законно располагает.',
         ],
       },
@@ -49,7 +50,7 @@ export const publicOffer: Record<Locale, LegalDocument> = {
         title: '4. Цена и оплата',
         paragraphs: [
           `Рабочие цены: годовой Premium — ${pricing.yearly} ₽; специальное предложение — ${pricing.special} ₽ с результатом «бессрочный Premium»; бессрочный Premium — ${pricing.lifetime} ₽; один пак — ${pricing.pack} ₽.`,
-          'Специальное предложение даёт тот же результат, что и бессрочный Premium за 890 ₽. Оно доступно во время 24-часового Trial; искусственных таймеров и дефицита нет.',
+          'Специальное предложение даёт тот же результат, что и бессрочный Premium за 890 ₽. Оно доступно без привязки к Trial и без ограничения по времени; искусственных таймеров и дефицита нет.',
           'Применяется сумма, показанная в checkout непосредственно перед оплатой. Цены указаны в рублях.',
           'Оплата проходит через внешний интерфейс платёжного провайдера. Продавец не запрашивает и не хранит полный номер карты, CVV/CVC, PIN или одноразовые банковские коды.',
           'Формирование и передача чека НПД, номенклатура и порядок возврата согласуются с налоговым специалистом и провайдером.',
@@ -88,7 +89,7 @@ export const publicOffer: Record<Locale, LegalDocument> = {
         title: '8. Цифровые паки',
         paragraphs: [
           'Карточка пака до оплаты указывает название, состав и количество файлов, форматы, разрешение и размеры, ориентацию, общий размер загрузки, совместимость, цену, способ получения и срок ссылки.',
-          'После подтверждения оплаты предоставляется ссылка. Она действует 30 календарных дней; в течение срока разрешены повторные скачивания. В течение 12 месяцев с даты покупки поддержка может выдать новую ссылку после проверки заказа.',
+          'После подтверждения оплаты предоставляется ссылка. Она действует 72 часа (3 суток); в течение срока разрешены повторные скачивания. В течение 12 месяцев с даты покупки поддержка может выдать новую ссылку после проверки заказа.',
           'Истечение ссылки не прекращает лицензию на уже полученные файлы.',
           'Покупателю предоставляется личная неисключительная лицензия на использование файлов как обоев на собственных устройствах, в том числе через MacFlow и другие программы, для личных некоммерческих целей.',
           'Запрещены перепродажа, переиздание, публичное размещение исходников, включение в коммерческие наборы и коммерческое использование без отдельного разрешения. Исключительные права не передаются.',
@@ -134,7 +135,8 @@ export const publicOffer: Record<Locale, LegalDocument> = {
         title: '1. Seller',
         paragraphs: [
           `Seller: ${SELLER}, an individual applying the self-employment tax regime.`,
-          `INN: ${siteConfig.LEGAL.inn}. Address for legally significant communications: ${siteConfig.LEGAL.address}. Email: ${EMAIL}. Site: ${siteConfig.LEGAL.domain}.`,
+          legalRequisitesText('en'),
+          `Email: ${EMAIL}. Site: ${siteConfig.LEGAL.domain}.`,
           'The Seller grants rights only to the extent it lawfully holds them.',
         ],
       },
@@ -161,7 +163,7 @@ export const publicOffer: Record<Locale, LegalDocument> = {
         title: '4. Price and payment',
         paragraphs: [
           `Working prices: annual Premium — ${pricing.yearly} ₽; special offer — ${pricing.special} ₽ with the result “Premium forever”; Premium forever — ${pricing.lifetime} ₽; one pack — ${pricing.pack} ₽.`,
-          'The special offer produces the same result as Premium forever at 890 ₽. It is available during the 24-hour trial; there are no artificial timers or scarcity.',
+          'The special offer produces the same result as Premium forever at 890 ₽. It is available without being tied to the trial and without a time limit; there are no artificial timers or scarcity.',
           'The amount shown in the checkout immediately before payment applies. Prices are in rubles.',
           'Payment is made through the external interface of the payment provider. The Seller does not request or store the full card number, CVV/CVC, PIN or one-time banking codes.',
           'Self-employment tax receipt generation and transfer, nomenclature and refund procedure are agreed with a tax specialist and the provider.',
@@ -200,7 +202,7 @@ export const publicOffer: Record<Locale, LegalDocument> = {
         title: '8. Digital packs',
         paragraphs: [
           'Before payment, a pack card states the title, contents and number of files, formats, resolution and dimensions, orientation, total download size, compatibility, price, delivery method and link term.',
-          'After payment confirmation, a link is provided. It is valid for 30 calendar days; repeated downloads are allowed during that period. Within 12 months of purchase, support may issue a new link after verifying the order.',
+          'After payment confirmation, a link is provided. It is valid for 72 hours (3 days); repeated downloads are allowed during that period. Within 12 months of purchase, support may issue a new link after verifying the order.',
           'Expiry of the link does not terminate the license for files already received.',
           'The Buyer receives a personal non-exclusive license to use the files as wallpapers on their own devices, including via MacFlow and other apps, for personal non-commercial purposes.',
           'Resale, re-publication, public posting of source files, inclusion in commercial sets and commercial use without separate permission are prohibited. Exclusive rights are not transferred.',

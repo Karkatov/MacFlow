@@ -71,13 +71,21 @@ export function Footer() {
           </p>
 
           <p className="footer-info-text">
-            {t('seller')}: {siteConfig.LEGAL.seller} ({t('statusValue')}) · {t('inn')}:{' '}
-            {siteConfig.LEGAL.inn} · {t('email')}:{' '}
+            {t('seller')}: {siteConfig.LEGAL.seller} ({t('statusValue')})
+            {siteConfig.LEGAL.verified && (
+              <>
+                {' '}
+                · {t('inn')}: {siteConfig.LEGAL.inn}
+              </>
+            )}{' '}
+            · {t('email')}:{' '}
             <a href={`mailto:${siteConfig.CONTACTS.email}`} className="footer-info-link">
               {siteConfig.CONTACTS.email}
             </a>
           </p>
-          <p className="footer-info-text">{t('requisitesNote')}</p>
+          <p className="footer-info-text">
+            {siteConfig.LEGAL.verified ? t('requisitesNote') : t('requisitesPending')}
+          </p>
         </div>
 
         <div className="footer-divider" />

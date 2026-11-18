@@ -247,7 +247,7 @@
     "lifetimeNote": "Premium forever preserves the right to the current major version features. New major features may have separate terms.",
     "paymentNote": "Payment runs in rubles through a payment provider. After confirmation the server issues a license and the site shows the key and an activation link for the app. The site does not receive or store the full card number, CVV/CVC, or one-time codes.",
     "packsTitle": "Digital packs",
-    "packsBody": "Separate wallpaper packs are sold on their own and are not included in Premium. Packs you buy stay yours after Premium ends. A pack link is valid for 30 days; support can re-issue it within 12 months.",
+    "packsBody": "Separate wallpaper packs are sold on their own and are not included in Premium. Packs you buy stay yours after Premium ends. A pack link is valid for 72 hours (3 days); support can re-issue it within 12 months.",
     "packsPrice": "Packs from 99 ₽",
     "packsNote": "After payment you get a temporary download link. Support can re-issue it later.",
     "packsOpen": "Browse packs",
@@ -261,7 +261,7 @@
     "detailMetaDescription": "Pack contents and a one-time purchase with a temporary download link.",
     "eyebrow": "Separate products",
     "title": "Wallpaper packs",
-    "subtitle": "Curated sets of live wallpapers. One-time purchases, not included in Premium, and yours to keep after the license ends. After payment the site gives you a download link valid for 30 days.",
+    "subtitle": "Curated sets of live wallpapers. One-time purchases, not included in Premium, and yours to keep after the license ends. After payment the site gives you a download link valid for 72 hours (3 days).",
     "loading": "Loading packs…",
     "emptyTitle": "No published packs yet",
     "emptyBody": "As soon as a pack is published in the admin panel, it appears here automatically.",
@@ -274,7 +274,7 @@
     "notFoundTitle": "Pack not found",
     "notFoundBody": "The link may be outdated or the pack may be unpublished.",
     "priceLabel": "Pack price",
-    "purchaseNote": "One-time purchase. The download link is valid for 30 days; support can re-issue it later.",
+    "purchaseNote": "One-time purchase. The download link is valid for 72 hours (3 days); support can re-issue it later.",
     "contentsTitle": "What's inside"
   },
   "checkout": {
@@ -295,7 +295,7 @@
     "resumeHint": "You can close this window: the unfinished order is saved and checked the next time you open checkout.",
     "paidTitle": "Payment received",
     "paidPlanBody": "Premium is active. Copy the key or open the app — MacFlow will pick up the license automatically.",
-    "paidPackBody": "The pack is paid. The download link is valid for 30 days.",
+    "paidPackBody": "The pack is paid. The download link is valid for 72 hours (3 days).",
     "licenseKey": "License key",
     "copy": "Copy key",
     "copied": "Copied",
@@ -314,7 +314,7 @@
     "serverError": "The payment server is unavailable. Try again later.",
     "timeout": "Payment was not confirmed within 10 minutes. If you were charged, contact support.",
     "unavailableTitle": "Payment is not configured",
-    "unavailableBody": "The API address is missing. Set NEXT_PUBLIC_API_BASE_URL when building the site."
+    "unavailableBody": "Payments are not connected yet. We are setting them up: try again later or contact support and we will help with the purchase manually."
   },
   "about": {
     "title": "About the app",
@@ -441,37 +441,19 @@
     "purchases": "Purchases",
     "purchasesSoon": "The license and key are issued right after payment to the specified email. Purchase history in the account will appear together with accounts.",
     "downloads": "Downloads",
-    "downloadsSoon": "A purchased pack link is issued after payment and is valid for 30 days. Support can re-issue it later.",
+    "downloadsSoon": "A purchased pack link is issued after payment and is valid for 72 hours (3 days). Support can re-issue it later.",
     "license": "License",
     "licenseSoon": "The key is activated in the app and bound to the Mac. Status and devices will appear in the account once accounts are connected.",
     "supportHint": "For access or license questions, email support@macflow.ru — this support address is active."
   },
   "admin": {
     "title": "Admin",
-    "subtitle": "Manage the catalog and users.",
-    "password": "Password",
-    "passwordPlaceholder": "Enter the ADMIN_PASSWORD value",
-    "enter": "Sign in",
-    "unauthorized": "Access denied",
-    "unauthorizedBody": "Wrong password. Check the ADMIN_PASSWORD environment variable.",
-    "tabs": {
-      "wallpapers": "Wallpapers",
-      "users": "Users"
-    },
-    "add": "Add",
-    "remove": "Remove",
-    "edit": "Edit",
-    "columns": {
-      "title": "Title",
-      "category": "Category",
-      "type": "Type",
-      "email": "Email",
-      "status": "Status",
-      "created": "Created"
-    },
-    "mockNotice": "Demo mode: tables run on mock data, buttons are placeholders. Real CRUD operations appear once the API is connected.",
-    "staticNotice": "The admin area is unavailable in the static site build: catalog management is connected together with the API and server-side authentication. The password hash is not included in the public build.",
-    "success": "Action executed (placeholder)"
+    "subtitle": "Manage the catalog, orders, licenses and packs.",
+    "serverOnlyTitle": "The admin area runs on the server",
+    "serverOnlyBody": "The public site never stores or checks the password in the browser: the admin area is available only on the MacFlow server and is protected by server-side authentication. Sign in at the address below — catalog and order data come from the API.",
+    "openServerAdmin": "Open server admin",
+    "serverUrlMissing": "The server admin address is not set at build time. Set NEXT_PUBLIC_ADMIN_URL (for example, https://api.macflow.ru/admin) and rebuild the site.",
+    "staticNotice": "The site is static and has no admin panel. Catalog management is available only in the server admin area."
   },
   "legal": {
     "lastUpdated": "Revision from {date}",
@@ -484,9 +466,7 @@
     "offerTitle": "Public offer",
     "consentTitle": "Consent to personal data processing",
     "operatorTitle": "Personal data operator",
-    "operatorValue": "Aleksandr Karkatov, an individual on the self-employment tax regime. INN and address — [TO BE CONFIRMED].",
-    "requisitesTitle": "Company details",
-    "requisitesValue": "Seller: Aleksandr Karkatov, an individual on the self-employment tax regime. INN, address and domain — [TO BE CONFIRMED]. Support: support@macflow.ru [TO BE CONFIRMED]."
+    "requisitesTitle": "Company details"
   },
   "errors": {
     "notFoundTitle": "Page not found",
@@ -563,10 +543,11 @@
     "email": "Support",
     "address": "Address",
     "requisites": "Company details",
-    "requisitesNote": "INN, address and domain require confirmation.",
+    "requisitesNote": "The seller's INN and address are confirmed. Domain: macflow.app.",
     "cookieSettings": "Cookie settings",
     "credit": "a native macOS app designed with care.",
-    "legalNote": "These documents are a working draft and require review by a lawyer."
+    "legalNote": "These documents are a working draft and require review by a lawyer.",
+    "requisitesPending": "The seller's INN and address will be published after verification, before sales begin. The documents are currently a working draft."
   },
   "cookie": {
     "title": "Cookies and optional technologies",
