@@ -10,7 +10,6 @@ import { Toaster } from '@/components/ui/toaster';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 import { CookieConsent } from '@/components/consent/cookie-consent';
-import { OnboardingModal } from '@/components/onboarding/onboarding-modal';
 import { PageTransition } from '@/components/shared/page-transition';
 import { RevealProvider } from '@/components/home/reveal-provider';
 import { fontClasses } from '@/styles/fonts';
@@ -100,7 +99,6 @@ export default async function LocaleLayout({
                 <Footer />
               </div>
 
-              <OnboardingModal />
               <CookieConsent />
               <Toaster />
             </TooltipProvider>

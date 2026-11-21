@@ -176,9 +176,6 @@ export const optionalCookiesConfigured = Boolean(
 /** Количество активов на одной странице каталога. */
 export const PAGE_SIZE = 12;
 
-/** Ключ в localStorage: онбординг уже показан. */
-export const ONBOARDING_STORAGE_KEY = 'macflow:onboarding-seen';
-
 /**
  * Реквизиты продавца для юридических документов.
  *

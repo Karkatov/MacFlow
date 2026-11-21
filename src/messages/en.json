@@ -478,21 +478,6 @@
     "home": "Go home",
     "code": "Error code"
   },
-  "onboarding": {
-    "step1Title": "Welcome to MacFlow",
-    "step1Body": "Live wallpapers for macOS: desktop, Lock Screen and Screen Saver. Here is how it all works.",
-    "step2Title": "Dark theme",
-    "step2Body": "The site uses a dark theme, just like the app.",
-    "step3Title": "Install the app",
-    "step3Body": "The first 24 hours are free. Premium unlocks the features of the current app version.",
-    "feature1": "Three surfaces: desktop, Lock Screen and Screen Saver",
-    "feature2": "Scenes and layouts for multiple displays",
-    "feature3": "Bend, video filters and ambient sounds",
-    "next": "Next",
-    "back": "Back",
-    "skip": "Skip",
-    "finish": "Get started"
-  },
   "download": {
     "title": "Download MacFlow",
     "subtitle": "A native app for macOS 26 (Tahoe). The first 24 hours are a local trial with no card.",

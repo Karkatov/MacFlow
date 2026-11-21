@@ -43,7 +43,7 @@ export function CookieConsent() {
     setChoice(stored);
     if (stored) {
       applyOptionalTechnologies(stored);
-    } else if (optionalCookiesConfigured) {
+    } else {
       setBannerOpen(true);
     }
 
@@ -59,7 +59,9 @@ export function CookieConsent() {
   }, []);
 
   const persist = useCallback((analytics: boolean, marketing: boolean) => {
-    const saved = writeConsent({ analytics, marketing });
+    const nextAnalytics = optionalCookiesConfigured ? analytics : false;
+    const nextMarketing = optionalCookiesConfigured ? marketing : false;
+    const saved = writeConsent({ analytics: nextAnalytics, marketing: nextMarketing });
     setChoice(saved);
     applyOptionalTechnologies(saved);
     setBannerOpen(false);
@@ -74,7 +76,7 @@ export function CookieConsent() {
 
   if (!mounted) return null;
 
-  const showBanner = bannerOpen && !choice && optionalCookiesConfigured;
+  const showBanner = bannerOpen && !choice;
 
   return (
     <>
@@ -118,7 +120,9 @@ export function CookieConsent() {
         <DialogContent>
           <DialogHeader>
             <DialogTitle>{t('settingsTitle')}</DialogTitle>
-            <DialogDescription>{t('noOptional')}</DialogDescription>
+            <DialogDescription>
+              {optionalCookiesConfigured ? t('body') : t('noOptional')}
+            </DialogDescription>
           </DialogHeader>
 
           <div className="mt-4 space-y-4">
@@ -140,6 +144,7 @@ export function CookieConsent() {
                   type="checkbox"
                   className="accent-brand mt-0.5 size-4 shrink-0"
                   checked={draftAnalytics}
+                  disabled={!optionalCookiesConfigured}
                   onChange={(event) => setDraftAnalytics(event.target.checked)}
                 />
                 <span>
@@ -159,6 +164,7 @@ export function CookieConsent() {
                   type="checkbox"
                   className="accent-brand mt-0.5 size-4 shrink-0"
                   checked={draftMarketing}
+                  disabled={!optionalCookiesConfigured}
                   onChange={(event) => setDraftMarketing(event.target.checked)}
                 />
                 <span>
