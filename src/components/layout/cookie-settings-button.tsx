@@ -9,13 +9,13 @@ import { OPEN_COOKIE_SETTINGS_EVENT } from '@/lib/consent';
  * Открывает диалог согласия, смонтированный в layout, через кастомное событие.
  * Доступна всегда, даже если баннер не показывается.
  */
-export function CookieSettingsButton() {
+export function CookieSettingsButton({ className }: { className?: string }) {
   const t = useTranslations('footer');
 
   return (
     <button
       type="button"
-      className="footer-info-link"
+      className={className ?? 'footer-info-link'}
       onClick={() => window.dispatchEvent(new Event(OPEN_COOKIE_SETTINGS_EVENT))}
     >
       {t('cookieSettings')}
