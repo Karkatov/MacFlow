@@ -74,7 +74,7 @@
       "stats": {
         "wallpapers": "surfaces",
         "categories": "Bend effects",
-        "resolution": "ambient sounds",
+        "resolution": "displays in a panorama",
         "trial": "hours of trial"
       }
     },
@@ -120,9 +120,9 @@
           "title": "Bend effect",
           "description": "When you close the MacBook lid, the display folds with it. Six effects and three intensity levels."
         },
-        "atmosphere": {
-          "title": "Effects and atmosphere",
-          "description": "Eight video filters, ten ambient sounds and Music Sync: sound-reactive wallpapers via the microphone, analysed on-device."
+        "displays": {
+          "title": "Extended display support",
+          "description": "Works with external displays, different resolutions, and setups. MacFlow adapts to your configuration and keeps your wallpaper layout."
         },
         "energy": {
           "title": "Battery friendly",
@@ -234,7 +234,7 @@
       "playlists": "Playlists, slideshows, and schedules",
       "automations": "Automations by time, app, display, and battery",
       "import": "Import your own videos and images",
-      "effects": "Bend effect, video filters, ambient sounds, and Music Sync",
+      "effects": "Bend effect, video filters, and extended display support",
       "energy": "Power modes and auto-pause",
       "updates": "Fixes and compatibility for the current major version"
     },
@@ -364,10 +364,6 @@
       "bends": {
         "q": "What is the Bend effect?",
         "a": "When you close the MacBook lid, the display folds with it. Six effects are available — Duo, Ghost, Roll, Shutter, Flex and Iris — plus three intensity levels. It needs the lid angle sensor and works on Apple laptops."
-      },
-      "music": {
-        "q": "Do the wallpapers react to music?",
-        "a": "Yes. Music Sync reacts to sound through the microphone, analysed on-device. It is not an Apple Music or Spotify integration — the app does not need access to your media library."
       },
       "license": {
         "q": "Is it a subscription or a one-time purchase?",
@@ -618,7 +614,7 @@
       "items": {
         "surfaces": "surfaces",
         "effects": "Bend effects",
-        "sounds": "ambient sounds",
+        "displays": "displays in a panorama",
         "trial": "hours of free trial"
       }
     },

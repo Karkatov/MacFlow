@@ -41,10 +41,10 @@ export async function StatsSection() {
       title: t('items.effects'),
     },
     {
-      key: 'sounds',
-      value: 10,
+      key: 'displays',
+      value: 3,
       suffix: '',
-      title: t('items.sounds'),
+      title: t('items.displays'),
     },
     {
       key: 'trial',

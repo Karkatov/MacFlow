@@ -17,7 +17,6 @@ const FAQ_KEYS = [
   'system',
   'battery',
   'bends',
-  'music',
   'license',
   'devices',
   'payment',
