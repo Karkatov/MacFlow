@@ -1,15 +1,15 @@
-import { siteConfig } from '@/config/site';
+import { BACKEND_AVAILABLE, siteConfig } from '@/config/site';
 
 /**
  * Клиент заказов MacFlow.
  *
- * Сайт и приложение работают с одним контрактом `/api/orders`. Локальный
- * эмулятор и Robokassa отличаются только ссылкой `paymentUrl`, которую
- * возвращает сервер, поэтому этот модуль не знает о провайдере.
+ * Сайт и приложение работают с одним контрактом `/api/orders`. Sandbox и
+ * Robokassa отличаются только ссылкой `paymentUrl`, которую возвращает
+ * сервер, поэтому этот модуль не знает о провайдере.
  *
  * Запросы идут напрямую с клиента на публичный API (CORS разрешён на
- * сервере). Так статический экспорт сайта продолжает работать без
- * собственного бэкенда.
+ * сервере). В режиме моков или без адреса API покупки отключаются: реальные
+ * заказы не должны создаваться в демо-окружении.
  */
 
 export type OrderStatus = 'pending' | 'paid' | 'canceled' | 'failed' | 'refunded';
@@ -54,18 +54,20 @@ export interface CreateOrderInput {
   hardwareUuid?: string;
 }
 
-/** Настроен ли адрес API. Без него покупка честно недоступна. */
-export const ordersAvailable = Boolean(siteConfig.API_BASE_URL);
+/** Доступны ли реальные заказы: нужен адрес API и выключенные моки. */
+export const ordersAvailable = BACKEND_AVAILABLE;
 
 export class OrdersUnavailableError extends Error {
   constructor() {
-    super('API base URL is not configured');
+    super(
+      'Backend API is not available (check NEXT_PUBLIC_API_BASE_URL and NEXT_PUBLIC_USE_MOCK_DATA)',
+    );
     this.name = 'OrdersUnavailableError';
   }
 }
 
 function baseUrl(): string {
-  if (!siteConfig.API_BASE_URL) throw new OrdersUnavailableError();
+  if (!BACKEND_AVAILABLE || !siteConfig.API_BASE_URL) throw new OrdersUnavailableError();
   return siteConfig.API_BASE_URL.replace(/\/$/, '');
 }
 

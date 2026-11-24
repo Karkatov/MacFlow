@@ -1,4 +1,4 @@
-import { siteConfig } from '@/config/site';
+import { BACKEND_AVAILABLE, siteConfig } from '@/config/site';
 
 /**
  * Единый фетчер для всех обращений к бэкенду.
@@ -9,9 +9,9 @@ import { siteConfig } from '@/config/site';
  *
  * Чтобы подключить боевой API, достаточно:
  *  1) задать `NEXT_PUBLIC_USE_MOCK_DATA=false`;
- *  2) прописать `NEXT_PUBLIC_API_BASE_URL=https://api.macflow.app`;
- *  3) реализовать эндпоинты из TODO.md.
- * Код страниц при этом не меняется.
+ *  2) прописать `NEXT_PUBLIC_API_BASE_URL=https://api.macflow.app`.
+ * Код страниц при этом не меняется. Если бэкенд не настроен, `apiFetch`
+ * выбрасывает `ApiError` до сетевого запроса, а не уходит на относительный URL.
  */
 
 export class ApiError extends Error {
@@ -41,11 +41,21 @@ export interface ApiFetchOptions {
 
 const DEFAULT_TIMEOUT = 12_000;
 
+function backendUnavailableError(path: string): ApiError {
+  return new ApiError(
+    'API бэкенда недоступен: проверьте NEXT_PUBLIC_API_BASE_URL и NEXT_PUBLIC_USE_MOCK_DATA',
+    0,
+    path,
+  );
+}
+
 /** Сборка URL: базовый адрес + путь + query. */
 export function buildUrl(
   path: string,
   query?: Record<string, string | number | boolean | undefined>,
 ): string {
+  if (!siteConfig.API_BASE_URL) throw backendUnavailableError(path);
+
   const base = siteConfig.API_BASE_URL.replace(/\/$/, '');
   const normalizedPath = path.startsWith('/') ? path : `/${path}`;
   let url = `${base}${normalizedPath}`;
@@ -69,6 +79,8 @@ export function buildUrl(
  * см. `src/lib/rate-limit.ts`. Здесь — только исходящие запросы к API.
  */
 export async function apiFetch<T>(path: string, options: ApiFetchOptions = {}): Promise<T> {
+  if (!BACKEND_AVAILABLE) throw backendUnavailableError(path);
+
   const {
     method = 'GET',
     body,

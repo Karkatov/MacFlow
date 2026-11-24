@@ -13,9 +13,17 @@
 export const USE_MOCK_DATA = process.env.NEXT_PUBLIC_USE_MOCK_DATA !== 'false';
 
 /** Платёжный провайдер на сервере. Сайт не выбирает его сам: ссылку оплаты возвращает API. */
-export type PaymentProvider = 'local' | 'robokassa';
+export type PaymentProvider = 'sandbox' | 'robokassa';
 
-const paymentProvider = (process.env.NEXT_PUBLIC_PAYMENT_PROVIDER ?? 'local') as PaymentProvider;
+/**
+ * Неизвестное значение окружения не должно выглядеть как подключённый провайдер.
+ * Информация нужна только для интерфейса: реальный выбор делает бэкенд.
+ */
+export function resolvePaymentProvider(value: string | undefined): PaymentProvider {
+  return value === 'robokassa' ? 'robokassa' : 'sandbox';
+}
+
+const paymentProvider = resolvePaymentProvider(process.env.NEXT_PUBLIC_PAYMENT_PROVIDER);
 
 export const siteConfig = {
   name: 'MacFlow',
@@ -95,6 +103,12 @@ export const siteConfig = {
   },
 } as const;
 
+/**
+ * Реальный бэкенд подключён только когда задан его адрес и выключены моки.
+ * Используется как единый признак доступности для фетчера, каталога и покупок.
+ */
+export const BACKEND_AVAILABLE = Boolean(siteConfig.API_BASE_URL) && !siteConfig.USE_MOCK_DATA;
+
 /** Полный URL сайта с учётом домена из конфига. */
 export function absoluteUrl(path: string, domain: string = siteConfig.domain): string {
   const clean = path.startsWith('/') ? path : `/${path}`;
@@ -154,13 +168,14 @@ export const pricing = {
 } as const;
 
 /**
- * Покупка доступна, когда задан адрес API.
+ * Покупка доступна только при подключённом бэкенде.
  *
- * Сайт создаёт заказы через `/api/orders`, а ссылку на оплату (локальный
- * эмулятор или Robokassa) возвращает сервер. Без адреса API покупка честно
- * недоступна — кнопка открывает диалог с объяснением, а не фиктивную оплату.
+ * Сайт создаёт заказы через `/api/orders`, а ссылку на оплату (sandbox или
+ * Robokassa) возвращает сервер. В режиме моков или без адреса API покупка
+ * честно недоступна — кнопка открывает диалог с объяснением, а не фиктивную
+ * оплату.
  */
-export const PURCHASES_AVAILABLE = Boolean(siteConfig.API_BASE_URL);
+export const PURCHASES_AVAILABLE = BACKEND_AVAILABLE;
 
 /**
  * Необязательные cookie-технологии.
