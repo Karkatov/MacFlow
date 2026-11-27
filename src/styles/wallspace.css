@@ -2578,7 +2578,7 @@
 
 .themes-section {
   width: 100%;
-  padding: var(--space-section) 0;
+  padding: calc(var(--space-section) * 1.8) 0 var(--space-section);
   text-align: center;
   overflow: visible;
 }
@@ -2690,7 +2690,7 @@
 
 .wallpaper-scrolling-section {
   width: 100%;
-  padding: var(--space-section) 0;
+  padding: calc(var(--space-section) / 1.5) 0 var(--space-section);
   overflow-x: hidden;
 }
 
@@ -2702,7 +2702,7 @@
 }
 
 .wallpaper-scrolling-header {
-  text-align: left;
+  text-align: center;
 }
 
 .wallpaper-scrolling-title {
@@ -2719,8 +2719,8 @@
   font-weight: var(--font-weight-light);
   line-height: 1.7;
   color: var(--text-secondary);
-  margin: 0;
-  max-width: 480px;
+  margin: 0 auto;
+  max-width: 100%;
 }
 
 .wallpaper-scrolling-link {
@@ -2829,7 +2829,7 @@
 
 .lw-section {
   width: 100%;
-  padding: var(--space-section) 0;
+  padding: calc(var(--space-section) / 1.5) 0 var(--space-section);
   text-align: center;
   position: relative;
 }
@@ -3170,7 +3170,7 @@
 
 .analytics-section {
   width: 100%;
-  padding: var(--space-section) 0;
+  padding: calc(var(--space-section) / 1.5) 0 var(--space-section);
   text-align: center;
   position: relative;
 }
