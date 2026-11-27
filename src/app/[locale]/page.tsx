@@ -11,7 +11,6 @@ import { ServerGallery } from '@/components/home/server-gallery';
 import { StatsSection } from '@/components/home/stats-section';
 import { FeaturesSection } from '@/components/home/features-section';
 import { WorksWithSection } from '@/components/home/works-with-section';
-import { LaptopSection } from '@/components/home/laptop-section';
 import { FaqSection, type FaqItem } from '@/components/home/faq-section';
 import { CtaSection } from '@/components/home/cta-section';
 
@@ -61,7 +60,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
       <StatsSection />
       <FeaturesSection />
       <WorksWithSection />
-      <LaptopSection />
       <FaqSection items={faqItems} />
       <CtaSection demoHref={demoHref} />
     </>

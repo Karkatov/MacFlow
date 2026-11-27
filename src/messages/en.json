@@ -584,7 +584,14 @@
     "demo": {
       "label": "Demo",
       "title": "Watch it in action",
-      "subtitle": "Live wallpapers in motion: desktop, Lock Screen and Screen Saver."
+      "subtitle": "Live wallpapers in motion: desktop, Lock Screen and Screen Saver.",
+      "layout": "Wallpaper layout",
+      "modes": {
+        "shared": "Shared",
+        "split": "Separate",
+        "panorama": "Panoramic"
+      },
+      "playHint": "Start playback"
     },
     "lockScreen": {
       "label": "Lock Screen",
