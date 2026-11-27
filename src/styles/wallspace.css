@@ -2856,7 +2856,7 @@
 }
 
 .lw-header {
-  margin-bottom: var(--space-3xl);
+  margin-bottom: calc(var(--space-3xl) / 2);
 }
 
 .lw-heading {
@@ -3043,7 +3043,7 @@
   }
 
   .lw-header {
-    margin-bottom: var(--space-xl);
+    margin-bottom: calc(var(--space-xl) / 2);
   }
 
   .lw-grid {
