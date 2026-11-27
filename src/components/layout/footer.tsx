@@ -124,11 +124,10 @@ export function Footer() {
 
         <div className="footer-divider" />
 
-        <div className="flex flex-col gap-3 py-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-center justify-center py-6 text-center">
           <p className="text-muted-foreground text-xs leading-relaxed">
             © {year} MacFlow. {t('rights')}
           </p>
-          <p className="text-muted-foreground text-xs leading-relaxed">{t('legalNote')}</p>
         </div>
       </div>
     </footer>

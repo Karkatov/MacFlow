@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { galleryVideos, heroItems, type MediaItem } from '@/lib/media/library';
 
@@ -21,42 +21,49 @@ type Stream = {
 };
 
 /**
- * Точные замеры внутренних областей дисплеев в исходном файле 1996×1331.
- * Это единственный источник геометрии: никаких дополнительных смещений.
+ * Замеры пользователя заданы относительно кадра 1482×938.
+ * Фактический файл — 1264×800: это тот же кадр, равномерно уменьшенный
+ * (~0,853), поэтому точки остаются в исходной системе координат и
+ * переводятся в проценты без растягивания иллюстрации.
+ *
+ * В замерах нижние углы подписаны наоборот: у всех трёх экранов точка «BR»
+ * стоит слева, а «BL» — справа. Сверка с пикселями изображения это
+ * подтвердила. Точки расставлены по фактическим сторонам в порядке
+ * TL → TR → BR → BL; исходные пары сохранены в комментариях.
  */
 const DISPLAY_GEOMETRY = {
-  sourceWidth: 1996,
-  sourceHeight: 1331,
+  sourceWidth: 1482,
+  sourceHeight: 938,
   left: {
     points: [
-      [319, 495],
-      [800, 509],
-      [798, 778],
-      [318, 782],
+      [58, 291], // TL
+      [545, 309], // TR
+      [545, 596], // BR (в замере: «BL» 545,596)
+      [58, 605], // BL (в замере: «BR» 58,605)
     ],
   },
   center: {
     points: [
-      [820, 545],
-      [1177, 545],
-      [1181, 785],
-      [816, 785],
+      [563, 341], // TL
+      [912, 341], // TR
+      [913, 603], // BR (в замере: «BL» 913,603)
+      [562, 603], // BL (в замере: «BR» 562,603)
     ],
   },
   right: {
     points: [
-      [1201, 509],
-      [1686, 499],
-      [1686, 782],
-      [1201, 776],
+      [932, 309], // TL
+      [1431, 293], // TR
+      [1431, 610], // BR (в замере: «BL» 1431,610)
+      [931, 598], // BL (в замере: «BR» 931,598)
     ],
   },
 } as const;
 
-/** Используемый файл иллюстрации имеет тот же размер, что и замеры. */
+/** Система координат замеров; реальный файл масштабируется пропорционально. */
 const FRAME_WIDTH = DISPLAY_GEOMETRY.sourceWidth;
 const FRAME_HEIGHT = DISPLAY_GEOMETRY.sourceHeight;
-const FRAME_SRC = '/multi-monitor-illustration.jpg';
+const FRAME_SRC = '/multi-monitor-illustration-cropped.png';
 
 function boxFromQuad(quad: Quad): Box {
   const xs = quad.map(([x]) => x);
@@ -104,16 +111,48 @@ const PANORAMA_QUAD: Quad = [
 ];
 const PANORAMA_BOX: Box = boxFromQuad(PANORAMA_QUAD);
 
-/**
- * Прозрачные зоны поверх переключателей внутри иллюстрации.
- * Видимые подписи остаются на оригинальном изображении.
- */
-const MODE_ROW = { y: 382.1, h: 57.2 };
-const MODES: { key: Mode; box: Box }[] = [
-  { key: 'shared', box: { x: 643.2, y: MODE_ROW.y, w: 207.9, h: MODE_ROW.h } },
-  { key: 'split', box: { x: 870.7, y: MODE_ROW.y, w: 233.9, h: MODE_ROW.h } },
-  { key: 'panorama', box: { x: 1140.9, y: MODE_ROW.y, w: 236.5, h: MODE_ROW.h } },
-];
+/** Переключатели — настоящие HTML-кнопки над иллюстрацией. */
+const MODES: Mode[] = ['shared', 'split', 'panorama'];
+
+function ModeIcon({ mode }: { mode: Mode }) {
+  const props = {
+    width: 14,
+    height: 14,
+    viewBox: '0 0 16 16',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: 1.5,
+    strokeLinecap: 'round' as const,
+    strokeLinejoin: 'round' as const,
+    'aria-hidden': true,
+  };
+
+  if (mode === 'shared') {
+    return (
+      <svg {...props}>
+        <rect x="2" y="3" width="12" height="10" rx="2" />
+        <path d="M2 6.5h12" />
+      </svg>
+    );
+  }
+
+  if (mode === 'split') {
+    return (
+      <svg {...props}>
+        <rect x="1.5" y="3" width="4" height="10" rx="1" />
+        <rect x="6" y="3" width="4" height="10" rx="1" />
+        <rect x="10.5" y="3" width="4" height="10" rx="1" />
+      </svg>
+    );
+  }
+
+  return (
+    <svg {...props}>
+      <rect x="1" y="4" width="14" height="8" rx="2" />
+      <path d="M5 4v8M11 4v8" />
+    </svg>
+  );
+}
 
 const ROTATE_MS = 12_000;
 const PRELOAD_MS = 3_200;
@@ -226,7 +265,7 @@ function drawCover(
  */
 export function MultiMonitorDemo() {
   const t = useTranslations('landing.demo');
-  const [mode, setMode] = useState<Mode>('panorama');
+  const [mode, setMode] = useState<Mode>('shared');
   const [blocked, setBlocked] = useState(false);
   const [debug, setDebug] = useState(false);
   const [stageSize, setStageSize] = useState({ width: 0, height: 0 });
@@ -235,7 +274,7 @@ export function MultiMonitorDemo() {
   const canvasesRef = useRef<(HTMLCanvasElement | null)[]>([]);
   const stageRef = useRef<HTMLDivElement | null>(null);
   const streamsRef = useRef<{ shared: Stream; split: Stream[] } | null>(null);
-  const modeRef = useRef<Mode>('panorama');
+  const modeRef = useRef<Mode>('shared');
   const reduceRef = useRef(false);
   const dprRef = useRef(1);
 
@@ -249,7 +288,7 @@ export function MultiMonitorDemo() {
     return unique.slice(0, 15);
   }, []);
 
-  const activeMode = MODES.find((item) => item.key === mode) ?? MODES[2]!;
+  const activeIndex = Math.max(0, MODES.indexOf(mode));
 
   // Временный диагностический режим: ?demoDebug=1. В обычном режиме выключен.
   useEffect(() => {
@@ -507,11 +546,6 @@ export function MultiMonitorDemo() {
     return { index, color: screen.color, clipPath: polygon(clipPoints), transform, videoQuad };
   });
 
-  const capsuleStyle: CSSProperties = {
-    left: percentX(activeMode.box.x),
-    width: percentX(activeMode.box.w),
-  };
-
   const videoSlots = [
     'shared-a',
     'shared-b',
@@ -525,6 +559,35 @@ export function MultiMonitorDemo() {
 
   return (
     <div className="multi-demo">
+      <div className="multi-demo-header">
+        <h2 className="multi-demo-heading">
+          {t('illustrationTitle')}
+          <br />
+          <span className="heading-gradient">{t('illustrationTitleAccent')}</span>
+        </h2>
+        <p className="multi-demo-subtitle">{t('illustrationSubtitle')}</p>
+      </div>
+
+      <div className="multi-demo-controls" role="group" aria-label={t('modeSwitcher')}>
+        <span
+          className="multi-demo-capsule"
+          style={{ transform: `translateX(${activeIndex * 100}%)` }}
+          aria-hidden="true"
+        />
+        {MODES.map((key) => (
+          <button
+            key={key}
+            type="button"
+            className={`multi-demo-mode mode-${key}${mode === key ? 'is-active' : ''}`}
+            aria-pressed={mode === key}
+            onClick={() => changeMode(key)}
+          >
+            <ModeIcon mode={key} />
+            <span>{t(`modes.${key}`)}</span>
+          </button>
+        ))}
+      </div>
+
       <div
         className={`multi-demo-stage mode-${mode}`}
         ref={stageRef}
@@ -591,27 +654,6 @@ export function MultiMonitorDemo() {
             })}
           </svg>
         ) : null}
-
-        <div className="multi-demo-controls" role="group" aria-label={t('layout')}>
-          <span className="multi-demo-capsule" style={capsuleStyle} aria-hidden="true" />
-          {MODES.map(({ key, box }) => (
-            <button
-              key={key}
-              type="button"
-              className={`multi-demo-hit mode-${key}`}
-              style={{
-                left: percentX(box.x),
-                top: percentY(box.y),
-                width: percentX(box.w),
-                height: percentY(box.h),
-              }}
-              aria-pressed={mode === key}
-              onClick={() => changeMode(key)}
-            >
-              <span className="multi-demo-sr-only">{t(`modes.${key}`)}</span>
-            </button>
-          ))}
-        </div>
 
         <div className="multi-demo-video-pool" aria-hidden="true">
           {videoSlots.map((slot) => (

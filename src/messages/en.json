@@ -585,7 +585,10 @@
       "label": "Demo",
       "title": "Watch it in action",
       "subtitle": "Live wallpapers in motion: desktop, Lock Screen and Screen Saver.",
-      "layout": "Wallpaper layout",
+      "illustrationTitle": "Your wallpapers",
+      "illustrationTitleAccent": "on every screen",
+      "illustrationSubtitle": "Choose your wallpaper layout manually or let automation scenarios handle it.",
+      "modeSwitcher": "Screen modes",
       "modes": {
         "shared": "Shared",
         "split": "Separate",
