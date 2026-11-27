@@ -481,7 +481,7 @@
 
 .cta-section {
   width: 100%;
-  padding: var(--space-section-top) 0 var(--space-section);
+  padding: var(--space-section-top) 0 calc(var(--space-section) / 2);
   text-align: center;
   position: relative;
   overflow: hidden;
@@ -664,7 +664,7 @@
 
 @media (max-width: 767px) {
   .cta-section {
-    padding: var(--space-3xl) 0;
+    padding: var(--space-3xl) 0 calc(var(--space-3xl) / 2);
   }
 
   .cta-logo-wrap {
